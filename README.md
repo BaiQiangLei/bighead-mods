@@ -19,7 +19,9 @@ install.py
 
 ## 用法
 
-需要 Windows + Python 3.10 以上（只用标准库）。下载默认用系统 curl（Windows 10/11 自带）。
+**普通用户（不用装 Python）**：到 [Releases](https://github.com/BaiQiangLei/bighead-mods/releases) 下载 `bighead-mods.exe` 和 `oneclick-install.cmd`，放在同一个文件夹里，双击 `oneclick-install.cmd` 输入目标目录即可（或直接把 VODKA 文件夹拖到 `oneclick-install.cmd` 上）。脚本会自动从网上读取最新的 `manifest.json`，之后改了清单不用重下 exe。
+
+**开发者/自定义清单**（需要 Windows + Python 3.10 以上，只用标准库）：
 
 ```powershell
 # 全部安装/更新

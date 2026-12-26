@@ -16,6 +16,7 @@ import zipfile
 
 
 STATE_FILE = ".mod-pack-state.json"
+DEFAULT_MANIFEST_URL = "https://raw.githubusercontent.com/BaiQiangLei/bighead-mods/main/manifest.json"
 
 
 def norm_rel(p: str) -> str:
@@ -41,7 +42,7 @@ def fetch_text(url: str, proxy: str = "") -> str:
 
 def download(url: str, dst: Path, proxy: str = "") -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["curl", "-fL", "--retry", "3", "--connect-timeout", "20", "-o", str(dst)]
+    cmd = ["curl", "-fsSL", "--retry", "3", "--connect-timeout", "20", "-o", str(dst)]
     if proxy:
         cmd += ["-x", proxy]
     cmd.append(url)
@@ -204,9 +205,14 @@ def main() -> int:
     if not target.is_dir():
         ap.error(f"目标目录不存在: {target}")
 
-    manifest_path = Path(__file__).resolve().parent / "manifest.json"
-    src_arg = args.manifest or str(manifest_path)
-    base_dir = Path(src_arg).resolve().parent if not str(src_arg).startswith(("http://", "https://")) else Path.cwd()
+    if args.manifest:
+        src_arg = args.manifest
+    elif getattr(sys, "frozen", False):
+        beside_exe = Path(sys.executable).resolve().parent / "manifest.json"
+        src_arg = str(beside_exe) if beside_exe.exists() else DEFAULT_MANIFEST_URL
+    else:
+        src_arg = str(Path(__file__).resolve().parent / "manifest.json")
+    base_dir = Path(src_arg).resolve().parent if not src_arg.startswith(("http://", "https://")) else Path.cwd()
     manifest = json.loads(fetch_text(src_arg, args.proxy))
     mods = order_mods(manifest["mods"])
 

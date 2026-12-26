@@ -1,3 +1,6 @@
 packages/*.zip
 __pycache__/
 .mod-pack-cache/
+build/
+dist/
+*.spec
