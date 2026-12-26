@@ -1,0 +1,78 @@
+# bighead-mods
+
+GTA VI (1.0.2.1) VODKA 生态 mod 的安装 / 更新小工具。一个 `manifest.json` 清单 + 一个零依赖 Python 脚本，装好一次以后，别人改完清单再跑一次就能更新。
+
+## 原理（先做最简单的）
+
+```
+manifest.json (放 GitHub 上)
+   ├── 每个 mod 一条: id / version / type / url 或本地 path / sha256 ...
+   └── type: zip(解压覆盖) / file(单文件) / installer(调官方安装器)
+install.py
+   └── 对比目标目录里的 .mod-pack-state.json (上次装了什么版本)
+       ├── 版本没变 -> 跳过
+       └── 版本变了 -> 下载 -> 校验 sha256 -> 解压到临时目录 -> 写入目标 -> 清理旧文件
+       └── 始终不动 preserve 列表里的文件 (用户配置), 可写入指定 ini 键
+```
+
+以后加新 mod 或出新版本，只需要改 `manifest.json` 里的 `version` 和 `url`(或本地包)。
+
+## 用法
+
+需要 Windows + Python 3.10 以上（只用标准库）。下载默认用系统 curl（Windows 10/11 自带）。
+
+```powershell
+# 全部安装/更新
+python install.py --target "C:\game\gta6\vodka-continued-win64-1.0.2"
+
+# 先看一下会做什么，不写入
+python install.py --target "C:\game\gta6\vodka-continued-win64-1.0.2" --dry-run
+
+# 只装某几个
+python install.py --target "..." --only modmee,modmee-zh-cn
+
+# 从网络上的清单更新（推上 GitHub 后，不用本地改脚本）
+python install.py --target "..." --manifest "https://raw.githubusercontent.com/BaiQiangLei/bighead-mods/main/manifest.json"
+
+# 连不上 GitHub 时走本地代理（可选）
+python install.py --target "..." --proxy "http://127.0.0.1:7890"
+```
+
+本地路径写在 `path` 里的包（如 `visf-port`）默认相对 `manifest.json` 所在目录找，也可以用 `--packages` 指定一个统一存放本地包的文件夹。
+
+## manifest 字段说明
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 唯一标识，写进状态文件 |
+| `version` | 版本字符串，变了才会重装（强制重装用 `--force`） |
+| `type` | `zip`（解压包）/ `file`（单个文件）/ `installer`（调包内官方安装脚本） |
+| `url` / `path` | 二选一。`url` 走网络下载；`path` 用本地 zip/文件（适合不适合公开托管的 mod） |
+| `sha256` | 可选。填了下载后会校验，不符即中止该条 |
+| `strip_root` | 默认 `auto`（所有文件都在同一顶层文件夹下就剥掉那层）；也可显式写如 `"payload/editor"` |
+| `preserve` | 相对目标目录的路径列表，已存在的文件不会被覆盖（如 `mods.ini`、`plugins/modmee.ini`） |
+| `exclude` | glob 列表，匹配的文件不装（如 `"*.bak"`） |
+| `dest` | `type: file` 专用，相对目标目录的输出路径 |
+| `installer` | `type: installer` 专用，包内 `.cmd`/`.bat`/`.exe` 的文件名（自动在解压目录里找） |
+| `installer_args` | 传给安装器的参数列表，目标目录会自动追加在最后 |
+| `requires` | 先决条件 id 列表（比如亲密框架依赖 VISE，排后面即可） |
+| `ini` | 安装后写入的 ini 键值，格式 `{"相对路径.ini": {"key": "value"}}`，例如把 `language` 设成 `zh-CN` |
+
+## 私有的 / 不想公开分发的 mod 怎么办
+
+不要直接上传到公开 GitHub Release（有些 mod 没有授权再分发）。`manifest` 里用 `path` 指向本地 zip：
+
+```powershell
+python tools/pack_local.py --source "D:\某mod文件夹" --out "packages\我的mod.zip"
+```
+
+`pack_local.py` 会把文件夹打包并打印 `sha256` 和一段可粘进 `manifest.json` 的配置。`packages/*.zip` 已在 `.gitignore` 里，不会被提交。
+
+如果小团队内部共享，可以把仓库或 Release 设成 **Private**，再把本地 zip 上传到私有 Release 填 `url`。
+
+## 后续可以加什么（按简单到复杂）
+
+1. **现在**：脚本 + 清单，手动更新 `manifest.json` 发布
+2. **GitHub Actions 自动打包**：仓库里放打包脚本，push 后自动生成 Release 包并更新清单
+3. **一键双击**：写一个 `.bat` 或 `.cmd` 包装，甚至 PyInstaller 打成 exe，再套简单 GUI
+4. **官方源自动追版本**：`manifest` 里支持填 GitHub `owner/repo` + 匹配规则（如 `nvngx_dlss` 或 `Universal.zip`），运行时查 GitHub API 取最新 tag，清单都不用天天改
