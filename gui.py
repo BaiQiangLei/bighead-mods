@@ -237,13 +237,17 @@ class CanvasPill:
             self.canvas.tag_bind(self.tag, mode, fn)
 
     def _enter(self, _e):
+        if self.hovered:
+            return "break"
         self.hovered = True
-        self.draw()
+        self.canvas.after_idle(self.draw)
         return "break"
 
     def _leave(self, _e):
+        if not self.hovered:
+            return "break"
         self.hovered = False
-        self.draw()
+        self.canvas.after_idle(self.draw)
         return "break"
 
     def _click(self, _e):
@@ -542,6 +546,398 @@ def detect_local_versions(entries: list[dict], target: Path | None, state: dict)
     return res
 
 
+class TransparentTree:
+    """直接画在背景 Canvas 上的透明表格：行不画背景矩形，文字直接浮在渐变上；选中/表头用半透明 RGBA 圆角层。"""
+
+    TAG = "ct_tree"
+
+    def __init__(self, canvas, app):
+        self.c = canvas
+        self.app = app
+        self.heads = {}
+        self.cols = {}
+        self.tags = {}
+        self.rows = {}
+        self.order = []
+        self._sel = []
+        self._hover = None
+        self.scroll = 0
+        self.x0 = self.y0 = self.w = self.h = 0
+        self._visible = False
+        self.yscrollcommand = None
+        self._cb_dbl = None
+        self._cb_space = None
+        self._redraw_after = None
+        self._sb_drag = None
+
+        self.header_h = S(42)
+        self.row_h = S(38)
+        self.f_row = tkfont.Font(family="Microsoft YaHei UI", size=10)
+        self.f_head = tkfont.Font(family="Microsoft YaHei UI", size=10, weight="bold")
+
+        self.c.bind("<Button-1>", self._on_click, add="+")
+        self.c.bind("<Double-1>", self._on_dbl, add="+")
+        self.c.bind("<Motion>", self._on_motion, add="+")
+        self.c.bind("<MouseWheel>", self._on_wheel, add="+")
+        self.c.bind("<ButtonRelease-1>", self._on_release, add="+")
+        self.c.bind("<B1-Motion>", self._on_b1_motion, add="+")
+        self.app.bind("<space>", self._on_space, add="+")
+
+    # ---- ttk.Treeview compatible API ----
+    def heading(self, c, text="", anchor="center", **_kw):
+        self.heads[c] = text
+
+    def column(self, c, width=100, anchor="w", minwidth=50, stretch=False, **_kw):
+        self.cols[c] = {"width": width, "anchor": anchor, "minwidth": minwidth, "stretch": stretch}
+
+    def tag_configure(self, tag, foreground=TEXT, **_kw):
+        self.tags[tag] = foreground
+
+    def configure(self, **kw):
+        if "yscrollcommand" in kw:
+            self.yscrollcommand = kw["yscrollcommand"]
+
+    configure_state = configure
+
+    def pack(self, *a, **kw):
+        pass
+
+    def lift(self):
+        self.redraw()
+
+    def place(self, x=0, y=0, width=100, height=100, **_kw):
+        self.x0, self.y0, self.w, self.h = int(x), int(y), int(width), int(height)
+        self._visible = True
+        self.redraw()
+
+    def place_forget(self):
+        self._visible = False
+        self.c.delete(self.TAG)
+
+    def insert(self, _parent="", index="end", iid=None, values=(), tags=(), **_kw):
+        key = str(iid)
+        if key not in self.rows:
+            self.order.append(key)
+        elif isinstance(index, int) and 0 <= index <= len(self.order):
+            self.order.remove(key)
+            self.order.insert(index, key)
+        self.rows[key] = {"values": tuple(values), "tags": tuple(tags) if isinstance(tags, (list, tuple)) else (tags,)}
+        self._schedule()
+
+    def delete(self, iid):
+        keys = [iid] if isinstance(iid, str) else list(iid)
+        for k in keys:
+            k = str(k)
+            self.rows.pop(k, None)
+            if k in self.order:
+                self.order.remove(k)
+            if k in self._sel:
+                self._sel.remove(k)
+        self._clamp_scroll()
+        self._schedule()
+
+    def exists(self, iid):
+        return str(iid) in self.rows
+
+    def set_order(self, iids):
+        self.order = [str(k) for k in iids if str(k) in self.rows]
+        self._clamp_scroll()
+        self._schedule()
+
+    def clear(self):
+        self.rows.clear()
+        self.order.clear()
+        self._sel.clear()
+        self.scroll = 0
+        self._schedule()
+
+    def get_children(self, _item=""):
+        return list(self.order)
+
+    def item(self, iid, option=None, **kw):
+        r = self.rows.get(str(iid))
+        if r is None:
+            return "" if option == "values" else {}
+        if option == "values":
+            return r["values"]
+        if "values" in kw:
+            r["values"] = tuple(kw["values"])
+            self._schedule()
+        if "tags" in kw:
+            t = kw["tags"]
+            r["tags"] = tuple(t) if isinstance(t, (list, tuple)) else (t,)
+            self._schedule()
+        return None
+
+    def selection(self):
+        return [k for k in self._sel if k in self.rows]
+
+    def identify_row(self, y):
+        rel = y - (self.y0 + self.header_h) + self.scroll * self.row_h
+        if rel < 0 or y < self.y0 or y > self.y0 + self.h:
+            return ""
+        idx = int(rel // self.row_h)
+        if 0 <= idx < len(self.order):
+            return self.order[idx]
+        return ""
+
+    def yview(self, *args):
+        max_scroll = self._max_scroll()
+        if not args:
+            return
+        if args[0] == "moveto":
+            frac = float(args[1])
+            self.scroll = int(round(frac * max_scroll))
+        elif args[0] == "scroll":
+            self.scroll += int(args[1])
+        self._clamp_scroll()
+        self._schedule()
+
+    # ---- layout & geometry ----
+    def _col_keys(self):
+        keys = list(self.heads.keys())
+        fixed = sum(self.cols.get(k, {}).get("width", 100) for k in keys if not self.cols.get(k, {}).get("stretch"))
+        avail = max(80, self.w - S(28) - fixed)
+        widths = []
+        for k in keys:
+            info = self.cols.get(k, {})
+            w = avail if info.get("stretch") else info.get("width", 100)
+            widths.append(max(info.get("minwidth", 50), w))
+        # re-normalize overflow onto stretch column
+        total = sum(widths)
+        max_w = max(80, self.w - S(28))
+        if total > max_w and keys:
+            for i, k in enumerate(keys):
+                if self.cols.get(k, {}).get("stretch"):
+                    widths[i] = max(self.cols[k].get("minwidth", 50), widths[i] - (total - max_w))
+        xs = []
+        cur = self.x0 + S(10)
+        for w in widths:
+            xs.append((cur, w))
+            cur += w
+        return keys, xs
+
+    def _max_scroll(self):
+        vis = max(1, int((self.h - self.header_h - S(8)) // self.row_h))
+        return max(0, len(self.order) - vis)
+
+    def _clamp_scroll(self):
+        self.scroll = max(0, min(self._max_scroll(), self.scroll))
+
+    def _schedule(self):
+        if self._redraw_after is None:
+            self._redraw_after = self.c.after_idle(self.redraw)
+
+    # ---- drawing ----
+    def _rgba_pill(self, w, h, rgb, alpha):
+        w, h = max(4, int(w)), max(4, int(h))
+        key = (w, h, rgb, alpha)
+        cache = getattr(self, "_pill_cache", None)
+        if cache is None:
+            cache = self._pill_cache = {}
+        if key not in cache:
+            from PIL import Image, ImageDraw
+            ss = 4
+            im = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            d.rounded_rectangle((0, 0, w * ss - 1, h * ss - 1), radius=min(w, h) * ss // 4, fill=(*rgb, alpha))
+            cache[key] = ImageTk.PhotoImage(im.resize((w, h), Image.Resampling.LANCZOS))
+        return cache[key]
+
+    def redraw(self):
+        if self._redraw_after is not None:
+            try:
+                self.c.after_cancel(self._redraw_after)
+            except Exception:
+                pass
+            self._redraw_after = None
+        self.c.delete(self.TAG)
+        if not self._visible or self.w < 40 or self.h < 40:
+            return
+
+        self._clamp_scroll()
+        keys, xs = self._col_keys()
+        hb_y = self.y0 + S(2)
+        hb_h = self.header_h - S(4)
+
+        # header: translucent rounded bar over gradient
+        self.c.create_image(self.x0 + S(4), hb_y, anchor="nw",
+                            image=self._rgba_pill(self.w - S(22), hb_h, (22, 12, 40), 150), tags=(self.TAG,))
+        for k, (cx, cw) in zip(keys, xs):
+            if self.cols.get(k, {}).get("anchor") == "w":
+                tx, anc = cx + S(4), "w"
+            else:
+                tx, anc = cx + cw / 2, "center"
+            self.c.create_text(tx, hb_y + hb_h / 2, text=self.heads.get(k, ""), anchor=anc,
+                               font=self.f_head, fill="#f6f1ff", tags=(self.TAG,))
+
+        list_top = self.y0 + self.header_h
+        list_bottom = self.y0 + self.h - S(4)
+        vis_count = max(1, int((list_bottom - list_top) // self.row_h))
+
+        for r in range(vis_count):
+            idx = self.scroll + r
+            if idx >= len(self.order):
+                break
+            iid = self.order[idx]
+            row = self.rows[iid]
+            vals = row["values"]
+            ry = list_top + r * self.row_h
+            row_mid = ry + self.row_h / 2
+
+            if iid in self._sel:
+                self.c.create_image(self.x0 + S(4), ry + S(1), anchor="nw",
+                                    image=self._rgba_pill(self.w - S(22), self.row_h - S(2), (247, 91, 158), 70), tags=(self.TAG,))
+            elif iid == self._hover:
+                self.c.create_image(self.x0 + S(4), ry + S(1), anchor="nw",
+                                    image=self._rgba_pill(self.w - S(22), self.row_h - S(2), (255, 255, 255), 26), tags=(self.TAG,))
+
+            tag_fg = None
+            for t in row["tags"]:
+                if t in self.tags:
+                    tag_fg = self.tags[t]
+                    break
+
+            for ci, (k, (cx, cw)) in enumerate(zip(keys, xs)):
+                if ci == 0:
+                    # vector checkbox
+                    bx = cx + cw / 2
+                    s = S(14)
+                    checked = (str(vals[0]) == "☑") if vals else False
+                    x1, y1 = bx - s / 2, row_mid - s / 2
+                    self.c.create_rectangle(x1, y1, x1 + s, y1 + s,
+                                            outline=PINK_BRIGHT if checked else "#b8a6e0", width=2, tags=(self.TAG,))
+                    if checked:
+                        self.c.create_line(x1 + s * 0.22, y1 + s * 0.55, x1 + s * 0.44, y1 + s * 0.78,
+                                           x1 + s * 0.82, y1 + s * 0.25, fill=PINK_BRIGHT, width=2, smooth=True, tags=(self.TAG,))
+                    continue
+
+                txt = str(vals[ci]) if ci < len(vals) else ""
+                if k == "status" and tag_fg:
+                    col = tag_fg
+                elif k == "check":
+                    col = TEXT
+                else:
+                    col = "#f5efff" if k == "name" else "#e8ddfa"
+                anchor = "w" if self.cols.get(k, {}).get("anchor") == "w" else "center"
+                tx = cx + S(4) if anchor == "w" else cx + cw / 2
+                self.c.create_text(tx, row_mid, text=txt, anchor=anchor, font=self.f_row, fill=col, tags=(self.TAG,))
+
+            # subtle row divider (very faint, lets gradient through)
+            self.c.create_line(self.x0 + S(12), ry + self.row_h, self.x0 + self.w - S(24), ry + self.row_h,
+                               fill="#55327a", width=1, tags=(self.TAG,))
+
+        # slim floating scrollbar thumb (transparent rounded bar)
+        max_s = self._max_scroll()
+        track_top = list_top + S(4)
+        track_h = max(20, (list_bottom - S(6)) - track_top)
+        if max_s > 0:
+            thumb_h = max(S(30), int(track_h * vis_count / (vis_count + max_s)))
+            ty = track_top + (track_h - thumb_h) * (self.scroll / max_s)
+            self._sb_rect = (self.x0 + self.w - S(16), ty, thumb_h)
+            self.c.create_image(self.x0 + self.w - S(16), ty, anchor="nw",
+                                image=self._rgba_pill(S(5), thumb_h, (235, 190, 255), 175), tags=(self.TAG,))
+        else:
+            self._sb_rect = None
+
+        if self.yscrollcommand:
+            try:
+                first = self.scroll / max(1, len(self.order))
+                last = min(1.0, (self.scroll + vis_count) / max(1, len(self.order)))
+                self.yscrollcommand(first, last)
+            except Exception:
+                pass
+
+    # ---- mouse interaction ----
+    def _in_list(self, event):
+        return self._visible and (self.x0 <= event.x <= self.x0 + self.w and self.y0 <= event.y <= self.y0 + self.h)
+
+    def _on_click(self, event):
+        if not self._in_list(event):
+            return None
+        if self._sb_rect is not None and event.x >= self.x0 + self.w - S(24):
+            self._sb_drag = event.y
+            return "break"
+        iid = self.identify_row(event.y)
+        # click on checkbox column toggles immediately
+        keys, xs = self._col_keys()
+        if iid and xs and event.x < xs[0][0] + xs[0][1]:
+            self.app._toggle_iids([iid])
+            return "break"
+        if iid:
+            if event.state & 0x0004:  # Ctrl multi-select
+                if iid in self._sel:
+                    self._sel.remove(iid)
+                else:
+                    self._sel.append(iid)
+            else:
+                self._sel = [iid]
+            self.redraw()
+        else:
+            self._sel = []
+            self.redraw()
+        return "break"
+
+    def _on_dbl(self, event):
+        if not self._in_list(event):
+            return None
+        if self.identify_row(event.y) and self._cb_dbl:
+            self._cb_dbl(event)
+            return "break"
+        return None
+
+    def _on_motion(self, event):
+        if not self._visible:
+            return
+        iid = self.identify_row(event.y) if self._in_list(event) else None
+        if iid != self._hover:
+            self._hover = iid
+            self._schedule()
+
+    def _on_wheel(self, event):
+        if not self._in_list(event):
+            return None
+        self.scroll += -3 if event.delta > 0 else 3
+        self._clamp_scroll()
+        self.redraw()
+        return "break"
+
+    def _on_b1_motion(self, event):
+        if self._sb_drag is None:
+            return None
+        track_h = max(1, self.h - self.header_h - S(14))
+        delta = (event.y - self._sb_drag) / track_h
+        self._sb_drag = event.y
+        self.yview("moveto", str((self.scroll / max(1, self._max_scroll())) + delta))
+        self.redraw()
+        return "break"
+
+    def _on_release(self, _event):
+        if self._sb_drag is not None:
+            self._sb_drag = None
+            return "break"
+        return None
+
+    def _on_space(self, event):
+        if not self._visible or getattr(self.app, "_tab", "mods") != "mods":
+            return None
+        try:
+            if isinstance(self.app.focus_get(), (tk.Entry, tk.Text)):
+                return None
+        except Exception:
+            pass
+        if self._cb_space and self.selection():
+            self._cb_space(event)
+            return "break"
+        return None
+
+    def bind(self, seq, fn):
+        if seq == "<Double-1>":
+            self._cb_dbl = fn
+        elif seq == "<space>":
+            self._cb_space = fn
+
+
 class App(tk.Tk):
     def __init__(self, smoke=False):
         enable_dpi_awareness()
@@ -787,35 +1183,12 @@ class App(tk.Tk):
         c.delete("bg_image")
         c.create_image(0, 0, anchor="nw", image=self._bg_img_ref, tags=("bg_image",))
         c.tag_lower("bg_image")
-        self._tint_tree_to_background()
-        for w in (self.card_frame, self.mid_frame, self.log_card, self.bot_bar, self.help_view):
+        for w in (self.card_frame, self.log_card, self.bot_bar, self.help_view):
             if w.winfo_ismapped():
                 w.lift()
+        if hasattr(self, "tree") and self._tab == "mods":
+            self.tree.redraw()
         self._draw_bg_overlays()
-
-    def _tint_tree_to_background(self):
-        if not hasattr(self, "mid_frame"):
-            return
-        try:
-            bh = max(1, self.bg_canvas.winfo_height())
-            wy = self.mid_frame.winfo_rooty() + self.mid_frame.winfo_height() * 0.45 - self.bg_canvas.winfo_rooty()
-            top_band = S(76)
-            rel_y = wy - top_band
-            frac = max(0.0, min(1.0, rel_y / max(1, bh - top_band)))
-            gr, gg, gb = gradient_rgb_at_frac(frac)
-            bg = hex_color(gr, gg, gb)
-            head = hex_color(int(gr * 0.86), int(gg * 0.86), int(gb * 0.86) + 6)
-            self.mid_frame.configure(bg=bg)
-            self.tree.configure(style="Glass.Treeview")
-            st = self._tree_style
-            st.configure("Glass.Treeview", background=bg, fieldbackground=bg, foreground=TEXT,
-                         bordercolor=bg, lightcolor=bg, darkcolor=bg, borderwidth=0, relief="flat",
-                         rowheight=S(38), font=("Microsoft YaHei UI", 10))
-            st.map("Glass.Treeview", background=[("selected", "#6a3588")], foreground=[("selected", "#ffffff")])
-            st.configure("Glass.Treeview.Heading", background=head, foreground="#f6f1ff",
-                         borderwidth=0, relief="flat", padding=(6, S(10)), font=("Microsoft YaHei UI", 10, "bold"))
-        except Exception:
-            pass
 
     def _layout_main(self):
         c = self.bg_canvas
@@ -845,7 +1218,7 @@ class App(tk.Tk):
 
         mid_y = tool_y + S(44)
         mid_h = max(S(120), log_y - S(10) - mid_y)
-        self.mid_frame.place(x=pad, y=mid_y, width=inner_w, height=mid_h)
+        self.tree.place(x=pad, y=mid_y, width=inner_w, height=mid_h)
 
     def _draw_bg_overlays(self):
         c = self.bg_canvas
@@ -1057,11 +1430,8 @@ class App(tk.Tk):
                                 font=("Consolas", 10), padx=S(12), pady=S(8))
         self.log_text.pack(fill="both", expand=True, padx=S(4), pady=S(4))
 
-        # Mod 列表面板
-        mid = self._card_frame(self.bg_canvas)
-        self.mid_frame = mid
-        self.tree = ttk.Treeview(mid, columns=("check", "name", "local", "online", "src", "status"),
-                                 show="headings", selectmode="extended", height=10)
+        # Mod 列表（直接绘制在背景画布上的透明列表，无实色底块）
+        self.tree = TransparentTree(self.bg_canvas, self)
         heads = {"check": ("安装", S(64)), "name": ("Mod 名称", S(360)), "local": ("本地版本", S(130)),
                  "online": ("上线版本", S(130)), "src": ("来源", S(130)), "status": ("状态", S(160))}
         for c, (txt, w) in heads.items():
@@ -1070,10 +1440,6 @@ class App(tk.Tk):
         self.tree.tag_configure("ok", foreground=MINT)
         self.tree.tag_configure("upd", foreground=PINK_BRIGHT)
         self.tree.tag_configure("dim", foreground=DIM)
-        sb = SlimScrollbar(mid, command=self.tree.yview, bg=BG_CARD)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True, padx=(S(6), 0), pady=S(6))
-        sb.pack(side="right", fill="y", padx=(0, S(4)), pady=S(8))
         self.tree.bind("<Double-1>", self._toggle_click)
         self.tree.bind("<space>", self._toggle_key)
 
@@ -1126,13 +1492,14 @@ class App(tk.Tk):
             self.help_view.place_forget()
             self._layout_main()
             self.card_frame.lift()
-            self.mid_frame.lift()
+            self.tree.redraw()
             self.log_card.lift()
             self.bot_bar.lift()
             b1.configure_state(kind="white")
             b2.configure_state(kind="nav")
         else:
-            for w in (self.card_frame, self.mid_frame, self.log_card, self.bot_bar):
+            self.tree.place_forget()
+            for w in (self.card_frame, self.log_card, self.bot_bar):
                 w.place_forget()
             top_h = S(76)
             pad = S(24)
@@ -1143,10 +1510,9 @@ class App(tk.Tk):
         self._draw_bg_overlays()
 
     def _apply_filter(self):
+        visible = []
         for e in self.entries:
             mid = e["id"]
-            if not self.tree.exists(mid):
-                continue
             loc = self.local_versions.get(mid, "…")
             onl = self.online_versions.get(mid, "…")
             show = True
@@ -1156,11 +1522,9 @@ class App(tk.Tk):
                 show = (loc not in ("未安装", "…") and onl not in ("查询中…", "获取失败", "…")
                         and not loc.endswith("条") and loc != "未知版本"
                         and norm_ver(loc) != norm_ver(onl))
-            in_tree = mid in self.tree.get_children("")
-            if show and not in_tree:
-                self.tree.insert("", "end", iid=mid)
-            elif not show and in_tree:
-                self.tree.delete(mid)
+            if show:
+                visible.append(mid)
+        self.tree.set_order(visible)
 
     def log(self, msg: str):
         self.queue.put(("log", msg))
@@ -1250,8 +1614,7 @@ class App(tk.Tk):
         return e
 
     def _reload_table(self):
-        for i in self.tree.get_children(""):
-            self.tree.delete(i)
+        self.tree.clear()
         self.entries = core.order_mods(self.manifest.get("mods", []))
         overrides = self.cfg.setdefault("overrides", {})
         self.online_versions = {}
