@@ -732,7 +732,7 @@ class App(tk.Tk):
             return
         self._drag_target = None
         # SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE: move outer frame only, no layout/gradient redraw
-        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, t[0], t[1], 0, 0, 0x0001 | 0x0004 | 0x0010 | 0x0040)
+        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, t[0], t[1], 0, 0, 0x0001 | 0x0004 | 0x0010)
 
     def _end_drag(self, _e):
         if getattr(self, "_move_after", None):
@@ -807,6 +807,8 @@ class App(tk.Tk):
         top_h = S(76)
         card_h = S(118)
         card_y = top_h + S(44)
+        self._hdr.place_configure(width=W)
+        self._hdr.lift()
         self.card_frame.place(x=pad, y=card_y, width=inner_w, height=card_h)
 
         tool_y = card_y + card_h + S(10)
@@ -934,9 +936,12 @@ class App(tk.Tk):
         self.bg_canvas = tk.Canvas(self, highlightthickness=0, bd=0, bg=TOP_BG)
         self.bg_canvas.place(x=0, y=0, relwidth=1, relheight=1)
 
-        # 左上 logo + 标题（底色与顶部色带完全一致，隐形融入）
-        left = tk.Frame(self.bg_canvas, bg=TOP_BG, highlightthickness=0, bd=0)
-        left.place(x=S(24), y=S(16), height=S(44))
+        # 整行顶栏容器（底色与顶部色带完全一致，视觉隐形，整行空白均可拖动）
+        hdr = tk.Frame(self.bg_canvas, bg=TOP_BG, highlightthickness=0, bd=0)
+        self._hdr = hdr
+        hdr.place(x=0, y=0, width=max(200, self.winfo_width()), height=S(72))
+        left = tk.Frame(hdr, bg=TOP_BG, highlightthickness=0, bd=0)
+        left.place(x=S(24), y=S(14), height=S(44))
         logo_lbl = None
         if self.logo_small:
             logo_lbl = tk.Label(left, image=self.logo_small, bg=TOP_BG, bd=0)
@@ -944,16 +949,9 @@ class App(tk.Tk):
         tlabel = tk.Label(left, text="bighead-mods", bg=TOP_BG, fg=TEXT,
                           font=tkfont.Font(family="Segoe UI", size=15, weight="bold"))
         tlabel.pack(side="left", padx=(S(12), 0))
-        for w in (left, tlabel, logo_lbl):
-            if w is not None:
-                w.bind("<ButtonPress-1>", self._start_drag)
-                w.bind("<B1-Motion>", self._do_drag)
-                w.bind("<ButtonRelease-1>", self._end_drag)
-                w.bind("<Double-Button-1>", lambda _e: (self._toggle_max(), "break")[1])
-
         # 右上窗口控制键（只有 — □ ×，纯文字 hover 无方块底）
-        ctrl = tk.Frame(self.bg_canvas, bg=TOP_BG, highlightthickness=0, bd=0)
-        ctrl.place(relx=1.0, x=S(-22), y=S(24), anchor="ne")
+        ctrl = tk.Frame(hdr, bg=TOP_BG, highlightthickness=0, bd=0)
+        ctrl.place(relx=1.0, x=S(-22), y=S(22), anchor="ne")
         self._hdr_ctrl = ctrl
         for sym, cmd in (("—", self._minimize), ("□", self._toggle_max), ("✕", self._close)):
             b = tk.Label(ctrl, text=sym, bg=TOP_BG, fg="#e6dcff", width=3, height=1,
@@ -964,10 +962,16 @@ class App(tk.Tk):
             b.bind("<Button-1>", lambda _e, fn=cmd: (fn(), "break")[1])
 
         # 正中央胶囊导航
-        self.nav_canvas = tk.Canvas(self.bg_canvas, width=S(330), height=S(44), bg=TOP_BG, highlightthickness=0, bd=0)
-        self.nav_canvas.place(relx=0.5, y=S(16), anchor="n")
+        self.nav_canvas = tk.Canvas(hdr, width=S(330), height=S(44), bg=TOP_BG, highlightthickness=0, bd=0)
+        self.nav_canvas.place(relx=0.5, y=S(14), anchor="n")
         self.nav_buttons = {}
         self._layout_nav()
+        for w in (hdr, left, tlabel, logo_lbl, self.nav_canvas):
+            if w is not None:
+                w.bind("<ButtonPress-1>", self._start_drag)
+                w.bind("<B1-Motion>", self._do_drag)
+                w.bind("<ButtonRelease-1>", self._end_drag)
+                w.bind("<Double-Button-1>", lambda _e: (self._toggle_max(), "break")[1])
 
         self.filter_items = ["全部", "已勾选", "可更新"]
         self.force_var = tk.BooleanVar(value=False)
