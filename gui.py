@@ -590,162 +590,172 @@ class App(tk.Tk):
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         x = max(0, (sw - w) // 2)
         y = max(0, (sh - h) // 2 - S(20))
-        self.geometry(f"{w}x{h}+{x}+{y}")
+        u32 = getattr(self, "_u32", None)
+        if u32:
+            u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, x, y, w, h, 0x0004 | 0x0040)
+        else:
+            self.geometry(f"{w}x{h}+{x}+{y}")
+
+    def _setup_u32(self, u32):
+        u32.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(_RECT)]
+        u32.GetWindowRect.restype = wintypes.BOOL
+        u32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
+        u32.SetWindowPos.restype = wintypes.BOOL
+        u32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+        u32.ShowWindow.restype = wintypes.BOOL
+        u32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, ctypes.c_size_t, ctypes.c_ssize_t]
+        u32.SendMessageW.restype = ctypes.c_ssize_t
+        u32.ReleaseCapture.argtypes = []
+        u32.ReleaseCapture.restype = wintypes.BOOL
+        u32.MonitorFromWindow.argtypes = [wintypes.HWND, wintypes.DWORD]
+        u32.MonitorFromWindow.restype = wintypes.HANDLE
+        u32.GetMonitorInfoW.argtypes = [wintypes.HANDLE, ctypes.POINTER(_MONITORINFO)]
+        u32.GetMonitorInfoW.restype = wintypes.BOOL
+        u32.GetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int]
+        u32.GetWindowLongW.restype = ctypes.c_long
+        u32.SetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_long]
+        u32.SetWindowLongW.restype = ctypes.c_long
 
     def _make_frameless(self):
-        """Windows 无边框窗口：WM_NCCALCSIZE 清零非客户区(无顶部/四周黑边)，原生 HTCAPTION 拖动与边缘缩放。"""
+        """纯 Tk overrideredirect(WS_POPUP) 无边框：无原生标题栏/黑边、不装 WndProc 钩子，避免子类回调死锁。"""
         if os.name != "nt":
             return
         try:
             self.update_idletasks()
-            hwnd = self._hwnd()
             u32 = ctypes.windll.user32
-            dwm = ctypes.windll.dwmapi
+            self._setup_u32(u32)
             self._u32 = u32
 
-            u32.GetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int]
-            u32.GetWindowLongW.restype = ctypes.c_long
-            u32.SetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_long]
-            u32.SetWindowLongW.restype = ctypes.c_long
-            u32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
-            u32.GetWindowLongPtrW.restype = ctypes.c_void_p
-            u32.SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_void_p]
-            u32.SetWindowLongPtrW.restype = ctypes.c_void_p
-            u32.CallWindowProcW.argtypes = [ctypes.c_void_p, wintypes.HWND, wintypes.UINT, ctypes.c_size_t, ctypes.c_ssize_t]
-            u32.CallWindowProcW.restype = ctypes.c_ssize_t
-            u32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, ctypes.c_size_t, ctypes.c_ssize_t]
-            u32.SendMessageW.restype = ctypes.c_ssize_t
-            u32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
-            u32.SetWindowPos.restype = wintypes.BOOL
-            u32.IsZoomed.argtypes = [wintypes.HWND]
-            u32.IsZoomed.restype = wintypes.BOOL
-            u32.ScreenToClient.argtypes = [wintypes.HWND, ctypes.POINTER(_POINT)]
-            u32.ScreenToClient.restype = wintypes.BOOL
-            u32.GetClientRect.argtypes = [wintypes.HWND, ctypes.POINTER(_RECT)]
-            u32.GetClientRect.restype = wintypes.BOOL
-            u32.MonitorFromWindow.argtypes = [wintypes.HWND, wintypes.DWORD]
-            u32.MonitorFromWindow.restype = wintypes.HANDLE
-            u32.GetMonitorInfoW.argtypes = [wintypes.HANDLE, ctypes.POINTER(_MONITORINFO)]
-            u32.GetMonitorInfoW.restype = wintypes.BOOL
+            # 纯 WS_POPUP 无边框；加 WS_EX_APPWINDOW 保证任务栏图标与 Alt+Tab 正常
+            self.overrideredirect(True)
+            hwnd = int(self.wm_frame(), 16)
+            GWL_EXSTYLE = -20
+            WS_EX_APPWINDOW = 0x00040000
+            WS_EX_TOOLWINDOW = 0x00000080
+            ex = u32.GetWindowLongW(hwnd, GWL_EXSTYLE)
+            ex = (ex & ~WS_EX_TOOLWINDOW) | WS_EX_APPWINDOW
+            u32.SetWindowLongW(hwnd, GWL_EXSTYLE, ex)
+
+            dwm = ctypes.windll.dwmapi
             dwm.DwmSetWindowAttribute.argtypes = [wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD]
-            dwm.DwmExtendFrameIntoClientArea.argtypes = [wintypes.HWND, ctypes.POINTER(_MARGINS)]
-
-            GWL_STYLE = -16
-            WS_CAPTION = 0x00C00000
-            WS_THICKFRAME = 0x00040000
-            style = u32.GetWindowLongW(hwnd, GWL_STYLE)
-            style = (style & ~WS_CAPTION) | WS_THICKFRAME
-            u32.SetWindowLongW(hwnd, GWL_STYLE, style)
-
-            for attr, val in ((20, 1), (33, 2), (34, 0xFFFFFFFE)):
+            for attr, val in ((20, 1), (33, 2)):
                 v = ctypes.c_int(val)
                 dwm.DwmSetWindowAttribute(wintypes.HWND(hwnd), attr, ctypes.byref(v), 4)
-            m = _MARGINS(1, 1, 1, 1)
-            dwm.DwmExtendFrameIntoClientArea(wintypes.HWND(hwnd), ctypes.byref(m))
 
-            self._nc_excl = []
-            self._nc_hdr_h = S(66)
-
-            def wnd_proc(h, msg, wp, lp):
-                try:
-                    if msg == 0x0083:  # WM_NCCALCSIZE
-                        if wp:
-                            if u32.IsZoomed(h):
-                                params = ctypes.cast(lp, ctypes.POINTER(_NCCALCSIZE_PARAMS)).contents
-                                mi = _MONITORINFO()
-                                mi.cbSize = ctypes.sizeof(_MONITORINFO)
-                                mon = u32.MonitorFromWindow(h, 2)
-                                if u32.GetMonitorInfoW(mon, ctypes.byref(mi)):
-                                    rc = params.rgrc[0]
-                                    rc.left, rc.top = mi.rcWork.left, mi.rcWork.top
-                                    rc.right, rc.bottom = mi.rcWork.right, mi.rcWork.bottom
-                            return 0
-                    elif msg == 0x0084:  # WM_NCHITTEST
-                        sx = ctypes.c_short(lp & 0xFFFF).value
-                        sy = ctypes.c_short((lp >> 16) & 0xFFFF).value
-                        pt = _POINT(sx, sy)
-                        u32.ScreenToClient(h, ctypes.byref(pt))
-                        rc = _RECT()
-                        u32.GetClientRect(h, ctypes.byref(rc))
-                        if not u32.IsZoomed(h):
-                            b = max(6, S(8))
-                            lft, rgt = pt.x < b, pt.x >= rc.right - b
-                            top, bot = pt.y < b, pt.y >= rc.bottom - b
-                            if top and lft:
-                                return 13
-                            if top and rgt:
-                                return 14
-                            if bot and lft:
-                                return 16
-                            if bot and rgt:
-                                return 17
-                            if lft:
-                                return 10
-                            if rgt:
-                                return 11
-                            if top:
-                                return 12
-                            if bot:
-                                return 15
-                        if pt.y < self._nc_hdr_h:
-                            for x0, y0, x1, y1 in self._nc_excl:
-                                if x0 <= pt.x <= x1 and y0 <= pt.y <= y1:
-                                    return 1  # HTCLIENT
-                            return 2  # HTCAPTION
-                        return 1  # HTCLIENT
-                except Exception:
-                    pass
-                return u32.CallWindowProcW(self._old_wndproc, h, msg, wp, lp)
-
-            self._wndproc_cb = ctypes.WINFUNCTYPE(ctypes.c_ssize_t, wintypes.HWND, wintypes.UINT, ctypes.c_size_t, ctypes.c_ssize_t)(wnd_proc)
-            cb_ptr = ctypes.cast(self._wndproc_cb, ctypes.c_void_p)
-            self._old_wndproc = u32.SetWindowLongPtrW(wintypes.HWND(hwnd), -4, cb_ptr)
-            u32.SetWindowPos(wintypes.HWND(hwnd), None, 0, 0, 0, 0, 0x0020 | 0x0002 | 0x0001 | 0x0004)
-            self.after(150, self._update_nc_exclude)
+            # SWP_FRAMECHANGED 生效且不激活窗口
+            u32.SetWindowPos(wintypes.HWND(hwnd), None, 0, 0, 0, 0, 0x0020 | 0x0002 | 0x0001 | 0x0004 | 0x0010 | 0x0040)
+            self._maxed = False
+            self._restore_rect = None
+            self.bind("<Map>", self._on_map, add="+")
         except Exception as e:
             print("frameless fallback:", e)
 
     def _hwnd(self):
-        try:
-            return int(self.wm_frame(), 16)
-        except Exception:
-            return self.winfo_id()
+        return int(self.wm_frame(), 16)
+
+    def _work_area(self):
+        u32 = self._u32
+        hwnd = self._hwnd()
+        mi = _MONITORINFO()
+        mi.cbSize = ctypes.sizeof(_MONITORINFO)
+        mon = u32.MonitorFromWindow(wintypes.HWND(hwnd), 2)
+        if u32.GetMonitorInfoW(mon, ctypes.byref(mi)):
+            return (mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom)
+        return (0, 0, self.winfo_screenwidth(), self.winfo_screenheight())
+
+    def _set_rect(self, x, y, w, h):
+        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, int(x), int(y), int(w), int(h), 0x0004)
 
     def _toggle_max(self):
+        u32 = getattr(self, "_u32", None)
+        if not u32 or self._maxed:
+            if self._maxed and u32:
+                self._maxed = False
+                x, y, w, h = self._restore_rect or (100, 100, S(1360), S(960))
+                self._set_rect(x, y, w, h)
+            return
+        hwnd = self._hwnd()
+        rc = _RECT()
+        u32.GetWindowRect(wintypes.HWND(hwnd), ctypes.byref(rc))
+        self._restore_rect = (rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top)
+        wl, wt, wr, wb = self._work_area()
+        self._set_rect(wl, wt, wr - wl, wb - wt)
+        self._maxed = True
+
+    def _minimize(self):
+        u32 = getattr(self, "_u32", None)
+        if u32:
+            u32.ShowWindow(wintypes.HWND(self._hwnd()), 6)  # SW_MINIMIZE
+
+    def _on_map(self, _e):
+        # overrideredirect 窗口最小化后点击任务栏还原时，确保尺寸位置正确重绘
+        if self.winfo_ismapped() and self._maxed and self._restore_rect:
+            pass
+
+    def _start_drag(self, e):
         u32 = getattr(self, "_u32", None)
         if not u32:
             return
         hwnd = self._hwnd()
-        sc = 0xF120 if u32.IsZoomed(hwnd) else 0xF030
-        u32.SendMessageW(wintypes.HWND(hwnd), 0x0112, sc, 0)
+        if self._maxed:
+            frac = max(0.15, min(0.85, (e.x_root - self.winfo_rootx()) / max(1, self.winfo_width())))
+            rw, rh = (self._restore_rect[2], self._restore_rect[3]) if self._restore_rect else (S(1360), S(960))
+            rx = int(e.x_root - rw * frac)
+            ry = max(0, int(e.y_root - S(24)))
+            self._maxed = False
+            self._set_rect(rx, ry, rw, rh)
+            self._drag_off = (e.x_root - rx, e.y_root - ry)
+        else:
+            rc = _RECT()
+            u32.GetWindowRect(wintypes.HWND(hwnd), ctypes.byref(rc))
+            self._drag_off = (e.x_root - rc.left, e.y_root - rc.top)
+        self._dragging = True
+        self._drag_target = None
+        self._move_after = None
 
-    def _minimize(self):
-        u32 = getattr(self, "_u32", None)
-        if not u32:
+    def _do_drag(self, e):
+        if not getattr(self, "_dragging", False):
             return
-        u32.SendMessageW(wintypes.HWND(self._hwnd()), 0x0112, 0xF020, 0)
+        self._drag_target = (int(e.x_root - self._drag_off[0]), int(e.y_root - self._drag_off[1]))
+        if not self._move_after:
+            self._move_after = self.after(8, self._flush_move)
 
-    def _update_nc_exclude(self):
-        try:
-            if self.winfo_width() < 20:
-                return
-            bx, by = self.winfo_rootx(), self.winfo_rooty()
-            rects = []
-            for w in (self._hdr_ctrl, self.nav_canvas):
-                x0, y0 = w.winfo_rootx() - bx - S(6), w.winfo_rooty() - by - S(6)
-                rects.append((x0, y0, x0 + w.winfo_width() + S(12), y0 + w.winfo_height() + S(12)))
-            self._nc_excl = rects
-            self._nc_hdr_h = max(S(66), self._hdr.winfo_rooty() - by + self._hdr.winfo_height())
-        except Exception:
-            pass
+    def _flush_move(self):
+        self._move_after = None
+        t = getattr(self, "_drag_target", None)
+        if not t:
+            return
+        self._drag_target = None
+        # SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE: move outer frame only, no layout/gradient redraw
+        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, t[0], t[1], 0, 0, 0x0001 | 0x0004 | 0x0010 | 0x0040)
+
+    def _end_drag(self, _e):
+        if getattr(self, "_move_after", None):
+            self.after_cancel(self._move_after)
+            self._move_after = None
+        self._flush_move()
+        self._dragging = False
+
+    def _start_resize(self, e):
+        if self._maxed:
+            return "break"
+        self._rs = (e.x_root, e.y_root, self.winfo_width(), self.winfo_height())
+        return "break"
+
+    def _do_resize(self, e):
+        if not getattr(self, "_rs", None) or self._maxed:
+            return
+        x0, y0, w0, h0 = self._rs
+        nw = max(self.minsize()[0], w0 + (e.x_root - x0))
+        nh = max(self.minsize()[1], h0 + (e.y_root - y0))
+        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, 0, 0, int(nw), int(nh), 0x0002 | 0x0004 | 0x0010 | 0x0040)
 
     def _on_configure(self, e=None):
         w, h = self.winfo_width(), self.winfo_height()
         ws = (w, h)
         if ws != getattr(self, "_last_win_size", None) and not self._grad_after:
             self._last_win_size = ws
-            self._grad_after = self.after(30, self._draw_gradient)
-        self._update_nc_exclude()
+            self._grad_after = self.after(40, self._draw_gradient)
 
     def _draw_gradient(self):
         self._grad_after = None
@@ -934,11 +944,19 @@ class App(tk.Tk):
 
         left = tk.Frame(hdr, bg=BG_HEADER)
         left.pack(side="left", padx=S(20))
+        logo_lbl = None
         if self.logo_small:
-            tk.Label(left, image=self.logo_small, bg=BG_HEADER, bd=0).pack(side="left", padx=(0, S(12)))
+            logo_lbl = tk.Label(left, image=self.logo_small, bg=BG_HEADER, bd=0)
+            logo_lbl.pack(side="left", padx=(0, S(12)))
         tlabel = tk.Label(left, text="bighead-mods", bg=BG_HEADER, fg=TEXT,
                           font=tkfont.Font(family="Segoe UI", size=15, weight="bold"))
         tlabel.pack(side="left")
+        for w in (hdr, left, tlabel, logo_lbl):
+            if w is not None:
+                w.bind("<ButtonPress-1>", self._start_drag)
+                w.bind("<B1-Motion>", self._do_drag)
+                w.bind("<ButtonRelease-1>", self._end_drag)
+                w.bind("<Double-Button-1>", lambda _e: (self._toggle_max(), "break")[1])
 
         # 右侧窗口控制键 — □ × 和刷新胶囊（同一行）
         ctrl = tk.Frame(hdr, bg=BG_HEADER)
@@ -1027,6 +1045,11 @@ class App(tk.Tk):
                                   kind="dark", height=48, padx=26, parent_bg="#140b2a")
         self.btn_all.pack(side="right", padx=S(8), pady=S(14))
 
+        grip = tk.Label(bot, text="◢", bg="#140b2a", fg="#7b6aa8", cursor="size_nw_se",
+                        font=("Segoe UI", 10))
+        grip.place(relx=1.0, x=S(-4), rely=1.0, y=S(-2), anchor="se")
+        grip.bind("<ButtonPress-1>", self._start_resize)
+        grip.bind("<B1-Motion>", self._do_resize)
         self.bot_bar = bot
 
         logc = self._card_frame(self.main_view)
@@ -1176,12 +1199,6 @@ class App(tk.Tk):
     def _close(self):
         self._save_cfg()
         save_json(cfg_dir() / "online-cache.json", self.online_cache)
-        try:
-            if getattr(self, "_old_wndproc", None) and os.name == "nt":
-                ctypes.windll.user32.SetWindowLongPtrW(wintypes.HWND(self._hwnd()), -4, ctypes.c_void_p(self._old_wndproc))
-                self._old_wndproc = None
-        except Exception:
-            pass
         self.destroy()
 
     def pick_target(self):
