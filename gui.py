@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""bighead-mods 图形操作界面（Vodka 深色紫粉风格，4K 抗锯齿圆角）。"""
+"""bighead-mods 图形操作界面（无边框一体顶栏 + 黑粉紫渐变 + 4K 抗锯齿）。"""
 
 import base64
 import copy
 import ctypes
+from ctypes import wintypes
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
@@ -26,20 +26,19 @@ import install as core
 import icon_data
 
 
-BG_DEEP = "#0d0819"
-BG_HEADER = "#28124f"
-BG_NAV_BOX = "#170b2e"
-BG_CARD = "#160e29"
-BG_CARD_ALT = "#1b1233"
-BG_PILL = "#271b43"
-BG_PILL_HOV = "#342556"
-BORDER = "#25183f"
+BG_TOP = "#2a1054"
+BG_DEEP = "#0d0718"
+BG_HEADER = BG_TOP
+BG_NAV_BOX = "#170a2e"
+BG_CARD = "#150c28"
+BG_PILL = "#281b44"
+BG_PILL_HOV = "#36265a"
 PINK = "#f75b9e"
 PINK_BRIGHT = "#ff77b4"
-TEXT = "#f5f0ff"
-MUTED = "#b6a8d8"
+TEXT = "#f6f1ff"
+MUTED = "#c0b2e0"
 MINT = "#8ce8c3"
-DIM = "#8d80ad"
+DIM = "#9a8cc2"
 
 TTL = 15 * 60
 UI_SCALE = 1.0
@@ -58,16 +57,43 @@ def enable_dpi_awareness():
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(2)
     except Exception:
-        try:
-            ctypes.windll.user32.SetProcessDPIAware()
-        except Exception:
-            pass
+        pass
 
 
 def colorref(hex_s: str) -> int:
     hex_s = hex_s.lstrip("#")
-    r, g, b = int(hex_s[0:2], 16), int(hex_s[2:4], 16), int(hex_s[4:6], 16)
+    r, g, b = int(hex_s[0:2], 16), int(hex_s[2:4], 16), int(hex_s[5:7], 16)
     return r | (g << 8) | (b << 16)
+
+
+def hex_color(r, g, b) -> str:
+    return f"#{int(max(0,min(255,r))):02x}{int(max(0,min(255,g))):02x}{int(max(0,min(255,b))):02x}"
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def gradient_rgb_at_frac(f: float):
+    """f=0 是顶部(紫), f=1 是底部(黑)。插值: 顶部紫 -> 上粉紫 -> 中亮粉 -> 下暗粉 -> 底黑。"""
+    stops = [
+        (0.0, (42, 16, 84)),
+        (0.22, (88, 28, 138)),
+        (0.46, (236, 72, 150)),
+        (0.72, (95, 22, 82)),
+        (1.0, (9, 6, 15)),
+    ]
+    for i in range(len(stops) - 1):
+        f0, c0 = stops[i]
+        f1, c1 = stops[i + 1]
+        if f0 <= f <= f1:
+            t = (f - f0) / max(1e-6, (f1 - f0))
+            return (lerp(c0[0], c1[0], t), lerp(c0[1], c1[1], t), lerp(c0[2], c1[2], t))
+    return stops[-1][1]
+
+
+def gradient_hex_at_frac(f: float) -> str:
+    return hex_color(*gradient_rgb_at_frac(f))
 
 
 def cfg_dir() -> Path:
@@ -103,7 +129,7 @@ _PILL_IMGS = {}
 
 
 def pill_photo(w: int, h: int, fill_hex: str, bg_hex: str):
-    """Pillow 4x 超采样抗锯齿圆角胶囊背景 + 外圈同色打底避免锯齿毛边。"""
+    """4x 超采样抗锯齿圆角胶囊（带纯色外底，圆边完全贴合父背景）。"""
     key = (int(w), int(h), fill_hex.lower(), bg_hex.lower())
     if key in _PILL_IMGS:
         return _PILL_IMGS[key]
@@ -111,11 +137,130 @@ def pill_photo(w: int, h: int, fill_hex: str, bg_hex: str):
     W, H = max(4, w * ss), max(4, h * ss)
     im = Image.new("RGBA", (W, H), bg_hex)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((ss * 1, ss * 1, W - ss - 1, H - ss - 1), radius=max(4, (H - 2 * ss) // 2), fill=fill_hex)
+    d.rounded_rectangle((ss, ss, W - ss - 1, H - ss - 1), radius=max(4, (H - 2 * ss) // 2), fill=fill_hex)
     im = im.resize((w, h), Image.Resampling.LANCZOS)
     ph = ImageTk.PhotoImage(im)
     _PILL_IMGS[key] = ph
     return ph
+
+
+def center_text(canvas, x, y, text, font, fill):
+    """按文字真实渲染包围盒精确居中，解决中文/图标上下偏移。"""
+    t = canvas.create_text(0, 0, text=text, font=font, fill=fill, anchor="center")
+    b = canvas.bbox(t)
+    if b:
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        canvas.move(t, x - cx, y - cy)
+    else:
+        canvas.coords(t, x, y)
+    return t
+
+
+_PILL_RGBA_IMGS = {}
+
+
+def pill_photo_rgba(w: int, h: int, fill_hex: str):
+    key = (int(w), int(h), fill_hex.lower())
+    if key in _PILL_RGBA_IMGS:
+        return _PILL_RGBA_IMGS[key]
+    ss = 4
+    W, H = max(4, w * ss), max(4, h * ss)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((ss, ss, W - ss - 1, H - ss - 1), radius=max(4, (H - 2 * ss) // 2), fill=fill_hex)
+    im = im.resize((w, h), Image.Resampling.LANCZOS)
+    ph = ImageTk.PhotoImage(im)
+    _PILL_RGBA_IMGS[key] = ph
+    return ph
+
+
+class CanvasPill:
+    def __init__(self, canvas, text, command, kind="dark", height=34, padx=22):
+        self.canvas = canvas
+        self.txt = text
+        self.command = command
+        self.kind = kind
+        self.h = S(height)
+        self.f = tkfont.Font(family="Microsoft YaHei UI", size=10, weight="bold")
+        self.w = max(self.f.measure(text) + S(padx) * 2, self.h)
+        self.hovered = False
+        self.tag = f"cpill_{id(self)}"
+        self.x = 0
+        self.y = 0
+
+    def place(self, x, y):
+        self.x, self.y = x, y
+
+    def draw(self):
+        self.canvas.delete(self.tag)
+        fill = (PINK_BRIGHT if self.hovered else PINK) if self.kind == "pink" else ("#3d2a68" if self.hovered else BG_PILL)
+        fg = "#1a1028" if self.kind == "pink" else TEXT
+        ph = pill_photo_rgba(self.w, self.h, fill)
+        self.canvas.create_image(self.x, self.y, anchor="nw", image=ph, tags=(self.tag, "tool_overlay"))
+        t = self.canvas.create_text(self.x + self.w / 2, self.y + self.h / 2, text=self.txt,
+                                    font=self.f, fill=fg, anchor="center", tags=(self.tag, "tool_overlay"))
+        b = self.canvas.bbox(t)
+        if b:
+            self.canvas.move(t, (self.x + self.w / 2) - (b[0] + b[2]) / 2, (self.y + self.h / 2) - (b[1] + b[3]) / 2)
+        self._ph = ph
+
+    def bind_all(self):
+        for mode, fn in (("<Enter>", self._enter), ("<Leave>", self._leave), ("<Button-1>", self._click)):
+            self.canvas.tag_bind(self.tag, mode, fn)
+
+    def _enter(self, _e):
+        self.hovered = True
+        self.draw()
+        return "break"
+
+    def _leave(self, _e):
+        self.hovered = False
+        self.draw()
+        return "break"
+
+    def _click(self, _e):
+        self.command()
+        return "break"
+
+
+class CanvasSwitch:
+    def __init__(self, canvas, label, variable):
+        self.canvas = canvas
+        self.label = label
+        self.var = variable
+        self.x = 0
+        self.y = 0
+        self.tag = f"csw_{id(self)}"
+        self.track_w = S(44)
+        self.h = S(22)
+        self.f = tkfont.Font(family="Microsoft YaHei UI", size=10)
+        self.tw = self.f.measure(label)
+        self.w = self.track_w + S(12) + self.tw
+
+    def place(self, x, y):
+        self.x, self.y = x, y
+
+    def draw(self):
+        self.canvas.delete(self.tag)
+        on = bool(self.var.get())
+        fill = PINK if on else "#34245a"
+        ph = pill_photo_rgba(self.track_w, self.h, fill)
+        y0 = self.y
+        self.canvas.create_image(self.x, y0, anchor="nw", image=ph, tags=(self.tag, "tool_overlay"))
+        d = self.h - S(8)
+        cx = (self.x + self.track_w - d / 2 - S(3)) if on else (self.x + d / 2 + S(3))
+        self.canvas.create_oval(cx - d / 2, y0 + (self.h - d) / 2, cx + d / 2, y0 + (self.h + d) / 2,
+                                fill="#1c102c" if on else "#e0d6f5", outline="", tags=(self.tag, "tool_overlay"))
+        self.canvas.create_text(self.x + self.track_w + S(10), y0 + self.h / 2, text=self.label,
+                                font=self.f, fill=TEXT, anchor="w", tags=(self.tag, "tool_overlay"))
+        self._ph = ph
+
+    def bind_all(self):
+        self.canvas.tag_bind(self.tag, "<Button-1>", self._toggle)
+
+    def _toggle(self, _e):
+        self.var.set(not bool(self.var.get()))
+        return "break"
 
 
 class PillButton(tk.Canvas):
@@ -145,23 +290,28 @@ class PillButton(tk.Canvas):
         if self.kind == "pink":
             return (PINK if not self.hovered else PINK_BRIGHT), "#1a1028"
         if self.kind == "nav":
-            return ("#2d1e4f" if self.hovered else BG_NAV_BOX), TEXT
+            return ("#2b1c4c" if self.hovered else BG_NAV_BOX), TEXT
         return (BG_PILL_HOV if self.hovered else BG_PILL), TEXT
 
     def _draw(self):
         self.delete("all")
         fill, fg = self._colors()
-        bg = BG_NAV_BOX if self.kind == "nav" else self.bg_c
+        bg = self.bg_c
         ph = pill_photo(self.w, self.h, fill, bg)
         self._ph = ph
         self.create_image(0, 0, anchor="nw", image=ph)
-        self.create_text(self.w / 2, self.h / 2 + S(1), text=self.txt, font=self.f, fill=fg)
+        center_text(self, self.w / 2, self.h / 2, self.txt, self.f, fg)
 
     def set_text(self, t):
         self.txt = t
         nw = max(self.f.measure(t) + self.padx * 2, self.h)
         self.w = nw
         self.configure(width=nw)
+        self._draw()
+
+    def set_parent_bg(self, hex_c):
+        self.bg_c = hex_c
+        self.configure(bg=hex_c)
         self._draw()
 
     def _enter(self, _e):
@@ -186,13 +336,14 @@ class PillButton(tk.Canvas):
 
 
 class Switch(tk.Canvas):
-    def __init__(self, parent, label, variable, parent_bg=BG_DEEP):
-        super().__init__(parent, width=S(230), height=S(32), bg=parent_bg, highlightthickness=0, bd=0, cursor="hand2")
+    def __init__(self, parent, label, variable, parent_bg=None):
+        bg = parent_bg or BG_DEEP
+        super().__init__(parent, width=S(230), height=S(34), bg=bg, highlightthickness=0, bd=0, cursor="hand2")
         self.var = variable
         self.label = label
         self.h = S(22)
         self.track_w = S(44)
-        self.track_x = S(10)
+        self.track_x = S(8)
         self.bind("<Button-1>", self._toggle)
         self.var.trace_add("write", lambda *_: self.draw())
         self.draw()
@@ -200,25 +351,27 @@ class Switch(tk.Canvas):
     def draw(self):
         self.delete("all")
         on = bool(self.var.get())
-        y0 = S(15) - self.h // 2
+        y0 = (S(34) - self.h) / 2
         fill = PINK if on else "#332358"
         ph = pill_photo(self.track_w, self.h, fill, self.cget("bg"))
         self._ph = ph
         self.create_image(self.track_x, y0, anchor="nw", image=ph)
-        d = max(6, self.h - S(8))
-        cx = (self.track_x + self.track_w - d // 2 - S(3)) if on else (self.track_x + d // 2 + S(3))
+        d = self.h - S(8)
+        cx = (self.track_x + self.track_w - d / 2 - S(3)) if on else (self.track_x + d / 2 + S(3))
         self.create_oval(cx - d / 2, y0 + (self.h - d) / 2, cx + d / 2, y0 + (self.h + d) / 2,
-                         fill="#1c102c" if on else "#d8cdf2", outline="")
-        self.create_text(self.track_x + self.track_w + S(10), S(16), text=self.label, anchor="w",
-                         font=tkfont.Font(family="Microsoft YaHei UI", size=10), fill=TEXT)
+                         fill="#1c102c" if on else "#e0d6f5", outline="")
+        # 文本用 canvas 精确垂直居中
+        center_text(self, self.track_x + self.track_w + S(12) + self.f_measure() / 2, S(17),
+                    self.label, tkfont.Font(family="Microsoft YaHei UI", size=10), TEXT)
+
+    def f_measure(self):
+        return tkfont.Font(family="Microsoft YaHei UI", size=10).measure(self.label)
 
     def _toggle(self, _e):
         self.var.set(not bool(self.var.get()))
 
 
 class SlimScrollbar(tk.Canvas):
-    """细长圆角滚动条：无箭头按钮，悬停变粉，支持拖拽。"""
-
     def __init__(self, parent, command=None, bg=BG_CARD):
         super().__init__(parent, width=S(10), bg=bg, highlightthickness=0, bd=0)
         self.command = command
@@ -240,17 +393,14 @@ class SlimScrollbar(tk.Canvas):
     def redraw(self):
         self.delete("all")
         h = self.winfo_height()
-        if h <= 2:
-            return
-        if self.last - self.first >= 0.999:
+        if h <= 2 or self.last - self.first >= 0.999:
             return
         top = max(S(4), int(self.first * h))
         bot = min(h - S(4), max(top + S(24), int(self.last * h)))
-        if bot > top:
-            color = PINK if (self.hovered or self.drag_start is not None) else "#3f2c68"
-            ph = pill_photo(S(6), bot - top, color, self.cget("bg"))
-            self._ph = ph
-            self.create_image(S(2), top, anchor="nw", image=ph)
+        color = PINK if (self.hovered or self.drag_start is not None) else "#3f2c68"
+        ph = pill_photo(S(6), max(8, bot - top), color, self.cget("bg"))
+        self._ph = ph
+        self.create_image(S(2), top, anchor="nw", image=ph)
 
     def _enter(self, _e):
         self.hovered = True
@@ -266,10 +416,8 @@ class SlimScrollbar(tk.Canvas):
         bot = min(h - S(4), max(top + S(24), int(self.last * h)))
         if top <= e.y <= bot:
             self.drag_start = e.y
-        else:
-            frac = max(0.0, min(1.0, e.y / max(1, h)))
-            if self.command:
-                self.command("moveto", str(frac))
+        elif self.command:
+            self.command("moveto", str(max(0.0, min(1.0, e.y / max(1, h)))))
 
     def _move(self, e):
         if self.drag_start is None:
@@ -277,11 +425,9 @@ class SlimScrollbar(tk.Canvas):
         h = max(1, self.winfo_height())
         delta = (e.y - self.drag_start) / h
         self.drag_start = e.y
+        span = max(0.01, self.last - self.first)
         if self.command:
-            span = max(0.01, self.last - self.first)
-        nf = max(0.0, min(1.0 - span, self.first + delta))
-        if self.command:
-            self.command("moveto", str(nf))
+            self.command("moveto", str(max(0.0, min(1.0 - span, self.first + delta))))
 
     def _up(self, _e):
         self.drag_start = None
@@ -379,9 +525,9 @@ class App(tk.Tk):
             UI_SCALE = 1.0
 
         self.title("bighead-mods")
-        self.geometry(f"{S(1360)}x{S(940)}")
-        self.minsize(S(1100), S(780))
-        self.configure(bg=BG_DEEP, highlightthickness=0)
+        self.geometry(f"{S(1360)}x{S(960)}")
+        self.minsize(S(1080), S(780))
+        self.configure(bg=BG_TOP, highlightthickness=0, bd=0)
         self._setup_icon()
         self.cfg = load_json(cfg_path())
         self.online_cache = load_json(cfg_dir() / "online-cache.json")
@@ -396,15 +542,23 @@ class App(tk.Tk):
         self.checked = {}
         self.busy = False
         self.filter_mode = "全部"
+        self._bg_img_ref = None
+        self._last_bg_size = (0, 0)
+        self._grad_after = None
+        self._maxed = False
+        self._restore_geom = None
 
         self._style_ttk()
+        self.bind("<Configure>", self._on_configure)
+
         self._build()
+        self._make_frameless()
         self._center_on_screen()
         self.protocol("WM_DELETE_WINDOW", self._close)
-        self.after(80, self._apply_dwm)
+        self.after(120, self._draw_gradient)
         self.after(100, self._drain)
         if not smoke:
-            self.after(250, self.refresh_manifest)
+            self.after(300, self.refresh_manifest)
 
     def _center_on_screen(self):
         self.update_idletasks()
@@ -414,25 +568,169 @@ class App(tk.Tk):
         y = max(0, (sh - h) // 2 - S(20))
         self.geometry(f"{w}x{h}+{x}+{y}")
 
-    def _apply_dwm(self):
-        """Win10/11 DWM：把原生标题栏与外框描边染成同色紫，消除白色标题栏和白色外框。"""
+    def _make_frameless(self):
+        """去掉 Windows 标题栏(WS_CAPTION)，保留原生边框/阴影/缩放与任务栏按钮。"""
         if os.name != "nt":
             return
         try:
             self.update_idletasks()
-            hwnd = int(self.wm_frame(), 16) if isinstance(self.wm_frame(), str) else int(self.wm_frame())
+            hwnd = int(self.wm_frame(), 16)
+            u32 = ctypes.windll.user32
+            GWL_STYLE = -16
+            WS_CAPTION = 0x00C00000
+            WS_SYSMENU = 0x00080000
+            style = u32.GetWindowLongW(hwnd, GWL_STYLE)
+            u32.SetWindowLongW(hwnd, GWL_STYLE, style & ~WS_CAPTION)
+            SWP_FRAMECHANGED = 0x0020
+            SWP_NOMOVE = 0x0002
+            SWP_NOSIZE = 0x0001
+            SWP_NOZORDER = 0x0004
+            u32.SetWindowPos(hwnd, None, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER)
+            # 深色模式 + 圆角 + 深紫外框色
             dwm = ctypes.windll.dwmapi
-            attrs = [
-                (20, 1),                        # 深色模式
-                (35, colorref(BG_HEADER)),      # 标题栏背景色 = 顶栏紫
-                (36, colorref(TEXT)),           # 标题栏文字白色
-                (34, colorref(BG_HEADER)),      # 窗口外框描边色 = 顶栏紫
-            ]
-            for attr, val in attrs:
+            for attr, val in ((20, 1), (33, 2), (34, colorref(BG_HEADER))):
                 v = ctypes.c_int(val)
                 dwm.DwmSetWindowAttribute(ctypes.c_void_p(hwnd), attr, ctypes.byref(v), 4)
+        except Exception as e:
+            print("frameless fallback:", e)
+
+    def _hwnd(self):
+        try:
+            return int(self.wm_frame(), 16)
         except Exception:
-            pass
+            return self.winfo_id()
+
+    def _toggle_max(self):
+        u32 = ctypes.windll.user32
+        hwnd = self._hwnd()
+        if self._maxed:
+            u32.ShowWindow(hwnd, 9)  # SW_RESTORE
+            self._maxed = False
+        else:
+            u32.ShowWindow(hwnd, 3)  # SW_MAXIMIZE
+            self._maxed = True
+
+    def _minimize(self):
+        ctypes.windll.user32.ShowWindow(self._hwnd(), 6)  # SW_MINIMIZE
+
+    def _start_drag(self, e):
+        self._drag_pos = (e.x_root, e.y_root)
+        if self._maxed:
+            # 最大化下拖动先还原到鼠标位置附近
+            self._maxed = False
+            self._restore_geom = self.winfo_width()
+
+    def _do_drag(self, e):
+        if not getattr(self, "_drag_pos", None) or self._maxed:
+            return
+        dx = e.x_root - self._drag_pos[0]
+        dy = e.y_root - self._drag_pos[1]
+        if dx or dy:
+            nx = self.winfo_x() + dx
+            ny = self.winfo_y() + dy
+            self.geometry(f"+{nx}+{ny}")
+            self._drag_pos = (e.x_root, e.y_root)
+
+    def _start_resize(self, e):
+        self._rs = (e.x_root, e.y_root, self.winfo_width(), self.winfo_height())
+
+    def _do_resize(self, e):
+        if not hasattr(self, "_rs") or self._maxed:
+            return
+        x0, y0, w0, h0 = self._rs
+        nw = max(self.winfo_reqwidth(), S(1080), w0 + (e.x_root - x0))
+        nh = max(self.winfo_reqheight(), S(780), h0 + (e.y_root - y0))
+        self.geometry(f"{int(nw)}x{int(nh)}")
+
+    def _on_configure(self, _e):
+        if self._grad_after:
+            self.after_cancel(self._grad_after)
+        self._grad_after = self.after(30, self._draw_gradient)
+
+    def _draw_gradient(self):
+        w, h = self.winfo_width(), self.winfo_height()
+        if w < 10 or h < 10 or (w, h) == self._last_bg_size:
+            return
+        self._last_bg_size = (w, h)
+        # 用 1 像素宽竖条生成渐变再横向拉伸到窗口宽，极快
+        strip = Image.new("RGB", (4, h))
+        px = strip.load()
+        for y in range(h):
+            rgb = gradient_rgb_at_frac(y / max(1, h - 1))
+            for x in range(4):
+                px[x, y] = tuple(int(c) for c in rgb)
+        im = strip.resize((w, h), Image.Resampling.BILINEAR)
+        from PIL import ImageTk
+        self._bg_img_ref = ImageTk.PhotoImage(im)
+        self.bg_canvas.delete("all")
+        self.bg_canvas.create_image(0, 0, anchor="nw", image=self._bg_img_ref)
+        self._draw_bg_overlays()
+
+    def _grad_frac_of_widget(self, widget):
+        wy = widget.winfo_rooty() + widget.winfo_height() / 2 - self.bg_canvas.winfo_rooty()
+        h = max(1, self.winfo_height())
+        return max(0.0, min(1.0, wy / h))
+
+    def _draw_bg_overlays(self):
+        c = self.bg_canvas
+        c.delete("flt_overlay")
+        c.delete("tool_overlay")
+        self._overlay_keep = []
+        self._overlay_cps = []
+        self._overlay_sw = None
+
+        fx = S(26)
+        fy = S(6)
+        f = tkfont.Font(family="Microsoft YaHei UI", size=11, weight="bold")
+        fm = tkfont.Font(family="Microsoft YaHei UI", size=11)
+        self._filter_boxes = []
+        for name in self.filter_items:
+            active = name == self.filter_mode
+            font = f if active else fm
+            tw = font.measure(name)
+            c.create_text(fx + S(12), fy + S(18), text=name, anchor="w", font=font,
+                          fill=TEXT if active else "#e4d8f6", tags=("flt_overlay",))
+            self._filter_boxes.append((fx, fx + tw + S(30), name))
+            if active:
+                c.create_rectangle(fx + S(4), fy + S(33), fx + S(4) + tw + S(16), fy + S(36),
+                                   fill=PINK, outline="", tags=("flt_overlay",))
+            fx += tw + S(34)
+        c.create_oval(fx - S(4), fy + S(14), fx + S(6), fy + S(24), fill=PINK, outline="", tags=("flt_overlay",))
+
+        if not hasattr(self, "mid_frame"):
+            return
+        self.update_idletasks()
+        top_y = self.mid_frame.winfo_y() - S(44)
+        bx = S(26)
+        specs = (("全选", lambda: self._set_all(True)), ("全不选", lambda: self._set_all(False)),
+                 ("指定本地包…", self.pick_local_override), ("清除覆盖", self.clear_override))
+        for txt, cmd in specs:
+            cp = CanvasPill(c, txt, cmd, kind="dark", height=34)
+            cp.place(bx, top_y)
+            cp.draw()
+            cp.bind_all()
+            self._overlay_keep.append(cp)
+            self._overlay_cps.append(cp)
+            bx += cp.w + S(10)
+
+        sw = CanvasSwitch(c, "强制重装", self.force_var)
+        sw.place(max(bx + S(20), self.winfo_width() - S(50) - sw.w), top_y + (S(34) - sw.h) // 2)
+        sw.draw()
+        sw.bind_all()
+        self._overlay_sw = sw
+
+        if not getattr(self, "_bg_click_bound", False):
+            c.bind("<Button-1>", self._bg_filter_click)
+            self._bg_click_bound = True
+
+    def _bg_filter_click(self, event):
+        for x1, x2, name in getattr(self, "_filter_boxes", []):
+            if x1 <= event.x <= x2 and 0 <= event.y <= S(50):
+                self.filter_mode = name
+                self._draw_bg_overlays()
+                self._apply_filter()
+                return "break"
+        return None
 
     def _setup_icon(self):
         try:
@@ -453,156 +751,159 @@ class App(tk.Tk):
         except Exception:
             pass
         st.configure("Treeview", background=BG_CARD, fieldbackground=BG_CARD, foreground=TEXT,
-                     borderwidth=0, relief="flat", highlightthickness=0, bordercolor=BG_CARD,
-                     lightcolor=BG_CARD, darkcolor=BG_CARD, rowheight=S(38),
-                     font=("Microsoft YaHei UI", 10))
+                     borderwidth=0, relief="flat", bordercolor=BG_CARD, lightcolor=BG_CARD, darkcolor=BG_CARD,
+                     rowheight=S(38), font=("Microsoft YaHei UI", 10))
         st.map("Treeview", background=[("selected", "#3a2158")], foreground=[("selected", "#ffffff")])
-        st.configure("Treeview.Heading", background=BG_CARD_ALT, foreground="#efe9ff",
-                     borderwidth=0, relief="flat", padding=(6, S(9)),
-                     font=("Microsoft YaHei UI", 10, "bold"))
+        st.configure("Treeview.Heading", background="#1e1237", foreground="#efe9ff",
+                     borderwidth=0, relief="flat", padding=(6, S(10)), font=("Microsoft YaHei UI", 10, "bold"))
         st.map("Treeview.Heading", background=[("active", "#2b1d49")])
 
     def _card_frame(self, parent):
         return tk.Frame(parent, bg=BG_CARD, highlightthickness=0, bd=0)
 
-    def _dark_entry(self, parent, var, width_chars=None):
-        e = tk.Entry(parent, textvariable=var, bg="#1e1438", fg=TEXT, insertbackground=PINK,
-                     relief="flat", highlightthickness=1, highlightbackground="#2c1e4d", highlightcolor=PINK,
-                     font=("Microsoft YaHei UI", 11), bd=0)
-        return e
-
     def _build(self):
-        # ---- 紫色顶栏（紧贴同色系统标题栏，视觉一体）----
-        hdr = tk.Frame(self, bg=BG_HEADER, height=S(64), highlightthickness=0)
+        # ================= 单行一体顶栏 =================
+        hdr = tk.Frame(self, bg=BG_HEADER, height=S(64), highlightthickness=0, bd=0)
         hdr.pack(fill="x")
         hdr.pack_propagate(False)
+        hdr.bind("<ButtonPress-1>", self._start_drag)
+        hdr.bind("<B1-Motion>", self._do_drag)
+        hdr.bind("<Double-Button-1>", lambda _e: self._toggle_max())
 
         left = tk.Frame(hdr, bg=BG_HEADER)
-        left.pack(side="left", padx=S(18))
+        left.pack(side="left", padx=S(20))
+        left.bind("<ButtonPress-1>", self._start_drag)
+        left.bind("<B1-Motion>", self._do_drag)
+        left.bind("<Double-Button-1>", lambda _e: self._toggle_max())
         if self.logo_small:
-            tk.Label(left, image=self.logo_small, bg=BG_HEADER, bd=0).pack(side="left", padx=(0, S(10)))
-        tk.Label(left, text="bighead-mods", bg=BG_HEADER, fg=TEXT,
-                 font=tkfont.Font(family="Segoe UI", size=15, weight="bold")).pack(side="left")
+            tk.Label(left, image=self.logo_small, bg=BG_HEADER, bd=0).pack(side="left", padx=(0, S(12)))
+        tlabel = tk.Label(left, text="bighead-mods", bg=BG_HEADER, fg=TEXT,
+                          font=tkfont.Font(family="Segoe UI", size=15, weight="bold"))
+        tlabel.pack(side="left")
+        tlabel.bind("<ButtonPress-1>", self._start_drag)
+        tlabel.bind("<B1-Motion>", self._do_drag)
 
-        # 中央深色胶囊容器包裹页签（同 Vodka 顶栏胶囊组）
-        nav_wrap = tk.Canvas(hdr, width=S(330), height=S(48), bg=BG_HEADER, highlightthickness=0, bd=0)
-        nav_wrap.pack(side="left", expand=True)
-        ph = pill_photo(S(320), S(44), BG_NAV_BOX, BG_HEADER)
-        nav_wrap._ph = ph
-        nav_wrap.create_image(S(5), S(2), anchor="nw", image=ph)
-        inner_nav = tk.Frame(nav_wrap, bg=BG_NAV_BOX)
-        inner_nav.place(x=S(8), y=S(5), width=S(304), height=S(38))
-        self.nav_mods = PillButton(inner_nav, "模组管理", command=lambda: self._show_tab("mods"),
-                                   kind="white", height=36, padx=22, parent_bg=BG_NAV_BOX)
-        self.nav_help = PillButton(inner_nav, "使用说明", command=lambda: self._show_tab("help"),
-                                   kind="nav", height=36, padx=22, parent_bg=BG_NAV_BOX)
-        self.nav_mods.place(x=S(0), y=S(1))
-        self.nav_help.place(x=S(140), y=S(1))
-        self.nav_help.configure(width=S(164))
+        # 右侧窗口控制键 — □ × 和刷新胶囊（同一行）
+        ctrl = tk.Frame(hdr, bg=BG_HEADER)
+        ctrl.pack(side="right", padx=S(14))
+        self._win_ctrl_btns = []
+        for sym, cmd in (("—", self._minimize), ("□", self._toggle_max), ("✕", self._close)):
+            b = tk.Label(ctrl, text=sym, bg=BG_HEADER, fg="#e6dcff", width=3, height=1,
+                         font=("Segoe UI", 11, "bold"), cursor="hand2")
+            b.pack(side="left", padx=S(2), pady=S(14))
+            b.bind("<Enter>", lambda _e, w=b, last=(sym == "✕"): (w.configure(bg="#e0436f" if last else "#3d2270", fg="#ffffff")))
+            b.bind("<Leave>", lambda _e, w=b: w.configure(bg=BG_HEADER, fg="#e6dcff"))
+            b.bind("<Button-1>", lambda _e, fn=cmd: fn())
 
-        PillButton(hdr, "刷新", command=self.refresh_manifest, kind="dark", height=34, padx=18,
-                   parent_bg=BG_HEADER).pack(side="right", padx=S(18))
-        tk.Frame(self, bg="#3a1b68", height=2, highlightthickness=0).pack(fill="x")
+        PillButton(ctrl, "刷新", command=self.refresh_manifest, kind="dark", height=32, padx=16,
+                   parent_bg=BG_HEADER).pack(side="left", padx=(0, S(12)))
 
-        self.container = tk.Frame(self, bg=BG_DEEP, highlightthickness=0)
-        self.container.pack(fill="both", expand=True)
-        self.main_view = tk.Frame(self.container, bg=BG_DEEP, highlightthickness=0)
-        self.help_view = tk.Frame(self.container, bg=BG_DEEP, highlightthickness=0)
-        self.main_view.place(relx=0, rely=0, relwidth=1, relheight=1)
-        self.help_view.place(relx=0, rely=0, relwidth=1, relheight=1)
+        # 正中央胶囊导航（画在单一圆角底 Canvas 上，无方形 Frame 露角）
+        self.nav_canvas = tk.Canvas(hdr, width=S(330), height=S(48), bg=BG_HEADER, highlightthickness=0, bd=0)
+        self.nav_canvas.pack(side="left", expand=True)
+        self.nav_buttons = {}
+        self._layout_nav()
+
+        tk.Frame(self, bg="#4b1d82", height=2, highlightthickness=0).pack(fill="x")
+
+        # ================= 主视图（内部铺黑粉紫渐变底画布）/ 帮助页 =================
+        self.main_view = tk.Frame(self, bg=BG_TOP, highlightthickness=0)
+        self.help_view = tk.Frame(self, bg=BG_DEEP, highlightthickness=0)
+        self.main_view.place(x=0, y=S(66), relwidth=1, relheight=1, height=-S(66))
+        self.help_view.place(x=0, y=S(66), relwidth=1, relheight=1, height=-S(66))
+        self.bg_canvas = tk.Canvas(self.main_view, highlightthickness=0, bd=0, bg=BG_TOP)
+        self.bg_canvas.place(x=0, y=0, relwidth=1, relheight=1)
         self.main_view.lift()
 
-        # ---- 子筛选标签（粉色下划线）----
-        self.filter_bar = tk.Canvas(self.main_view, height=S(44), bg=BG_DEEP, highlightthickness=0, bd=0)
-        self.filter_bar.pack(fill="x", padx=S(20), pady=(S(8), S(2)))
-        self.filter_bar.bind("<Button-1>", self._filter_click)
+        # 顶部筛选标签行放在透明/渐变层上：用 Canvas 画背景 + 标签
         self.filter_items = ["全部", "已勾选", "可更新"]
-
-        # ---- 路径设置卡片（无浅色外框）----
         card = self._card_frame(self.main_view)
-        card.pack(fill="x", padx=S(20), pady=S(6))
+        self.card_frame = card
+        card.pack(fill="x", padx=S(24), pady=(S(50), S(8)))
         card.columnconfigure(1, weight=1)
         self.target_var = tk.StringVar(value=self.cfg.get("target", ""))
         self.proxy_var = tk.StringVar(value=self.cfg.get("proxy", ""))
         self.manifest_var = tk.StringVar(value=self.cfg.get("manifest_src", ""))
-        tk.Label(card, text="安装目录", bg=BG_CARD, fg=TEXT, anchor="w",
-                 font=("Microsoft YaHei UI", 11)).grid(row=0, column=0, sticky="w", padx=(S(16), S(10)), pady=S(10))
-        e0 = self._dark_entry(card, self.target_var)
-        e0.grid(row=0, column=1, sticky="ew", ipady=S(6))
+        tk.Label(card, text="安装目录", bg=BG_CARD, fg=TEXT, font=("Microsoft YaHei UI", 11)).grid(
+            row=0, column=0, sticky="w", padx=(S(16), S(10)), pady=S(10))
+        tk.Entry(card, textvariable=self.target_var, bg="#1e1438", fg=TEXT, insertbackground=PINK,
+                 relief="flat", highlightthickness=1, highlightbackground="#2c1e4d", highlightcolor=PINK,
+                 font=("Microsoft YaHei UI", 11)).grid(row=0, column=1, sticky="ew", ipady=S(6))
         PillButton(card, "浏览…", command=self.pick_target, kind="dark", height=34,
                    parent_bg=BG_CARD).grid(row=0, column=2, padx=(S(8), S(16)))
-        self.proxy_var.trace_add("write", lambda *_: None)
+
+        tk.Label(card, text="代理(可选)", bg=BG_CARD, fg=TEXT, font=("Microsoft YaHei UI", 11)).grid(
+            row=1, column=0, sticky="w", padx=(S(16), S(10)), pady=S(8))
         r1 = tk.Frame(card, bg=BG_CARD)
-        r1.grid(row=1, column=1, sticky="ew", pady=(0, S(8)))
+        r1.grid(row=1, column=1, sticky="ew", pady=S(4))
         r1.columnconfigure(2, weight=1)
         tk.Entry(r1, textvariable=self.proxy_var, bg="#1e1438", fg=TEXT, insertbackground=PINK,
                  relief="flat", highlightthickness=1, highlightbackground="#2c1e4d",
-                 font=("Microsoft YaHei UI", 11), width=24).grid(row=0, column=0, sticky="ew", ipady=S(6))
+                 font=("Microsoft YaHei UI", 11)).grid(row=0, column=0, sticky="ew", ipady=S(6))
         tk.Label(r1, text="   清单地址  ", bg=BG_CARD, fg=TEXT, font=("Microsoft YaHei UI", 11)).grid(row=0, column=1)
         tk.Entry(r1, textvariable=self.manifest_var, bg="#1e1438", fg=TEXT, insertbackground=PINK,
                  relief="flat", highlightthickness=1, highlightbackground="#2c1e4d",
                  font=("Microsoft YaHei UI", 11)).grid(row=0, column=2, sticky="ew", ipady=S(6))
         r1.columnconfigure(0, weight=1)
         r1.columnconfigure(2, weight=3)
-        tk.Label(card, text="代理(可选)", bg=BG_CARD, fg=TEXT,
-                 font=("Microsoft YaHei UI", 11)).grid(row=1, column=0, sticky="w", padx=(S(16), S(10)), pady=S(6))
         PillButton(card, "刷新版本", command=self.refresh_manifest, kind="pink", height=34,
                    parent_bg=BG_CARD).grid(row=1, column=2, padx=(S(8), S(16)), pady=S(6))
 
-        # ---- 胶囊工具行 ----
-        bar = tk.Frame(self.main_view, bg=BG_DEEP)
-        bar.pack(fill="x", padx=S(20), pady=(S(8), S(4)))
-        for txt, cmd in (("全选", lambda: self._set_all(True)), ("全不选", lambda: self._set_all(False)),
-                         ("指定本地包…", self.pick_local_override), ("清除覆盖", self.clear_override)):
-            PillButton(bar, txt, command=cmd, kind="dark", height=34, parent_bg=BG_DEEP).pack(side="left", padx=(0, S(10)))
+        # 工具行放在渐变上（直接铺在渐变 Canvas 上方，Frame 底色随渐变该高度颜色设置）
         self.force_var = tk.BooleanVar(value=False)
-        Switch(bar, "强制重装", self.force_var, parent_bg=BG_DEEP).pack(side="right")
 
-        # ---- 底部栏先占位 ----
-        bot = tk.Frame(self.main_view, bg="#1a0f32", height=S(76), highlightthickness=0)
+        # 底部栏放在最底部（深紫半透明感用深紫黑）
+        bot = tk.Frame(self.main_view, bg="#140b2a", height=S(76), highlightthickness=0)
         bot.pack(side="bottom", fill="x")
         bot.pack_propagate(False)
-        tk.Label(bot, text="v0.4", bg="#1a0f32", fg=MUTED,
+        tk.Label(bot, text="v0.6", bg="#140b2a", fg=MUTED,
                  font=tkfont.Font(family="Segoe UI", size=10, weight="bold")).pack(side="left", padx=(S(22), S(10)), pady=S(24))
         self.status_var = tk.StringVar(value="就绪")
-        tk.Label(bot, textvariable=self.status_var, bg="#1a0f32", fg=TEXT,
+        tk.Label(bot, textvariable=self.status_var, bg="#140b2a", fg=TEXT,
                  font=tkfont.Font(family="Microsoft YaHei UI", size=10, weight="bold")).pack(side="left", pady=S(24))
+
         self.btn_main = PillButton(bot, "▶  安装/更新选中", command=lambda: self.run_selected(False),
-                                   kind="pink", height=48, padx=34, parent_bg="#1a0f32")
-        self.btn_main.pack(side="right", padx=(S(10), S(20)), pady=S(14))
+                                   kind="pink", height=48, padx=34, parent_bg="#140b2a")
+        self.btn_main.pack(side="right", padx=(S(10), S(40)), pady=S(14))
         self.btn_all = PillButton(bot, "安装勾选项", command=lambda: self.run_selected(True),
-                                  kind="dark", height=48, padx=26, parent_bg="#1a0f32")
+                                  kind="dark", height=48, padx=26, parent_bg="#140b2a")
         self.btn_all.pack(side="right", padx=S(8), pady=S(14))
 
-        # ---- 日志区（底栏上方）----
+        # 右下角拖拽调大小手柄
+        grip = tk.Label(bot, text="◢", bg="#140b2a", fg="#6e5b9a", cursor="size_nw_se",
+                        font=("Segoe UI", 11))
+        grip.place(relx=1.0, x=S(-14), rely=1.0, y=S(-16), anchor="ne")
+        grip.bind("<ButtonPress-1>", self._start_resize)
+        grip.bind("<B1-Motion>", self._do_resize)
+
         logc = self._card_frame(self.main_view)
-        logc.pack(side="bottom", fill="x", padx=S(20), pady=(S(2), S(8)))
-        self.log_text = tk.Text(logc, height=4, wrap="word", state="disabled", bg="#0f0a20", fg="#d9cff2",
+        logc.pack(side="bottom", fill="x", padx=S(24), pady=(S(2), S(10)))
+        self.log_text = tk.Text(logc, height=4, wrap="word", state="disabled", bg="#0f0921", fg="#d9cff2",
                                 insertbackground=PINK, relief="flat", highlightthickness=0,
                                 font=("Consolas", 10), padx=S(12), pady=S(8))
-        self.log_text.pack(side="left", fill="both", expand=True)
+        self.log_text.pack(fill="both", expand=True)
 
-        # ---- Mod 列表（剩余空间）----
         mid = self._card_frame(self.main_view)
-        mid.pack(fill="both", expand=True, padx=S(20), pady=(S(2), S(4)))
+        self.mid_frame = mid
+        mid.pack(fill="both", expand=True, padx=S(24), pady=(S(54), S(8)))
         self.tree = ttk.Treeview(mid, columns=("check", "name", "local", "online", "src", "status"),
                                  show="headings", selectmode="extended", height=10)
-        heads = {"check": ("安装", S(64)), "name": ("Mod 名称", S(340)), "local": ("本地版本", S(130)),
-                 "online": ("上线版本", S(130)), "src": ("来源", S(130)), "status": ("状态", S(150))}
+        heads = {"check": ("安装", S(64)), "name": ("Mod 名称", S(360)), "local": ("本地版本", S(130)),
+                 "online": ("上线版本", S(130)), "src": ("来源", S(130)), "status": ("状态", S(160))}
         for c, (txt, w) in heads.items():
             self.tree.heading(c, text=txt, anchor="center")
-            self.tree.column(c, width=w, anchor="w" if c == "name" else "center", minwidth=S(50), stretch=(c in ("name",)))
+            self.tree.column(c, width=w, anchor="w" if c == "name" else "center", minwidth=S(50), stretch=(c == "name"))
         self.tree.tag_configure("ok", foreground=MINT)
         self.tree.tag_configure("upd", foreground=PINK_BRIGHT)
         self.tree.tag_configure("dim", foreground=DIM)
         sb = SlimScrollbar(mid, command=self.tree.yview, bg=BG_CARD)
         self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True, padx=(S(4), 0), pady=S(4))
-        sb.pack(side="right", fill="y", padx=(0, S(2)), pady=S(6))
+        self.tree.pack(side="left", fill="both", expand=True, padx=(S(6), 0), pady=S(6))
+        sb.pack(side="right", fill="y", padx=(0, S(4)), pady=S(8))
         self.tree.bind("<Double-1>", self._toggle_click)
         self.tree.bind("<space>", self._toggle_key)
 
-        # ---- 帮助页 ----
+        # 帮助页背景跟随深紫卡片 + 深底
         hc = self._card_frame(self.help_view)
         hc.pack(fill="both", expand=True, padx=S(20), pady=S(16))
         ht = tk.Text(hc, bg=BG_CARD, fg=TEXT, relief="flat", wrap="char", padx=S(20), pady=S(18),
@@ -618,44 +919,37 @@ class App(tk.Tk):
                   "6. 清单地址：留空默认使用 GitHub 官方清单；也可以填对象存储（OSS / R2）上的 manifest.json 直链。\n\n"
                   "7. 代理：GitHub 直连超时时，可填 http://127.0.0.1:端口 或 socks5://127.0.0.1:端口。")
         ht.configure(state="disabled")
-        self._draw_filter_tabs()
+        self._draw_bg_overlays()
+        self.tk.call("lower", str(self.bg_canvas))
+
+    def _layout_nav(self):
+        self.nav_canvas.delete("all")
+        b1 = PillButton(self.nav_canvas, "模组管理", command=lambda: self._show_tab("mods"),
+                        kind="white", height=34, padx=22, parent_bg=BG_NAV_BOX)
+        b2 = PillButton(self.nav_canvas, "使用说明", command=lambda: self._show_tab("help"),
+                        kind="nav", height=34, padx=22, parent_bg=BG_NAV_BOX)
+        gap = S(6)
+        total_w = b1.w + b2.w + gap + S(12)
+        h = S(44)
+        self.nav_canvas.configure(width=total_w, height=h)
+        ph = pill_photo(total_w, h, BG_NAV_BOX, BG_HEADER)
+        self.nav_canvas._ph = ph
+        self.nav_canvas.create_image(0, 0, anchor="nw", image=ph)
+        # 直接把按钮放在底图上，不套方形 Frame
+        b1.place(in_=self.nav_canvas, x=S(6), y=(h - b1.h) // 2)
+        b2.place(in_=self.nav_canvas, x=S(6) + b1.w + gap, y=(h - b2.h) // 2)
+        self.nav_buttons = {"mods": b1, "help": b2}
 
     def _show_tab(self, tab: str):
+        b1, b2 = self.nav_buttons["mods"], self.nav_buttons["help"]
         if tab == "mods":
             self.main_view.lift()
-            self.nav_mods.configure_state(kind="white")
-            self.nav_help.configure_state(kind="nav")
+            b1.configure_state(kind="white")
+            b2.configure_state(kind="nav")
         else:
             self.help_view.lift()
-            self.nav_mods.configure_state(kind="nav")
-            self.nav_help.configure_state(kind="white")
-
-    def _draw_filter_tabs(self):
-        c = self.filter_bar
-        c.delete("all")
-        x = S(8)
-        f = tkfont.Font(family="Microsoft YaHei UI", size=11, weight="bold")
-        fm = tkfont.Font(family="Microsoft YaHei UI", size=11)
-        self._filter_boxes = []
-        for name in self.filter_items:
-            active = name == self.filter_mode
-            font = f if active else fm
-            tw = font.measure(name)
-            c.create_text(x + S(12), S(20), text=name, anchor="w", font=font, fill=TEXT if active else MUTED)
-            if active:
-                c.create_rectangle(x + S(4), S(36), x + S(4) + tw + S(16), S(39), fill=PINK, outline="")
-            box = (x, x + tw + S(32), name)
-            self._filter_boxes.append(box)
-            x += tw + S(36)
-        c.create_oval(x - S(4), S(16), x + S(6), S(26), fill=PINK, outline="")
-
-    def _filter_click(self, event):
-        for x1, x2, name in getattr(self, "_filter_boxes", []):
-            if x1 <= event.x <= x2:
-                self.filter_mode = name
-                self._draw_filter_tabs()
-                self._apply_filter()
-                return
+            b1.configure_state(kind="nav")
+            b2.configure_state(kind="white")
 
     def _apply_filter(self):
         for e in self.entries:
@@ -694,7 +988,6 @@ class App(tk.Tk):
                     self._reload_table()
                     self._start_local_scan()
                     self._start_online_fetch()
-                    self._apply_dwm()
                 elif kind == "online":
                     mid, info = payload
                     self.online_versions[mid] = info["version"]
@@ -972,5 +1265,5 @@ if __name__ == "__main__":
     smoke = "--smoke-test" in sys.argv
     app = App(smoke=smoke)
     if smoke:
-        app.after(600, app.destroy)
+        app.after(800, app.destroy)
     app.mainloop()
