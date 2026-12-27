@@ -85,3 +85,35 @@ python tools/pack_local.py --source "D:\某mod文件夹" --out "packages\我的m
 2. **GitHub Actions 自动打包**：仓库里放打包脚本，push 后自动生成 Release 包并更新清单
 3. **一键双击**：写一个 `.bat` 或 `.cmd` 包装，甚至 PyInstaller 打成 exe，再套简单 GUI
 4. **官方源自动追版本**：`manifest` 里支持填 GitHub `owner/repo` + 匹配规则（如 `nvngx_dlss` 或 `Universal.zip`），运行时查 GitHub API 取最新 tag，清单都不用天天改
+
+
+## 作者一键发布新版（方案 A：存包 + 自动改写清单）
+
+用 `tools/publish.py`（Python 标准库即可运行），改一次包只要跑一条命令，不用手算哈希、不用手改清单。
+
+先复制 `publish.example.json` 为 `publish-config.json`（**含密钥，已加入 `.gitignore` 不会提交**），两种模式：
+
+### 模式 1：GitHub Releases（零成本，现在就能用）
+- 把 `backend` 设为 `"github"`，`repo` 填你的仓库，不需要手填 `token`（自动读 git 凭据管理器）。
+- 每个要发的包在 `items` 里写 `id`、`version`、`source`（本地 zip 或文件夹）、`dest_dir`（zip 内要套的目录，比如放一个 `.tsv` 语言包时填 `"plugins"`，这样解出来正好在 `plugins/xxx.tsv`）。
+- 包文件夹如果直接对应 VODKA 目录内容（含 `plugins/`、`mods/`），`dest_dir` 留空 `""`。
+- 执行：
+  ```powershell
+  python tools/publish.py --config publish-config.json --manifest manifest.json
+  git add manifest.json; git commit -m "update pack"; git push
+  ```
+- 工具会把包上传到仓库固定 tag（如 `mod-xxx`）的 Release 下，自动算 SHA-256、自动把 `manifest.json` 里对应条目的 `version`、`url`、`sha256` 改写并移除本地 `path`。`modmee-zh-cn` 语言包现在就是走这个通道发布的。
+
+### 模式 2：阿里云 OSS / Cloudflare R2 / COS（国内客户下载最快、不依赖 GitHub）
+- 把 `backend` 设为 `"s3"`（阿里云 OSS 把 `s3.kind` 改成 `"oss"`），填入 `endpoint`、`bucket`、`access_key`、`secret_key` 和对外直链根地址 `public_base`（如 R2 的 `https://pub-xxx.r2.dev` 或开了公开读的 OSS/CDN 域名）。
+- 执行（一次性把包和 `manifest.json` 都上传到对象存储）：
+  ```powershell
+  python tools/publish.py --config publish-config.json --manifest manifest.json --publish-manifest s3
+  ```
+- 工具按 `<prefix>/<id>/<版本>/` 的路径传包（旧版本保留在桶里不覆盖，天然就是历史版本库），并把不带缓存的 `manifest.json` 传到 `public_base/prefix/manifest.json`。
+- **给客户用**：把那个 `manifest.json` 的直链发给客户。客户在 GUI 顶部「**清单地址**」栏填上这个链接（留空则是官方默认 GitHub 清单），之后客户每次打开程序就拉对象存储上的最新清单和包，全程不需要 GitHub、不需要登录网盘。
+
+## 字段补充（v0.3.0）
+
+- `repo` / `release_api` + `asset` 或 `asset_regex`：让条目自动跟随官方最新 Release。填 `repo: "owner/repo"` 走 GitHub API `releases/latest`；非 GitHub 站点（如 Forgejo）填 `release_api` 完整 JSON 地址。界面「上线版本」列会自动查并缓存 15 分钟。
+- `only` / `subpath` / `dest_dir` / `moves`：精细控制 zip 内哪些文件落到哪个目录（比如只取包内 `bin/` 下的 `plugins/`、或者把 `mods/` 下的 `.asi` 移到 `plugins/`）。

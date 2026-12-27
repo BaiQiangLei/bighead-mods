@@ -2,12 +2,14 @@
 """清单驱动的 mod 安装/更新器（仅用 Python 标准库，CLI 与 GUI 共用）。"""
 
 import argparse
+import copy
 import fnmatch
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import re
 import subprocess
 import sys
 import tempfile
@@ -28,7 +30,7 @@ def norm_rel(p: str) -> str:
 
 def fetch_text(url: str, proxy: str = "") -> str:
     if url.startswith(("http://", "https://")):
-        cmd = ["curl", "-fsSL", "--retry", "3", "--max-time", "60"]
+        cmd = ["curl", "-fsSL", "--retry", "3", "--max-time", "60", "-H", "User-Agent: bighead-mods"]
         if proxy:
             cmd += ["-x", proxy]
         cmd.append(url)
@@ -39,6 +41,39 @@ def fetch_text(url: str, proxy: str = "") -> str:
         req = urllib.request.urlopen(url, timeout=30)
         return req.read().decode("utf-8")
     return Path(url).read_text(encoding="utf-8")
+
+
+def latest_release(entry: dict, proxy: str = "") -> dict:
+    """查最新版接口（GitHub Releases 或 Forgejo Releases，返回 tag/version/url/sha256）。"""
+    api = entry.get("release_api")
+    if not api and entry.get("repo"):
+        api = f"https://api.github.com/repos/{entry['repo']}/releases/latest"
+    if not api:
+        raise ValueError("未配置 repo 或 release_api")
+    d = json.loads(fetch_text(api, proxy))
+    version = d["tag_name"]
+    assets = d.get("assets", [])
+    want = entry.get("asset", "")
+    pat = entry.get("asset_regex", "")
+    chosen = None
+    for a in assets:
+        name = a.get("name", "")
+        if want and name == want:
+            chosen = a
+            break
+        if pat and re.search(pat, name):
+            chosen = a
+            break
+    if not chosen and not want and not pat and len(assets) == 1:
+        chosen = assets[0]
+    if not chosen:
+        raise RuntimeError(f"在 {api} 找不到匹配资产 ({want or pat}); 现有: {[a.get('name') for a in assets]}")
+    url = chosen.get("browser_download_url")
+    sha = None
+    dig = chosen.get("digest") or ""
+    if dig.startswith("sha256:"):
+        sha = dig.split(":", 1)[1]
+    return {"version": version, "url": url, "sha256": sha}
 
 
 def download(url: str, dst: Path, proxy: str = "") -> None:
@@ -101,8 +136,23 @@ def resolve_source(entry: dict, base_dir: Path, packages_dir: Path | None, cache
     raise ValueError(f"{entry['id']}: 缺少 url 或 path")
 
 
+def effective_entry(entry: dict, proxy: str = "") -> dict:
+    """把声明了 repo/release_api 的条目解析成具体最新版本的 url/sha256/version。"""
+    if entry.get("repo") or entry.get("release_api"):
+        rel = latest_release(entry, proxy)
+        e = copy.deepcopy(entry)
+        e["version"] = rel["version"]
+        e["url"] = rel["url"]
+        if rel.get("sha256"):
+            e["sha256"] = rel["sha256"]
+        else:
+            e.pop("sha256", None)
+        return e
+    return entry
+
+
 def source_state(entry: dict, base_dir: Path, packages_dir: Path | None) -> str:
-    if entry.get("url"):
+    if entry.get("url") or entry.get("repo") or entry.get("release_api"):
         return "在线下载"
     p = Path(entry.get("path", ""))
     if not p.is_absolute():
@@ -125,29 +175,43 @@ def filter_rels(rel: str, exclude: list[str]) -> bool:
     return not any(fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(Path(rel).name, pat) for pat in exclude)
 
 
-def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str]) -> None:
+def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str],
+                only: list[str] | None = None, subpath: str = "", dest_dir: str = "") -> None:
     with zipfile.ZipFile(src) as zf:
         names = [n for n in zf.namelist() if not n.endswith("/")]
-        top_dirs = set()
-        for n in names:
-            parts = n.replace("\\", "/").split("/")
-            top_dirs.add(parts[0] if len(parts) > 1 else "")
-        prefix = strip_root
-        if prefix == "auto":
-            only = top_dirs.pop() if (len(top_dirs) == 1 and "" not in top_dirs) else ""
-            prefix = "" if only in ("plugins", "mods") else ((only + "/") if only else "")
-        elif prefix:
-            prefix = prefix.rstrip("/") + "/"
+        prefix = ""
+        if not subpath:
+            top_dirs = set()
+            for n in names:
+                parts = n.replace("\\", "/").split("/")
+                top_dirs.add(parts[0] if len(parts) > 1 else "")
+            if strip_root == "auto":
+                only_top = top_dirs.pop() if (len(top_dirs) == 1 and "" not in top_dirs) else ""
+                prefix = "" if only_top in ("plugins", "mods") else ((only_top + "/") if only_top else "")
+            elif strip_root:
+                prefix = strip_root.rstrip("/") + "/"
         zf.extractall(tmp)
     written = []
+    only_set = set(only) if only else None
     for p in sorted(tmp.rglob("*")):
         if not p.is_file():
             continue
-        rel = norm_rel(str(p.relative_to(tmp)))
-        if prefix:
-            if not rel.startswith(prefix):
+        r = norm_rel(str(p.relative_to(tmp)))
+        if subpath:
+            marker = "/" + subpath.strip("/") + "/"
+            nn = "/" + r
+            idx = nn.find(marker)
+            if idx < 0:
                 continue
-            rel = rel[len(prefix):]
+            rel = nn[idx + len(marker):]
+        else:
+            rel = r[len(prefix):] if (prefix and r.startswith(prefix)) else ("" if prefix else r)
+            if not rel:
+                continue
+        if only_set is not None and rel not in only_set:
+            continue
+        if dest_dir:
+            rel = norm_rel(dest_dir.rstrip("/") + "/" + rel)
         if rel and filter_rels(rel, exclude):
             written.append((p, rel))
     tmp2 = tmp.with_name(tmp.name + "-out")
@@ -242,15 +306,18 @@ def order_mods(mods: list[dict]) -> list[dict]:
 def install_one(entry: dict, target: Path, state: dict, base_dir: Path, packages_dir: Path | None,
                proxy: str, log=print, force: bool = False) -> bool:
     mid = entry["id"]
+    typ = entry["type"]
     prev = state.get(mid)
-    if not force and prev and prev.get("version") == str(entry["version"]) and prev.get("type") == entry["type"]:
+    if entry.get("repo") or entry.get("release_api"):
+        entry = effective_entry(entry, proxy)
+        log(f"[最新] {mid} 线上版本 {entry['version']}")
+    if not force and prev and prev.get("version") == str(entry["version"]) and prev.get("type") == typ:
         log(f"[跳过] {mid} ({entry['version']}) 已是最新")
         return True
     log(f"[处理] {mid} -> {entry['version']}")
     cache_dir = target / ".mod-pack-cache"
     src = resolve_source(entry, base_dir, packages_dir, cache_dir, proxy)
     check_hash(entry, src)
-    typ = entry["type"]
     if typ == "installer":
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
@@ -270,10 +337,27 @@ def install_one(entry: dict, target: Path, state: dict, base_dir: Path, packages
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td) / "ex"
             tmp.mkdir()
+            only_f = entry.get("only")
+            subpath_f = entry.get("subpath", "")
+            dest_dir_f = entry.get("dest_dir", "")
             if src.is_dir():
                 copy_dir_filtered(src, tmp, entry.get("strip_root", "auto"), entry.get("exclude", []))
             else:
-                extract_zip(src, tmp, entry.get("strip_root", "auto"), entry.get("exclude", []))
+                extract_zip(src, tmp, entry.get("strip_root", "auto"), entry.get("exclude", []),
+                            only=only_f, subpath=subpath_f, dest_dir=dest_dir_f)
+            for mv in entry.get("moves", []):
+                if mv.get("when_missing") and (target / mv["when_missing"]).exists():
+                    continue
+                fsrc = tmp / mv["from"]
+                fdst = tmp / mv["to"]
+                if fsrc.exists():
+                    if fdst.exists():
+                        if fdst.is_dir():
+                            shutil.rmtree(fdst)
+                        else:
+                            fdst.unlink()
+                    fdst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(fsrc), str(fdst))
             preserve = {norm_rel(x) for x in entry.get("preserve", [])}
             written = write_tree(tmp, target, preserve)
         for old_rel in (prev or {}).get("files", []):

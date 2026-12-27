@@ -1,0 +1,29 @@
+{
+  "backend": "github",
+  "repo": "BaiQiangLei/bighead-mods",
+  "token": "",
+  "branch": "main",
+
+  "s3": {
+    "kind": "s3",
+    "endpoint": "https://<你的账号ID>.r2.cloudflarestorage.com",
+    "bucket": "bighead-mods",
+    "region": "auto",
+    "access_key": "填你的 AccessKeyId",
+    "secret_key": "填你的 SecretAccessKey",
+    "public_base": "https://pub-xxxx.r2.dev",
+    "prefix": "packs",
+    "path_style": true
+  },
+
+  "items": [
+    {
+      "id": "my-custom-pack",
+      "name": "我的整合配置包",
+      "version": "1.0.0",
+      "source": "D:/mod-build/my-pack",
+      "asset_name": "my-custom-pack-1.0.0.zip",
+      "dest_dir": ""
+    }
+  ]
+}

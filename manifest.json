@@ -1,14 +1,14 @@
 {
   "schema": "bighead-mods.manifest.v1",
-  "notes": "版本号变了才会重装; path 字段指向本地包时不公开分发。",
+  "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
   "mods": [
     {
       "id": "vise",
       "name": "VISE",
       "version": "1.0.1",
+      "repo": "letilav0/VISE",
+      "asset_regex": "^VISE-Runner-Bundle-.*-windows-x64\\.zip$",
       "type": "installer",
-      "url": "https://github.com/letilav0/VISE/releases/download/v1.0.1/VISE-Runner-Bundle-1.0.1-windows-x64.zip",
-      "sha256": "a9ae6ee1613e7694533bcde234d1968ea126f23f9d5bcb9406055f05698d5cff",
       "installer": "Install-VISE.cmd",
       "installer_args": [
         "/install"
@@ -21,9 +21,9 @@
       "id": "modmee",
       "name": "Modmee 角色编辑器",
       "version": "0.43.1",
+      "repo": "Modmee/modmee-character-editor",
+      "asset_regex": "^ModmeeCharacterEditor-.*-Universal\\.zip$",
       "type": "zip",
-      "url": "https://github.com/Modmee/modmee-character-editor/releases/download/v0.43.1/ModmeeCharacterEditor-0.43.1-Universal.zip",
-      "sha256": "b9a4056e06b98ec8fc28032faff2c3f77086a8e4e862be92566c68973cf7e015",
       "strip_root": "payload/editor",
       "preserve": [
         "plugins/modmee.ini"
@@ -36,10 +36,9 @@
     {
       "id": "modmee-zh-cn",
       "name": "Modmee 简体中文语言包",
-      "version": "006e901-compat",
-      "type": "file",
-      "url": "https://raw.githubusercontent.com/BaiQiangLei/modmee-character-editor/006e901b61f2e3de7967056f75ac0bf029f6ad17/plugins/modmee_language.zh-CN.tsv",
-      "dest": "plugins/modmee_language.zh-CN.tsv",
+      "version": "2641",
+      "type": "zip",
+      "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/mod-modmee-zh-cn/modmee-zh-cn.zip",
       "requires": [
         "modmee"
       ],
@@ -51,7 +50,8 @@
       },
       "detect": [
         "plugins/modmee_language.zh-CN.tsv"
-      ]
+      ],
+      "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b"
     },
     {
       "id": "visf-port",
@@ -59,6 +59,7 @@
       "version": "1.0.0",
       "type": "zip",
       "path": "packages/visf-port-1.0.0.zip",
+      "strip_root": "",
       "requires": [
         "vise"
       ],
@@ -67,80 +68,119 @@
       ],
       "detect": [
         "mods/visf.dll"
-      ],
-      "strip_root": ""
+      ]
     },
     {
       "id": "allgarages99",
       "name": "AllGarages99 (车库)",
-      "version": "2026.12.27",
+      "version": "1.0.4",
+      "repo": "psd8p9czyk-lang/AllGarages99",
+      "asset_regex": "^AllGarages99-.*\\.zip$",
       "type": "zip",
-      "path": "packages/allgarages99.zip",
+      "only": [
+        "AllGarages99.asi"
+      ],
+      "dest_dir": "plugins",
+      "preserve": [
+        "plugins/AllGarages99.ini"
+      ],
       "default_checked": false,
       "detect": [
         "plugins/AllGarages99.asi"
-      ],
-      "strip_root": ""
+      ]
     },
     {
       "id": "extendedshops",
       "name": "ExtendedShops (商店扩充)",
-      "version": "2026.12.27",
+      "version": "1.3.4",
+      "repo": "iMex6K/ExtendedShops",
+      "asset_regex": "^ExtendedShops-[0-9.]+\\.zip$",
       "type": "zip",
-      "path": "packages/extendedshops.zip",
+      "subpath": "bin",
+      "preserve": [
+        "plugins/ExtendedShops/ExtendedShops.ini"
+      ],
       "default_checked": false,
       "detect": [
         "plugins/ExtendedShops.asi"
-      ],
-      "strip_root": ""
+      ]
     },
     {
       "id": "viceliving",
       "name": "ViceLiving + Link",
-      "version": "2026.12.27",
+      "version": "1.23",
+      "repo": "pictoe/vice-living",
+      "asset": "ViceLiving.zip",
       "type": "zip",
-      "path": "packages/viceliving.zip",
+      "subpath": "ViceLiving",
+      "exclude": [
+        "*.bak",
+        "Install.cmd",
+        "Uninstall.cmd"
+      ],
+      "moves": [
+        {
+          "from": "mods/ViceLiving.asi",
+          "to": "plugins/ViceLiving.asi",
+          "when_missing": "mods/ViceHook.dll"
+        },
+        {
+          "from": "mods/ViceLiving",
+          "to": "plugins/ViceLiving",
+          "when_missing": "mods/ViceHook.dll"
+        }
+      ],
       "default_checked": false,
       "detect": [
         "plugins/ViceLiving.asi"
-      ],
-      "strip_root": ""
+      ]
     },
     {
       "id": "homestead",
-      "name": "Homestead (房产/车位)",
-      "version": "2026.12.27",
+      "name": "Homestead (房产/车库)",
+      "version": "0.5.1",
+      "release_api": "https://git.gtahub.st/api/v1/repos/seven/homestead/releases/latest",
+      "asset_regex": "^Homestead-[0-9.]+\\.zip$",
       "type": "zip",
-      "path": "packages/homestead.zip",
+      "dest_dir": "mods",
       "default_checked": false,
       "detect": [
         "mods/homestead.dll"
-      ],
-      "strip_root": ""
+      ]
     },
     {
       "id": "x3gps",
       "name": "x3GPS 地图增强",
-      "version": "2026.12.27",
+      "version": "0.4.0",
+      "repo": "Alexr03/x3GPS",
+      "asset_regex": "^x3GPS-.*\\.zip$",
       "type": "zip",
-      "path": "packages/x3gps.zip",
+      "only": [
+        "x3GPS.dll"
+      ],
+      "dest_dir": "mods",
       "default_checked": false,
       "detect": [
         "mods/x3GPS.dll"
-      ],
-      "strip_root": ""
+      ]
     },
     {
       "id": "phone-kit",
       "name": "PhoneKit 手机工具",
-      "version": "2026.12.27",
+      "version": "0.3.0",
+      "repo": "dazacode/phone-kit",
+      "asset_regex": "^dazacode\\.phone-kit-[0-9.]+\\.zip$",
       "type": "zip",
-      "path": "packages/phone-kit.zip",
+      "strip_root": "dazacode.phone-kit",
       "default_checked": false,
       "detect": [
         "plugins/phone-kit.asi"
       ],
-      "strip_root": ""
+      "exclude": [
+        "*.md",
+        "LICENSE*",
+        "mod.json"
+      ]
     }
   ]
 }
