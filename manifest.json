@@ -44,6 +44,54 @@
       "path": "packages/visf-port-1.0.0.zip",
       "requires": ["vise"],
       "preserve": ["mods.ini"]
+    },
+    {
+      "id": "allgarages99",
+      "name": "AllGarages99 (车库)",
+      "version": "local",
+      "type": "zip",
+      "path": "packages/allgarages99.zip",
+      "default_checked": false
+    },
+    {
+      "id": "extendedshops",
+      "name": "ExtendedShops (商店扩充)",
+      "version": "local",
+      "type": "zip",
+      "path": "packages/extendedshops.zip",
+      "default_checked": false
+    },
+    {
+      "id": "viceliving",
+      "name": "ViceLiving + Link",
+      "version": "local",
+      "type": "zip",
+      "path": "packages/viceliving.zip",
+      "default_checked": false
+    },
+    {
+      "id": "homestead",
+      "name": "Homestead (房产/车位)",
+      "version": "local",
+      "type": "zip",
+      "path": "packages/homestead.zip",
+      "default_checked": false
+    },
+    {
+      "id": "x3gps",
+      "name": "x3GPS 地图增强",
+      "version": "local",
+      "type": "zip",
+      "path": "packages/x3gps.zip",
+      "default_checked": false
+    },
+    {
+      "id": "phone-kit",
+      "name": "PhoneKit 手机工具",
+      "version": "local",
+      "type": "zip",
+      "path": "packages/phone-kit.zip",
+      "default_checked": false
     }
   ]
 }

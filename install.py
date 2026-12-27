@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""清单驱动的 mod 安装/更新器（仅用 Python 标准库）。"""
+"""清单驱动的 mod 安装/更新器（仅用 Python 标准库，CLI 与 GUI 共用）。"""
 
 import argparse
 import fnmatch
@@ -32,7 +32,8 @@ def fetch_text(url: str, proxy: str = "") -> str:
         if proxy:
             cmd += ["-x", proxy]
         cmd.append(url)
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         if r.returncode == 0:
             return r.stdout
         req = urllib.request.urlopen(url, timeout=30)
@@ -46,7 +47,7 @@ def download(url: str, dst: Path, proxy: str = "") -> None:
     if proxy:
         cmd += ["-x", proxy]
     cmd.append(url)
-    r = subprocess.run(cmd)
+    r = subprocess.run(cmd, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
     if r.returncode != 0:
         if dst.exists():
             dst.unlink()
@@ -61,11 +62,31 @@ def sha256_of(p: Path) -> str:
     return h.hexdigest()
 
 
+def load_manifest(src_arg: str, proxy: str = "") -> tuple[dict, Path]:
+    manifest = json.loads(fetch_text(src_arg, proxy))
+    is_url = src_arg.startswith(("http://", "https://"))
+    base_dir = Path.cwd() if is_url else Path(src_arg).resolve().parent
+    return manifest, base_dir
+
+
+def default_manifest_source() -> str:
+    if getattr(sys, "frozen", False):
+        beside_exe = Path(sys.executable).resolve().parent / "manifest.json"
+        if beside_exe.exists():
+            return str(beside_exe)
+    else:
+        local = Path(__file__).resolve().parent / "manifest.json"
+        if local.exists():
+            return str(local)
+    return DEFAULT_MANIFEST_URL
+
+
 def resolve_source(entry: dict, base_dir: Path, packages_dir: Path | None, cache_dir: Path, proxy: str) -> Path:
     version = str(entry["version"])
     if entry.get("url"):
         tag = entry.get("sha256", "")[:12] or str(abs(hash(entry["url"])))
-        dst = cache_dir / f"{entry['id']}-{version}-{tag}{entry.get('ext', '.zip' if entry['type'] != 'file' else '.bin')}"
+        ext = entry.get("ext", ".zip" if entry["type"] != "file" else ".bin")
+        dst = cache_dir / f"{entry['id']}-{version}-{tag}{ext}"
         if not dst.exists():
             download(entry["url"], dst, proxy)
         return dst
@@ -80,15 +101,31 @@ def resolve_source(entry: dict, base_dir: Path, packages_dir: Path | None, cache
     raise ValueError(f"{entry['id']}: 缺少 url 或 path")
 
 
+def source_state(entry: dict, base_dir: Path, packages_dir: Path | None) -> str:
+    if entry.get("url"):
+        return "在线下载"
+    p = Path(entry.get("path", ""))
+    if not p.is_absolute():
+        base = packages_dir if packages_dir is not None else base_dir
+        p = (base / p).resolve()
+    return "本地包就绪" if p.exists() else "缺本地包"
+
+
 def check_hash(entry: dict, p: Path) -> None:
     want = entry.get("sha256")
     if want:
+        if not p.is_file():
+            raise RuntimeError(f"{entry['id']}: 文件夹源不支持 sha256 校验")
         got = sha256_of(p)
         if got.lower() != want.lower():
             raise RuntimeError(f"{entry['id']}: SHA-256 不匹配 (期望 {want[:12]}..., 实际 {got[:12]}...)")
 
 
-def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str]) -> list[str]:
+def filter_rels(rel: str, exclude: list[str]) -> bool:
+    return not any(fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(Path(rel).name, pat) for pat in exclude)
+
+
+def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str]) -> None:
     with zipfile.ZipFile(src) as zf:
         names = [n for n in zf.namelist() if not n.endswith("/")]
         top_dirs = set()
@@ -110,9 +147,8 @@ def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str]) -> li
             if not rel.startswith(prefix):
                 continue
             rel = rel[len(prefix):]
-        if not rel or any(fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(Path(rel).name, pat) for pat in exclude):
-            continue
-        written.append((p, rel))
+        if rel and filter_rels(rel, exclude):
+            written.append((p, rel))
     tmp2 = tmp.with_name(tmp.name + "-out")
     for p, rel in written:
         out = tmp2 / rel
@@ -120,7 +156,19 @@ def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str]) -> li
         shutil.move(str(p), str(out))
     shutil.rmtree(tmp, ignore_errors=True)
     tmp2.rename(tmp)
-    return [rel for _, rel in written]
+
+
+def copy_dir_filtered(src: Path, dst: Path, strip_root: str, exclude: list[str]) -> None:
+    for p in sorted(src.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = norm_rel(str(p.relative_to(src)))
+        if strip_root and strip_root != "auto" and rel.startswith(strip_root.rstrip("/") + "/"):
+            rel = norm_rel(rel[len(strip_root.rstrip("/")) + 1:])
+        if filter_rels(rel, exclude):
+            out = dst / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(str(p), str(out))
 
 
 def write_tree(tmp: Path, target: Path, preserve: set[str]) -> list[str]:
@@ -175,6 +223,7 @@ def save_state(target: Path, state: dict) -> None:
 def order_mods(mods: list[dict]) -> list[dict]:
     by_id = {m["id"]: m for m in mods}
     done, out = set(), []
+
     def visit(mid):
         if mid in done:
             return
@@ -183,9 +232,82 @@ def order_mods(mods: list[dict]) -> list[dict]:
                 visit(dep)
         done.add(mid)
         out.append(by_id[mid])
+
     for m in mods:
         visit(m["id"])
     return out
+
+
+def install_one(entry: dict, target: Path, state: dict, base_dir: Path, packages_dir: Path | None,
+               proxy: str, log=print, force: bool = False) -> bool:
+    mid = entry["id"]
+    prev = state.get(mid)
+    if not force and prev and prev.get("version") == str(entry["version"]) and prev.get("type") == entry["type"]:
+        log(f"[跳过] {mid} ({entry['version']}) 已是最新")
+        return True
+    log(f"[处理] {mid} -> {entry['version']}")
+    cache_dir = target / ".mod-pack-cache"
+    src = resolve_source(entry, base_dir, packages_dir, cache_dir, proxy)
+    check_hash(entry, src)
+    typ = entry["type"]
+    if typ == "installer":
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            extract_zip(src, tmp / "a", "auto", [])
+            found = list((tmp / "a").rglob(entry["installer"]))
+            if not found:
+                raise FileNotFoundError(f"包内找不到安装器: {entry['installer']}")
+            cmd = [str(found[0])] + list(entry.get("installer_args", [])) + [str(target)]
+            if str(cmd[0]).lower().endswith((".cmd", ".bat")):
+                cmd = ["cmd", "/c"] + cmd
+            r = subprocess.run(cmd, cwd=str(found[0].parent),
+                               creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+            if r.returncode != 0:
+                raise RuntimeError(f"安装器返回码 {r.returncode}")
+        written = []
+    elif typ == "zip":
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td) / "ex"
+            tmp.mkdir()
+            if src.is_dir():
+                copy_dir_filtered(src, tmp, entry.get("strip_root", "auto"), entry.get("exclude", []))
+            else:
+                extract_zip(src, tmp, entry.get("strip_root", "auto"), entry.get("exclude", []))
+            preserve = {norm_rel(x) for x in entry.get("preserve", [])}
+            written = write_tree(tmp, target, preserve)
+        for old_rel in (prev or {}).get("files", []):
+            if old_rel not in written:
+                op = target / old_rel
+                if op.is_file():
+                    op.unlink()
+    elif typ == "file":
+        dst = target / norm_rel(entry["dest"])
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(src), str(dst))
+        written = [norm_rel(entry["dest"])]
+    else:
+        raise ValueError(f"未知 type: {typ}")
+
+    if entry.get("ini"):
+        apply_ini(target, entry["ini"])
+    state[mid] = {"version": str(entry["version"]), "type": typ, "files": written}
+    save_state(target, state)
+    return True
+
+
+def run_install(manifest: dict, target: Path, base_dir: Path, ids: list[str] | None = None,
+                packages_dir: Path | None = None, proxy: str = "", log=print, force: bool = False) -> list[str]:
+    mods = order_mods(manifest["mods"])
+    only = set(ids) if ids else None
+    state = load_state(target)
+    done = []
+    for entry in mods:
+        mid = entry["id"]
+        if only is not None and mid not in only:
+            continue
+        install_one(entry, target, state, base_dir, packages_dir, proxy, log=log, force=force)
+        done.append(mid)
+    return done
 
 
 def main() -> int:
@@ -205,81 +327,27 @@ def main() -> int:
     if not target.is_dir():
         ap.error(f"目标目录不存在: {target}")
 
-    if args.manifest:
-        src_arg = args.manifest
-    elif getattr(sys, "frozen", False):
-        beside_exe = Path(sys.executable).resolve().parent / "manifest.json"
-        src_arg = str(beside_exe) if beside_exe.exists() else DEFAULT_MANIFEST_URL
-    else:
-        src_arg = str(Path(__file__).resolve().parent / "manifest.json")
-    base_dir = Path(src_arg).resolve().parent if not src_arg.startswith(("http://", "https://")) else Path.cwd()
-    manifest = json.loads(fetch_text(src_arg, args.proxy))
+    src_arg = args.manifest or default_manifest_source()
+    manifest, base_dir = load_manifest(src_arg, args.proxy)
     mods = order_mods(manifest["mods"])
-
     only = {s.strip() for s in args.only.split(",") if s.strip()}
-    state = load_state(target)
-    cache_dir = target / ".mod-pack-cache"
-    packages_dir = (args.packages.resolve() if args.packages else None)
-    rc = 0
+    packages_dir = args.packages.resolve() if args.packages else None
 
-    for entry in mods:
-        mid = entry["id"]
-        if only and mid not in only:
-            continue
-        prev = state.get(mid)
-        if not args.force and prev and prev.get("version") == str(entry["version"]) and prev.get("type") == entry["type"]:
-            print(f"[跳过] {mid} ({entry['version']}) 已是最新")
-            continue
-        print(f"[处理] {mid} -> {entry['version']}" + (" (dry-run)" if args.dry_run else ""))
-        if args.dry_run:
-            continue
-        try:
-            src = resolve_source(entry, base_dir, packages_dir, cache_dir, args.proxy)
-            check_hash(entry, src)
-            typ = entry["type"]
-            if typ == "installer":
-                with tempfile.TemporaryDirectory() as td:
-                    tmp = Path(td)
-                    extract_zip(src, tmp / "a", "auto", [])
-                    found = list((tmp / "a").rglob(entry["installer"]))
-                    if not found:
-                        raise FileNotFoundError(f"包内找不到安装器: {entry['installer']}")
-                    cmd = [str(found[0])] + list(entry.get("installer_args", [])) + [str(target)]
-                    if str(cmd[0]).lower().endswith((".cmd", ".bat")):
-                        cmd = ["cmd", "/c"] + cmd
-                    r = subprocess.run(cmd, cwd=str(found[0].parent))
-                    if r.returncode != 0:
-                        raise RuntimeError(f"安装器返回码 {r.returncode}")
-                written = []
-            elif typ == "zip":
-                with tempfile.TemporaryDirectory() as td:
-                    tmp = Path(td) / "ex"
-                    tmp.mkdir()
-                    extract_zip(src, tmp, entry.get("strip_root", "auto"), entry.get("exclude", []))
-                    preserve = {norm_rel(x) for x in entry.get("preserve", [])}
-                    written = write_tree(tmp, target, preserve)
-                for old_rel in (prev or {}).get("files", []):
-                    if old_rel not in written:
-                        op = target / old_rel
-                        if op.is_file():
-                            op.unlink()
-            elif typ == "file":
-                dst = target / norm_rel(entry["dest"])
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(str(src), str(dst))
-                written = [norm_rel(entry["dest"])]
-            else:
-                raise ValueError(f"未知 type: {typ}")
+    if args.dry_run:
+        for entry in mods:
+            mid = entry["id"]
+            if only and mid not in only:
+                continue
+            print(f"[计划] {mid} {entry['version']} ({source_state(entry, base_dir, packages_dir)})")
+        return 0
 
-            if entry.get("ini"):
-                apply_ini(target, entry["ini"])
-            state[mid] = {"version": str(entry["version"]), "type": typ, "files": written}
-            save_state(target, state)
-        except Exception as e:
-            print(f"[失败] {mid}: {e}", file=sys.stderr)
-            rc = 1
-            break
-    return rc
+    ids = [m["id"] for m in mods if not only or m["id"] in only]
+    try:
+        run_install(manifest, target, base_dir, ids, packages_dir, args.proxy)
+    except Exception as e:
+        print(f"[失败] {e}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

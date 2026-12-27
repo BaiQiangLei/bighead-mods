@@ -19,7 +19,14 @@ install.py
 
 ## 用法
 
-**普通用户（不用装 Python）**：到 [Releases](https://github.com/BaiQiangLei/bighead-mods/releases) 下载 `bighead-mods.exe` 和 `oneclick-install.cmd`，放在同一个文件夹里，双击 `oneclick-install.cmd` 输入目标目录即可（或直接把 VODKA 文件夹拖到 `oneclick-install.cmd` 上）。脚本会自动从网上读取最新的 `manifest.json`，之后改了清单不用重下 exe。
+**普通用户（推荐：图形界面，不用装 Python）**：到 [Releases](https://github.com/BaiQiangLei/bighead-mods/releases) 下载 **`bighead-mods-gui.exe`**，双击打开即可：
+
+- 顶部选安装目录（启动器所在文件夹）
+- 下面列出清单里的所有 Mod，勾选要装的（双击或空格切换勾选）
+- 本地包没就绪的行（显示「缺本地包」）选中后点「为选中项指定本地包…」可以临时指到电脑上的 zip 或文件夹，下次自动记住
+- 点「安装/更新选中」即可；已经是最新的会自动跳过，单个失败不影响其他项继续
+
+**命令行（免 Python）**：下载 `bighead-mods.exe`，用法见下方命令行参数。
 
 **开发者/自定义清单**（需要 Windows + Python 3.10 以上，只用标准库）：
 
