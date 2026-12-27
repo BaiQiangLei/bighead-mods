@@ -15,6 +15,13 @@
       ],
       "detect": [
         "vise_core.dll"
+      ],
+      "local_rules": [
+        {
+          "kind": "json",
+          "path": "vise-bundle.json",
+          "key": "version"
+        }
       ]
     },
     {
@@ -31,6 +38,16 @@
       "detect": [
         "plugins/modmee.asi",
         "plugins/modmee_core/modmee_core.dll"
+      ],
+      "local_rules": [
+        {
+          "kind": "pe",
+          "path": "plugins/modmee.asi"
+        },
+        {
+          "kind": "pe",
+          "path": "plugins/modmee_core/modmee_core.dll"
+        }
       ]
     },
     {
@@ -51,7 +68,13 @@
       "detect": [
         "plugins/modmee_language.zh-CN.tsv"
       ],
-      "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b"
+      "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
+      "local_rules": [
+        {
+          "kind": "tsv_count",
+          "path": "plugins/modmee_language.zh-CN.tsv"
+        }
+      ]
     },
     {
       "id": "visf-port",
@@ -68,6 +91,13 @@
       ],
       "detect": [
         "mods/visf.dll"
+      ],
+      "local_rules": [
+        {
+          "kind": "text_re",
+          "path": "VISF-README.txt",
+          "pattern": "VISF-VISE-Port ([0-9.]+)"
+        }
       ]
     },
     {
@@ -87,6 +117,19 @@
       "default_checked": false,
       "detect": [
         "plugins/AllGarages99.asi"
+      ],
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "path": "plugins/AllGarages99.asi",
+          "map": {
+            "01799b3d9f3e1ed961dc455feb546957e8c11e7c01ba492cb1aea19ef52c4d78": "v1.0.4",
+            "e9c2ef87723bd300f640585cba239a9d3c4ff5b5a4f569c60b30ec83220c88c9": "v1.0.3",
+            "78eda4070ee21cd1bc43b517279ab5ccf81558c47e99d07caf36fef37a3207ce": "v1.0.2",
+            "ee3b0c4ac9961525607af37c94aeaeebf36afb51a4f7258b3ab4e2759766ca9b": "v1.0.1",
+            "fa44cc841dd0ee086cfa45a57513fa848dd38491535e4906acacaad182813832": "v1.0.0"
+          }
+        }
       ]
     },
     {
@@ -103,6 +146,13 @@
       "default_checked": false,
       "detect": [
         "plugins/ExtendedShops.asi"
+      ],
+      "local_rules": [
+        {
+          "kind": "text_re",
+          "path": "plugins/ExtendedShops/ExtendedShops.log",
+          "pattern": "([0-9]+\\.[0-9]+\\.[0-9]+) loaded"
+        }
       ]
     },
     {
@@ -133,6 +183,18 @@
       "default_checked": false,
       "detect": [
         "plugins/ViceLiving.asi"
+      ],
+      "local_rules": [
+        {
+          "kind": "text_re",
+          "path": "plugins/ViceLiving/install-report.txt",
+          "pattern": "Vice Living: (v[0-9.]+)"
+        },
+        {
+          "kind": "text_re",
+          "path": "mods/ViceLiving/install-report.txt",
+          "pattern": "Vice Living: (v[0-9.]+)"
+        }
       ]
     },
     {
@@ -146,6 +208,13 @@
       "default_checked": false,
       "detect": [
         "mods/homestead.dll"
+      ],
+      "local_rules": [
+        {
+          "kind": "text_re",
+          "path": "mods/Homestead/MANIFEST.txt",
+          "pattern": "Homestead ([0-9.]+)"
+        }
       ]
     },
     {
@@ -162,6 +231,13 @@
       "default_checked": false,
       "detect": [
         "mods/x3GPS.dll"
+      ],
+      "local_rules": [
+        {
+          "kind": "bin_re",
+          "path": "mods/x3GPS.dll",
+          "pattern": "x3GPS ([0-9]+\\.[0-9]+\\.[0-9]+)"
+        }
       ]
     },
     {
@@ -180,6 +256,13 @@
         "*.md",
         "LICENSE*",
         "mod.json"
+      ],
+      "local_rules": [
+        {
+          "kind": "bin_re",
+          "path": "plugins/phone-kit.asi",
+          "pattern": "phone-kit[\u0000]+([0-9]+\\.[0-9]+\\.[0-9]+)"
+        }
       ]
     }
   ]
