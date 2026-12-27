@@ -77,18 +77,22 @@ class App(tk.Tk):
         ttk.Checkbutton(bar, text="强制重装(忽略已是最新)", variable=self.force_var).pack(side="right")
 
         mid = ttk.Frame(self, padding=(10, 0, 10, 4))
-        mid.pack(fill="both", expand=False)
+        mid.pack(fill="x")
         cols = ("check", "name", "ver", "local", "status")
         self.tree = ttk.Treeview(mid, columns=cols, show="headings", selectmode="extended", height=10)
-        heads = {"check": ("安装", 50), "name": ("Mod 名称", 260), "ver": ("清单版本", 90),
-                 "local": ("本机已装", 100), "status": ("来源 / 状态", 260)}
+        heads = {"check": ("安装", 44), "name": ("Mod 名称", 230), "ver": ("清单版本", 120),
+                 "local": ("本机已装", 100), "status": ("来源 / 状态", 320)}
         for c, (txt, w) in heads.items():
             self.tree.heading(c, text=txt)
-            self.tree.column(c, width=w, anchor="w" if c in ("name", "status") else "center")
+            self.tree.column(c, width=w, anchor="w" if c in ("name", "status") else "center", minwidth=60)
         sb = ttk.Scrollbar(mid, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="right", fill="y")
+        hsb = ttk.Scrollbar(mid, orient="horizontal", command=self.tree.xview)
+        self.tree.configure(yscrollcommand=sb.set, xscrollcommand=hsb.set)
+        self.tree.grid(row=0, column=0, sticky="nsew")
+        sb.grid(row=0, column=1, sticky="ns")
+        hsb.grid(row=1, column=0, sticky="ew")
+        mid.rowconfigure(0, weight=1)
+        mid.columnconfigure(0, weight=1)
         self.tree.bind("<Double-1>", self._toggle_click)
         self.tree.bind("<space>", self._toggle_key)
 
@@ -229,7 +233,7 @@ class App(tk.Tk):
             if prev is None and not manual_present:
                 st = "未安装"
             elif manual_present:
-                st = "检测到已有文件(未记录版本,点安装可接管)"
+                st = "已装(手动),点安装可接管"
             elif str(prev) == str(ee.get("version")):
                 st = "已是最新"
             else:
