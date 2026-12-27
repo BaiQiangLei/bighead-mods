@@ -55,7 +55,7 @@
     },
     {
       "id": "visf-port",
-      "name": "VISF-Port (亲密框架) 1.0.0",
+      "name": "VISF-Port 亲密框架(含 intimacy 动画包)",
       "version": "1.0.0",
       "type": "zip",
       "path": "packages/visf-port-1.0.0.zip",
@@ -67,73 +67,80 @@
       ],
       "detect": [
         "mods/visf.dll"
-      ]
+      ],
+      "strip_root": ""
     },
     {
       "id": "allgarages99",
       "name": "AllGarages99 (车库)",
-      "version": "local",
+      "version": "2026.12.27",
       "type": "zip",
       "path": "packages/allgarages99.zip",
       "default_checked": false,
       "detect": [
         "plugins/AllGarages99.asi"
-      ]
+      ],
+      "strip_root": ""
     },
     {
       "id": "extendedshops",
       "name": "ExtendedShops (商店扩充)",
-      "version": "local",
+      "version": "2026.12.27",
       "type": "zip",
       "path": "packages/extendedshops.zip",
       "default_checked": false,
       "detect": [
         "plugins/ExtendedShops.asi"
-      ]
+      ],
+      "strip_root": ""
     },
     {
       "id": "viceliving",
       "name": "ViceLiving + Link",
-      "version": "local",
+      "version": "2026.12.27",
       "type": "zip",
       "path": "packages/viceliving.zip",
       "default_checked": false,
       "detect": [
         "plugins/ViceLiving.asi"
-      ]
+      ],
+      "strip_root": ""
     },
     {
       "id": "homestead",
       "name": "Homestead (房产/车位)",
-      "version": "local",
+      "version": "2026.12.27",
       "type": "zip",
       "path": "packages/homestead.zip",
       "default_checked": false,
       "detect": [
         "mods/homestead.dll"
-      ]
+      ],
+      "strip_root": ""
     },
     {
       "id": "x3gps",
       "name": "x3GPS 地图增强",
-      "version": "local",
+      "version": "2026.12.27",
       "type": "zip",
       "path": "packages/x3gps.zip",
       "default_checked": false,
       "detect": [
         "mods/x3GPS.dll"
-      ]
+      ],
+      "strip_root": ""
     },
     {
       "id": "phone-kit",
       "name": "PhoneKit 手机工具",
-      "version": "local",
+      "version": "2026.12.27",
       "type": "zip",
       "path": "packages/phone-kit.zip",
       "default_checked": false,
       "detect": [
         "plugins/phone-kit.asi"
-      ]
+      ],
+      "strip_root": ""
     }
   ]
 }

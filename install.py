@@ -134,7 +134,8 @@ def extract_zip(src: Path, tmp: Path, strip_root: str, exclude: list[str]) -> No
             top_dirs.add(parts[0] if len(parts) > 1 else "")
         prefix = strip_root
         if prefix == "auto":
-            prefix = (top_dirs.pop() + "/") if (len(top_dirs) == 1 and "" not in top_dirs) else ""
+            only = top_dirs.pop() if (len(top_dirs) == 1 and "" not in top_dirs) else ""
+            prefix = "" if only in ("plugins", "mods") else ((only + "/") if only else "")
         elif prefix:
             prefix = prefix.rstrip("/") + "/"
         zf.extractall(tmp)
