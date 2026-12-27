@@ -106,10 +106,10 @@ def gradient_rgb_at_frac(f: float):
     """f=0 顶部深紫 -> 柔和紫 -> 柔粉紫 -> 深紫 -> 底近黑紫（不发艳不发粉脏）。"""
     stops = [
         (0.0, (34, 16, 66)),
-        (0.30, (64, 26, 106)),
-        (0.52, (142, 50, 120)),
-        (0.80, (46, 20, 62)),
-        (1.0, (16, 9, 26)),
+        (0.28, (66, 28, 112)),
+        (0.50, (124, 46, 118)),
+        (0.78, (56, 24, 84)),
+        (1.0, (18, 10, 30)),
     ]
     for i in range(len(stops) - 1):
         f0, c0 = stops[i]
@@ -595,11 +595,7 @@ class App(tk.Tk):
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         x = max(0, (sw - w) // 2)
         y = max(0, (sh - h) // 2 - S(20))
-        u32 = getattr(self, "_u32", None)
-        if u32:
-            u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, x, y, w, h, 0x0004 | 0x0040)
-        else:
-            self.geometry(f"{w}x{h}+{x}+{y}")
+        self.geometry(f"{int(w)}x{int(h)}+{int(x)}+{int(y)}")
 
     def _setup_u32(self, u32):
         u32.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(_RECT)]
@@ -669,7 +665,7 @@ class App(tk.Tk):
         return (0, 0, self.winfo_screenwidth(), self.winfo_screenheight())
 
     def _set_rect(self, x, y, w, h):
-        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, int(x), int(y), int(w), int(h), 0x0004)
+        self.geometry(f"{int(w)}x{int(h)}+{int(x)}+{int(y)}")
 
     def _toggle_max(self):
         u32 = getattr(self, "_u32", None)
@@ -731,8 +727,8 @@ class App(tk.Tk):
         if not t:
             return
         self._drag_target = None
-        # SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE: move outer frame only, no layout/gradient redraw
-        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, t[0], t[1], 0, 0, 0x0001 | 0x0004 | 0x0010)
+        # Use Tk's own geometry API to move: keeps Tk's internal position cache in sync
+        self.geometry(f"+{int(t[0])}+{int(t[1])}")
 
     def _end_drag(self, _e):
         if getattr(self, "_move_after", None):
@@ -753,7 +749,7 @@ class App(tk.Tk):
         x0, y0, w0, h0 = self._rs
         nw = max(self.minsize()[0], w0 + (e.x_root - x0))
         nh = max(self.minsize()[1], h0 + (e.y_root - y0))
-        self._u32.SetWindowPos(wintypes.HWND(self._hwnd()), None, 0, 0, int(nw), int(nh), 0x0002 | 0x0004 | 0x0010 | 0x0040)
+        self.geometry(f"{int(nw)}x{int(nh)}")
 
     def _on_configure(self, e=None):
         w, h = self.winfo_width(), self.winfo_height()
@@ -791,10 +787,35 @@ class App(tk.Tk):
         c.delete("bg_image")
         c.create_image(0, 0, anchor="nw", image=self._bg_img_ref, tags=("bg_image",))
         c.tag_lower("bg_image")
+        self._tint_tree_to_background()
         for w in (self.card_frame, self.mid_frame, self.log_card, self.bot_bar, self.help_view):
             if w.winfo_ismapped():
                 w.lift()
         self._draw_bg_overlays()
+
+    def _tint_tree_to_background(self):
+        if not hasattr(self, "mid_frame"):
+            return
+        try:
+            bh = max(1, self.bg_canvas.winfo_height())
+            wy = self.mid_frame.winfo_rooty() + self.mid_frame.winfo_height() * 0.45 - self.bg_canvas.winfo_rooty()
+            top_band = S(76)
+            rel_y = wy - top_band
+            frac = max(0.0, min(1.0, rel_y / max(1, bh - top_band)))
+            gr, gg, gb = gradient_rgb_at_frac(frac)
+            bg = hex_color(gr, gg, gb)
+            head = hex_color(int(gr * 0.86), int(gg * 0.86), int(gb * 0.86) + 6)
+            self.mid_frame.configure(bg=bg)
+            self.tree.configure(style="Glass.Treeview")
+            st = self._tree_style
+            st.configure("Glass.Treeview", background=bg, fieldbackground=bg, foreground=TEXT,
+                         bordercolor=bg, lightcolor=bg, darkcolor=bg, borderwidth=0, relief="flat",
+                         rowheight=S(38), font=("Microsoft YaHei UI", 10))
+            st.map("Glass.Treeview", background=[("selected", "#6a3588")], foreground=[("selected", "#ffffff")])
+            st.configure("Glass.Treeview.Heading", background=head, foreground="#f6f1ff",
+                         borderwidth=0, relief="flat", padding=(6, S(10)), font=("Microsoft YaHei UI", 10, "bold"))
+        except Exception:
+            pass
 
     def _layout_main(self):
         c = self.bg_canvas
