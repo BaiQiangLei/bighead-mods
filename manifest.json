@@ -12,6 +12,9 @@
       "installer": "Install-VISE.cmd",
       "installer_args": [
         "/install"
+      ],
+      "detect": [
+        "vise_core.dll"
       ]
     },
     {
@@ -24,6 +27,10 @@
       "strip_root": "payload/editor",
       "preserve": [
         "plugins/modmee.ini"
+      ],
+      "detect": [
+        "plugins/modmee.asi",
+        "plugins/modmee_core/modmee_core.dll"
       ]
     },
     {
@@ -41,7 +48,10 @@
           "language": "zh-CN",
           "lock_leave_front": "1"
         }
-      }
+      },
+      "detect": [
+        "plugins/modmee_language.zh-CN.tsv"
+      ]
     },
     {
       "id": "visf-port",
@@ -54,6 +64,9 @@
       ],
       "preserve": [
         "mods.ini"
+      ],
+      "detect": [
+        "mods/visf.dll"
       ]
     },
     {
@@ -62,7 +75,10 @@
       "version": "local",
       "type": "zip",
       "path": "packages/allgarages99.zip",
-      "default_checked": false
+      "default_checked": false,
+      "detect": [
+        "plugins/AllGarages99.asi"
+      ]
     },
     {
       "id": "extendedshops",
@@ -70,7 +86,10 @@
       "version": "local",
       "type": "zip",
       "path": "packages/extendedshops.zip",
-      "default_checked": false
+      "default_checked": false,
+      "detect": [
+        "plugins/ExtendedShops.asi"
+      ]
     },
     {
       "id": "viceliving",
@@ -78,7 +97,10 @@
       "version": "local",
       "type": "zip",
       "path": "packages/viceliving.zip",
-      "default_checked": false
+      "default_checked": false,
+      "detect": [
+        "plugins/ViceLiving.asi"
+      ]
     },
     {
       "id": "homestead",
@@ -86,7 +108,10 @@
       "version": "local",
       "type": "zip",
       "path": "packages/homestead.zip",
-      "default_checked": false
+      "default_checked": false,
+      "detect": [
+        "mods/homestead.dll"
+      ]
     },
     {
       "id": "x3gps",
@@ -94,7 +119,10 @@
       "version": "local",
       "type": "zip",
       "path": "packages/x3gps.zip",
-      "default_checked": false
+      "default_checked": false,
+      "detect": [
+        "mods/x3GPS.dll"
+      ]
     },
     {
       "id": "phone-kit",
@@ -102,7 +130,10 @@
       "version": "local",
       "type": "zip",
       "path": "packages/phone-kit.zip",
-      "default_checked": false
+      "default_checked": false,
+      "detect": [
+        "plugins/phone-kit.asi"
+      ]
     }
   ]
 }

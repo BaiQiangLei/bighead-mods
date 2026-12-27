@@ -219,10 +219,17 @@ class App(tk.Tk):
             if not self.tree.exists(iid):
                 continue
             prev = state.get(iid, {}).get("version")
-            prev_s = prev if prev else "未安装"
+            manual_present = False
+            if prev is None and target_s and Path(target_s).is_dir():
+                det = ee.get("detect", [])
+                if det and all((Path(target_s) / rel).exists() for rel in det):
+                    manual_present = True
+            prev_s = prev if prev else ("已装(手动)" if manual_present else "未安装")
             src_s = core.source_state(ee, base_dir, None)
-            if prev is None:
+            if prev is None and not manual_present:
                 st = "未安装"
+            elif manual_present:
+                st = "检测到已有文件(未记录版本,点安装可接管)"
             elif str(prev) == str(ee.get("version")):
                 st = "已是最新"
             else:
