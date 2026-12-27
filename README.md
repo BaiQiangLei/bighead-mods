@@ -19,14 +19,14 @@ install.py
 
 ## 用法
 
-**普通用户（推荐：图形界面，不用装 Python）**：到 [Releases](https://github.com/BaiQiangLei/bighead-mods/releases) 下载 **`bighead-mods-gui.exe`**，双击打开即可：
+**普通用户（推荐：图形界面，不用装 Python）**：到 [Releases](https://github.com/BaiQiangLei/bighead-mods/releases) 只需下载 **`bighead-mods.exe`**（就是图形界面版），双击打开即可：
 
 - 顶部选安装目录（启动器所在文件夹）
 - 下面列出清单里的所有 Mod，勾选要装的（双击或空格切换勾选）
 - 本地包没就绪的行（显示「缺本地包」）选中后点「为选中项指定本地包…」可以临时指到电脑上的 zip 或文件夹，下次自动记住
 - 点「安装/更新选中」即可；已经是最新的会自动跳过，单个失败不影响其他项继续
 
-**命令行（免 Python）**：下载 `bighead-mods.exe`，用法见下方命令行参数。
+**命令行参数（需要带参数跑的话，可以写 .bat 调同一个 exe；不带参数默认不开控制台黑框，命令行批量用建议直接 `python install.py`）**。
 
 **开发者/自定义清单**（需要 Windows + Python 3.10 以上，只用标准库）：
 
