@@ -942,6 +942,7 @@ class App(tk.Tk):
     def __init__(self, smoke=False):
         enable_dpi_awareness()
         super().__init__()
+        self.withdraw()
         global UI_SCALE
         try:
             UI_SCALE = max(1.0, min(2.5, float(self.tk.call("tk", "scaling")) / 1.333333))
@@ -979,6 +980,10 @@ class App(tk.Tk):
         self._make_frameless()
         self._center_on_screen()
         self.protocol("WM_DELETE_WINDOW", self._close)
+        self.update_idletasks()
+        self._draw_gradient()
+        self.deiconify()
+        self.lift()
         self.after(120, self._draw_gradient)
         self.after(400, self._draw_gradient)
         self.after(100, self._drain)
@@ -987,11 +992,13 @@ class App(tk.Tk):
 
     def _center_on_screen(self):
         self.update_idletasks()
-        w, h = self.winfo_width(), self.winfo_height()
+        w = max(self.winfo_width(), S(1360)) if self.winfo_width() > 100 else S(1360)
+        h = max(self.winfo_height(), S(960)) if self.winfo_height() > 100 else S(960)
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         x = max(0, (sw - w) // 2)
         y = max(0, (sh - h) // 2 - S(20))
         self.geometry(f"{int(w)}x{int(h)}+{int(x)}+{int(y)}")
+        self.update_idletasks()
 
     def _setup_u32(self, u32):
         u32.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(_RECT)]
