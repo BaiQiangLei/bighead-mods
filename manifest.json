@@ -29,7 +29,7 @@
     {
       "id": "modmee-zh-cn",
       "name": "Modmee 简体中文语言包",
-      "version": "006e901",
+      "version": "006e901-compat",
       "type": "file",
       "url": "https://raw.githubusercontent.com/BaiQiangLei/modmee-character-editor/006e901b61f2e3de7967056f75ac0bf029f6ad17/plugins/modmee_language.zh-CN.tsv",
       "dest": "plugins/modmee_language.zh-CN.tsv",
@@ -38,7 +38,8 @@
       ],
       "ini": {
         "plugins/modmee.ini": {
-          "language": "zh-CN"
+          "language": "zh-CN",
+          "lock_leave_front": "1"
         }
       }
     },
