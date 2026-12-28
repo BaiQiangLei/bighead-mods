@@ -293,9 +293,9 @@
     }
   ],
   "app_update": {
-    "version": "0.3.0",
-    "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/app-v0.3.0/BigHeadMods.exe",
-    "sha256": "4a7f51b50373bf2b7f4b21b0af67771a1c5aa574907d86cda350473407633aa5",
-    "notes": "新增工具自更新；流式下载实时进度日志；默认不勾选并记忆勾选；F10 汉化按原版核心版本自动匹配编译；visf-port 改为官方 1.2.6 在线源"
+    "version": "0.3.1",
+    "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/app-v0.3.1/BigHeadMods.exe",
+    "sha256": "ba57af9afd29752fe779dc9ca6b8a5319f6671204dffda9d43d04ec31f9224f8",
+    "notes": "正式启用工具自更新；含流式下载进度日志、默认不勾选并记忆勾选、F10 汉化按版本自动匹配编译、VISF-VISE-Port 1.2.6 在线安装。"
   }
 }
