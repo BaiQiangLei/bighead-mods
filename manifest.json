@@ -294,8 +294,8 @@
   ],
   "app_update": {
     "version": "0.3.2",
-    "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/app-v0.3.2/BigHeadMods.exe",
+    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.2/BigHeadMods.exe",
     "sha256": "a96901f2b126deb4aa16da5a871f9d616b60bc64944b21f8ea165ac494049bf8",
-    "notes": "F10 中文核心改为直接生成在原版核心目录内（vodka-continued-zh.exe），不再单独建目录；沿用原版构建号，启动器无版本不一致提示。"
+    "notes": "F10 中文核心直接放在原版核心目录（vodka-continued-zh.exe），不再单独建目录；沿用原版构建号。自更新包统一发布在 BaiQiangLei/BigHeadMods。"
   }
 }
