@@ -47,7 +47,7 @@ python install.py --target "..." --manifest "https://raw.githubusercontent.com/B
 python install.py --target "..." --proxy "http://127.0.0.1:7890"
 ```
 
-本地路径写在 `path` 里的包（如 `visf-port`）默认相对 `manifest.json` 所在目录找，也可以用 `--packages` 指定一个统一存放本地包的文件夹。
+本地路径写在 `path` 里的包默认相对 `manifest.json` 所在目录找，也可以用 `--packages` 指定一个统一存放本地包的文件夹。目前 `visf-port`（`VISF-VISE-Port`）已改为官方 Release 在线源（`git.gtahub.st/froudump/VISF-VISE-Port` 的 `release_api` + `asset_regex`），自动查询最新版本；`mods.ini` 用 `preserve` 保留已有文件，并通过 `ini_defaults` 只补齐缺失的 `intimacy.*` 默认键、不覆盖用户已改设置。下载和查询 `git.gtahub.st` 时建议配置可用代理。
 
 ## manifest 字段说明
 

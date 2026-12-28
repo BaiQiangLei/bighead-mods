@@ -78,17 +78,40 @@
     },
     {
       "id": "visf-port",
-      "name": "VISF-Port 亲密框架(含 intimacy 动画包)",
-      "version": "1.0.0",
+      "name": "VISF-VISE-Port 亲密框架(含 intimacy 动画包)",
+      "version": "1.2.6",
+      "release_api": "https://git.gtahub.st/api/v1/repos/froudump/VISF-VISE-Port/releases/latest",
+      "asset_regex": "^VISF-VISE-Port-[0-9.]+\\.zip$",
       "type": "zip",
-      "path": "packages/visf-port-1.0.0.zip",
       "strip_root": "",
+      "default_checked": false,
       "requires": [
         "vise"
       ],
       "preserve": [
         "mods.ini"
       ],
+      "ini_defaults": {
+        "mods.ini": {
+          "intimacy.enabled": "1",
+          "intimacy.flirt_hold": "1",
+          "intimacy.street_follow": "1",
+          "intimacy.scene_prompts": "1",
+          "intimacy.pester_photos": "1",
+          "intimacy.pester_men_photos": "1",
+          "intimacy.strangers": "1",
+          "intimacy.phone_notices": "1",
+          "intimacy.contact_texts": "1",
+          "intimacy.mission_dismiss": "1",
+          "intimacy.clothes_guard": "1",
+          "intimacy.focus_prompts": "1",
+          "intimacy.modal_names": "1",
+          "intimacy.scene_panel": "1",
+          "intimacy.pause_menu": "1",
+          "intimacy.focus_direct": "1",
+          "intimacy.scene_refill": "1"
+        }
+      },
       "detect": [
         "mods/visf.dll"
       ],
