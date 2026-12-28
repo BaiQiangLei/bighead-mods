@@ -293,9 +293,9 @@
     }
   ],
   "app_update": {
-    "version": "0.3.1",
-    "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/app-v0.3.1/BigHeadMods.exe",
-    "sha256": "ba57af9afd29752fe779dc9ca6b8a5319f6671204dffda9d43d04ec31f9224f8",
-    "notes": "正式启用工具自更新；含流式下载进度日志、默认不勾选并记忆勾选、F10 汉化按版本自动匹配编译、VISF-VISE-Port 1.2.6 在线安装。"
+    "version": "0.3.2",
+    "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/app-v0.3.2/BigHeadMods.exe",
+    "sha256": "a96901f2b126deb4aa16da5a871f9d616b60bc64944b21f8ea165ac494049bf8",
+    "notes": "F10 中文核心改为直接生成在原版核心目录内（vodka-continued-zh.exe），不再单独建目录；沿用原版构建号，启动器无版本不一致提示。"
   }
 }
