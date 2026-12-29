@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "清单恢复 visf-port、homestead 并移除 viceliving；每行新增「查看项目」按钮打开对应 Mod 主页；底部保留 QQ 群一键复制。",
-    "sha256": "74462261cc153a14c8edff5eb6b84103ec699ed2771f7d02e73cade28f8a6415",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.11/BigHeadMods-v0.3.11.exe",
-    "version": "0.3.11"
+    "version": "0.3.12",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.12/BigHeadMods-v0.3.12.exe",
+    "sha256": "a86f35a5b1205917590f46342d6bf964666fa4f006da3b86f5068bb9da939cf2",
+    "notes": "安装目录支持自动扫描下拉选择（仿 VISE 安装器扫描运行器目录，标注已装 VISE），每次启动自动扫描，也可点「扫描」重扫。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
