@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.9",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.9/BigHeadMods-v0.3.9.exe",
-    "sha256": "47635b4938d0f8f446269bd010789db5f877570952dc695c42440ff2b8f6ae3c",
-    "notes": "新增底部「查看项目」按钮一键打开项目仓库；默认国内 OSS 清单直连免 VPN。"
+    "version": "0.3.10",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.10/BigHeadMods-v0.3.10.exe",
+    "sha256": "09bfa9b392ed2ac0c20fd9b75bcfc0b2fe9313d2c6276caea7011602b730f95b",
+    "notes": "左下角改为 QQ 群号一键复制；右侧竖栏加「查看项目」；日志框支持拖动拉大并记忆高度。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
