@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.11",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.11/BigHeadMods-v0.3.11.exe",
+    "notes": "清单恢复 visf-port、homestead 并移除 viceliving；每行新增「查看项目」按钮打开对应 Mod 主页；底部保留 QQ 群一键复制。",
     "sha256": "74462261cc153a14c8edff5eb6b84103ec699ed2771f7d02e73cade28f8a6415",
-    "notes": "清单恢复 visf-port、homestead 并移除 viceliving；每行新增「查看项目」按钮打开对应 Mod 主页；底部保留 QQ 群一键复制。"
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.11/BigHeadMods-v0.3.11.exe",
+    "version": "0.3.11"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
@@ -22,6 +22,7 @@
   "mods": [
     {
       "default_checked": false,
+      "desc": "脚本插件脚手架（基础运行环境，多数 Mod 的前置依赖）",
       "detect": [
         "vise_core.dll"
       ],
@@ -39,15 +40,15 @@
       ],
       "name": "VISE",
       "oss_synced": true,
+      "project_url": "https://github.com/letilav0/VISE",
       "sha256": "b874dc72a866b4664751e998f58dc87a9cf3fdd95afe233f6984e1f7f20348aa",
       "type": "installer",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.1/VISE-Runner-Bundle-1.2.1-windows-x64.zip",
-      "version": "v1.2.1",
-      "desc": "脚本插件脚手架（基础运行环境，多数 Mod 的前置依赖）",
-      "project_url": "https://github.com/letilav0/VISE"
+      "version": "v1.2.1"
     },
     {
       "default_checked": false,
+      "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）",
       "detect": [
         "plugins/modmee.asi",
         "plugins/modmee_core/modmee_core.dll"
@@ -68,16 +69,16 @@
       "preserve": [
         "plugins/modmee.ini"
       ],
+      "project_url": "https://github.com/Modmee/modmee-character-editor",
       "sha256": "9653fe935576b6983a50a16c2d3bd29a132bf4c6e68c0f8c8b9a781cfc1a391f",
       "strip_root": "payload/editor",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee/v0.43.8/ModmeeCharacterEditor-0.43.8-Universal.zip",
-      "version": "v0.43.8",
-      "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）",
-      "project_url": "https://github.com/Modmee/modmee-character-editor"
+      "version": "v0.43.8"
     },
     {
       "default_checked": false,
+      "desc": "把 Modmee 编辑器菜单界面翻译成简体中文",
       "detect": [
         "plugins/modmee_language.zh-CN.tsv"
       ],
@@ -96,18 +97,18 @@
       ],
       "name": "Modmee 简体中文语言包",
       "oss_synced": true,
+      "project_url": "https://github.com/BaiQiangLei/modmee-character-editor",
       "requires": [
         "modmee"
       ],
       "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee-zh-cn/2641/modmee-zh-cn.zip",
-      "version": "2641",
-      "desc": "把 Modmee 编辑器菜单界面翻译成简体中文",
-      "project_url": "https://github.com/BaiQiangLei/modmee-character-editor"
+      "version": "2641"
     },
     {
       "default_checked": false,
+      "desc": "亲密互动框架（18+，含动画包，可与 VISE 共存）",
       "detect": [
         "mods/visf.dll"
       ],
@@ -145,6 +146,7 @@
       "preserve": [
         "mods.ini"
       ],
+      "project_url": "https://git.gtahub.st/froudump/VISF-VISE-Port",
       "requires": [
         "vise"
       ],
@@ -152,12 +154,11 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/visf-port/v1.2.7/VISF-VISE-Port-1.2.7.zip",
-      "version": "v1.2.7",
-      "desc": "亲密互动框架（18+，含动画包，可与 VISE 共存）",
-      "project_url": "https://git.gtahub.st/froudump/VISF-VISE-Port"
+      "version": "v1.2.7"
     },
     {
       "default_checked": false,
+      "desc": "扩充车库容量与车辆存放/取出管理",
       "dest_dir": "plugins",
       "detect": [
         "plugins/AllGarages99.asi"
@@ -184,15 +185,15 @@
       "preserve": [
         "plugins/AllGarages99.ini"
       ],
+      "project_url": "https://github.com/psd8p9czyk-lang/AllGarages99",
       "sha256": "60374562ace0f19d87acd84b54d0ef34ca9cc3ff900a333e1bba5fd8a5c9e4dc",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/allgarages99/v1.0.4/AllGarages99-v1.0.4.zip",
-      "version": "v1.0.4",
-      "desc": "扩充车库容量与车辆存放/取出管理",
-      "project_url": "https://github.com/psd8p9czyk-lang/AllGarages99"
+      "version": "v1.0.4"
     },
     {
       "default_checked": false,
+      "desc": "扩充游戏内商店商品与购买功能",
       "detect": [
         "plugins/ExtendedShops.asi"
       ],
@@ -209,16 +210,16 @@
       "preserve": [
         "plugins/ExtendedShops/ExtendedShops.ini"
       ],
+      "project_url": "https://github.com/iMex6K/ExtendedShops",
       "sha256": "4b41f1b96f8d7eb04132e4158f0318c85a897e5f5390ca669e3ea8de1ddcf240",
       "subpath": "bin",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/extendedshops/v1.3.4/ExtendedShops-1.3.4.zip",
-      "version": "v1.3.4",
-      "desc": "扩充游戏内商店商品与购买功能",
-      "project_url": "https://github.com/iMex6K/ExtendedShops"
+      "version": "v1.3.4"
     },
     {
       "default_checked": false,
+      "desc": "房产购买、住宅与私人车库管理",
       "dest_dir": "mods",
       "detect": [
         "mods/homestead.dll"
@@ -233,15 +234,15 @@
       ],
       "name": "Homestead (房产/车库)",
       "oss_synced": true,
-      "sha256": "10facecc05df94f16dda8bce310265208e295589c8031746fdf85bb034e54ba4",
+      "project_url": "https://git.gtahub.st/seven/homestead",
+      "sha256": "56b6859989e24407ea3f03213a29275c180c31a3c4d8cf35a8c646f839529fe2",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.3/Homestead-0.5.3.zip",
-      "version": "v0.5.3",
-      "desc": "房产购买、住宅与私人车库管理",
-      "project_url": "https://git.gtahub.st/seven/homestead"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.4/Homestead-0.5.4.zip",
+      "version": "v0.5.4"
     },
     {
       "default_checked": false,
+      "desc": "地图与 GPS 导航路线增强",
       "dest_dir": "mods",
       "detect": [
         "mods/x3GPS.dll"
@@ -259,15 +260,15 @@
         "x3GPS.dll"
       ],
       "oss_synced": true,
+      "project_url": "https://github.com/Alexr03/x3GPS",
       "sha256": "2a2ebcdefdaeb8c54829d0443dd2f50da02dbcfa996c72c4f758b77918eddb18",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.4.0/x3GPS-v0.4.0.zip",
-      "version": "v0.4.0",
-      "desc": "地图与 GPS 导航路线增强",
-      "project_url": "https://github.com/Alexr03/x3GPS"
+      "version": "v0.4.0"
     },
     {
       "default_checked": false,
+      "desc": "游戏手机界面与实用工具扩展",
       "detect": [
         "plugins/phone-kit.asi"
       ],
@@ -286,13 +287,12 @@
       ],
       "name": "PhoneKit 手机工具",
       "oss_synced": true,
+      "project_url": "https://github.com/dazacode/phone-kit",
       "sha256": "85332443295f42342b239212cfea98dff1822609f5476ad7ac627c6690140539",
       "strip_root": "dazacode.phone-kit",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
-      "version": "v0.3.0",
-      "desc": "游戏手机界面与实用工具扩展",
-      "project_url": "https://github.com/dazacode/phone-kit"
+      "version": "v0.3.0"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
