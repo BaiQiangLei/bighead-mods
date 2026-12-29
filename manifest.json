@@ -1,45 +1,56 @@
 {
-  "schema": "bighead-mods.manifest.v1",
-  "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
+  "app_update": {
+    "notes": "代理栏可只填端口（如 3067/7890）自动补全；预编译核心包升级为版本化发布 f10-zh-v1.0.1（1.1.3 含摄影滚轮变焦）。",
+    "sha256": "c6580eaae0cc9c845041f2b18b17c524fc64e0d44374c75c8edec554dfc1b2b0",
+    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.7/BigHeadMods-v0.3.7.exe",
+    "version": "0.3.7"
+  },
+  "f10_zh_cores": {
+    "63dccf172eea-20261226050609": {
+      "pack_version": "1.0.1",
+      "sha256": "85a6c5c614701504cc7999cff79483f1c4ee071b5f51c2e0eb5e9e4845b302bc",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/f10-zh/vodka-continued-zh-1.1.2-beta.2-v1.0.1.exe",
+      "version": "1.1.2-beta.2"
+    },
+    "b2676aa62d76-20261227191950": {
+      "pack_version": "1.0.1",
+      "sha256": "76030b14e9255480a28f84742e6efc43a4687c0656ea93e90b7e6c9158aa829b",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/f10-zh/vodka-continued-zh-1.1.3-v1.0.1.exe",
+      "version": "1.1.3"
+    }
+  },
   "mods": [
     {
+      "default_checked": false,
+      "detect": [
+        "vise_core.dll"
+      ],
       "id": "vise",
-      "name": "VISE",
-      "version": "1.0.1",
-      "repo": "letilav0/VISE",
-      "asset_regex": "^VISE-Runner-Bundle-.*-windows-x64\\.zip$",
-      "type": "installer",
       "installer": "Install-VISE.cmd",
       "installer_args": [
         "/install"
       ],
-      "detect": [
-        "vise_core.dll"
-      ],
       "local_rules": [
         {
+          "key": "version",
           "kind": "json",
-          "path": "vise-bundle.json",
-          "key": "version"
+          "path": "vise-bundle.json"
         }
       ],
-      "default_checked": false
+      "name": "VISE",
+      "oss_synced": true,
+      "sha256": "b874dc72a866b4664751e998f58dc87a9cf3fdd95afe233f6984e1f7f20348aa",
+      "type": "installer",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.1/VISE-Runner-Bundle-1.2.1-windows-x64.zip",
+      "version": "v1.2.1"
     },
     {
-      "id": "modmee",
-      "name": "Modmee 角色编辑器",
-      "version": "0.43.1",
-      "repo": "Modmee/modmee-character-editor",
-      "asset_regex": "^ModmeeCharacterEditor-.*-Universal\\.zip$",
-      "type": "zip",
-      "strip_root": "payload/editor",
-      "preserve": [
-        "plugins/modmee.ini"
-      ],
+      "default_checked": false,
       "detect": [
         "plugins/modmee.asi",
         "plugins/modmee_core/modmee_core.dll"
       ],
+      "id": "modmee",
       "local_rules": [
         {
           "kind": "pe",
@@ -50,149 +61,172 @@
           "path": "plugins/modmee_core/modmee_core.dll"
         }
       ],
-      "default_checked": false
+      "name": "Modmee 角色编辑器",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/modmee.ini"
+      ],
+      "sha256": "9653fe935576b6983a50a16c2d3bd29a132bf4c6e68c0f8c8b9a781cfc1a391f",
+      "strip_root": "payload/editor",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee/v0.43.8/ModmeeCharacterEditor-0.43.8-Universal.zip",
+      "version": "v0.43.8"
     },
     {
-      "id": "modmee-zh-cn",
-      "name": "Modmee 简体中文语言包",
-      "version": "2641",
-      "type": "zip",
-      "url": "https://github.com/BaiQiangLei/bighead-mods/releases/download/mod-modmee-zh-cn/modmee-zh-cn.zip",
-      "requires": [
-        "modmee"
+      "default_checked": false,
+      "detect": [
+        "plugins/modmee_language.zh-CN.tsv"
       ],
+      "id": "modmee-zh-cn",
       "ini": {
         "plugins/modmee.ini": {
           "language": "zh-CN",
           "lock_leave_front": "1"
         }
       },
-      "detect": [
-        "plugins/modmee_language.zh-CN.tsv"
-      ],
-      "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
       "local_rules": [
         {
           "kind": "tsv_count",
           "path": "plugins/modmee_language.zh-CN.tsv"
         }
       ],
-      "default_checked": false
+      "name": "Modmee 简体中文语言包",
+      "oss_synced": true,
+      "requires": [
+        "modmee"
+      ],
+      "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee-zh-cn/2641/modmee-zh-cn.zip",
+      "version": "2641"
     },
     {
-      "id": "visf-port",
-      "name": "VISF-VISE-Port 亲密框架(含 intimacy 动画包)",
-      "version": "1.2.6",
-      "release_api": "https://git.gtahub.st/api/v1/repos/froudump/VISF-VISE-Port/releases/latest",
-      "asset_regex": "^VISF-VISE-Port-[0-9.]+\\.zip$",
-      "type": "zip",
-      "strip_root": "",
       "default_checked": false,
-      "requires": [
-        "vise"
-      ],
-      "preserve": [
-        "mods.ini"
-      ],
-      "ini_defaults": {
-        "mods.ini": {
-          "intimacy.enabled": "1",
-          "intimacy.flirt_hold": "1",
-          "intimacy.street_follow": "1",
-          "intimacy.scene_prompts": "1",
-          "intimacy.pester_photos": "1",
-          "intimacy.pester_men_photos": "1",
-          "intimacy.strangers": "1",
-          "intimacy.phone_notices": "1",
-          "intimacy.contact_texts": "1",
-          "intimacy.mission_dismiss": "1",
-          "intimacy.clothes_guard": "1",
-          "intimacy.focus_prompts": "1",
-          "intimacy.modal_names": "1",
-          "intimacy.scene_panel": "1",
-          "intimacy.pause_menu": "1",
-          "intimacy.focus_direct": "1",
-          "intimacy.scene_refill": "1"
-        }
-      },
       "detect": [
         "mods/visf.dll"
       ],
+      "id": "visf-port",
+      "ini_defaults": {
+        "mods.ini": {
+          "intimacy.clothes_guard": "1",
+          "intimacy.contact_texts": "1",
+          "intimacy.enabled": "1",
+          "intimacy.flirt_hold": "1",
+          "intimacy.focus_direct": "1",
+          "intimacy.focus_prompts": "1",
+          "intimacy.mission_dismiss": "1",
+          "intimacy.modal_names": "1",
+          "intimacy.pause_menu": "1",
+          "intimacy.pester_men_photos": "1",
+          "intimacy.pester_photos": "1",
+          "intimacy.phone_notices": "1",
+          "intimacy.scene_panel": "1",
+          "intimacy.scene_prompts": "1",
+          "intimacy.scene_refill": "1",
+          "intimacy.strangers": "1",
+          "intimacy.street_follow": "1"
+        }
+      },
       "local_rules": [
         {
           "kind": "text_re",
           "path": "VISF-README.txt",
           "pattern": "VISF-VISE-Port ([0-9.]+)"
         }
-      ]
+      ],
+      "name": "VISF-VISE-Port 亲密框架(含 intimacy 动画包)",
+      "oss_synced": true,
+      "preserve": [
+        "mods.ini"
+      ],
+      "requires": [
+        "vise"
+      ],
+      "sha256": "5c2e95422fa38033cada36e7993cb41995a27b623282c038a0ae73a095f4255d",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/visf-port/v1.2.7/VISF-VISE-Port-1.2.7.zip",
+      "version": "v1.2.7"
     },
     {
-      "id": "allgarages99",
-      "name": "AllGarages99 (车库)",
-      "version": "1.0.4",
-      "repo": "psd8p9czyk-lang/AllGarages99",
-      "asset_regex": "^AllGarages99-.*\\.zip$",
-      "type": "zip",
-      "only": [
-        "AllGarages99.asi"
-      ],
-      "dest_dir": "plugins",
-      "preserve": [
-        "plugins/AllGarages99.ini"
-      ],
       "default_checked": false,
+      "dest_dir": "plugins",
       "detect": [
         "plugins/AllGarages99.asi"
       ],
+      "id": "allgarages99",
       "local_rules": [
         {
           "kind": "sha_map",
-          "path": "plugins/AllGarages99.asi",
           "map": {
             "01799b3d9f3e1ed961dc455feb546957e8c11e7c01ba492cb1aea19ef52c4d78": "v1.0.4",
-            "e9c2ef87723bd300f640585cba239a9d3c4ff5b5a4f569c60b30ec83220c88c9": "v1.0.3",
             "78eda4070ee21cd1bc43b517279ab5ccf81558c47e99d07caf36fef37a3207ce": "v1.0.2",
+            "e9c2ef87723bd300f640585cba239a9d3c4ff5b5a4f569c60b30ec83220c88c9": "v1.0.3",
             "ee3b0c4ac9961525607af37c94aeaeebf36afb51a4f7258b3ab4e2759766ca9b": "v1.0.1",
             "fa44cc841dd0ee086cfa45a57513fa848dd38491535e4906acacaad182813832": "v1.0.0"
-          }
+          },
+          "path": "plugins/AllGarages99.asi"
         }
-      ]
+      ],
+      "name": "AllGarages99 (车库)",
+      "only": [
+        "AllGarages99.asi"
+      ],
+      "oss_synced": true,
+      "preserve": [
+        "plugins/AllGarages99.ini"
+      ],
+      "sha256": "60374562ace0f19d87acd84b54d0ef34ca9cc3ff900a333e1bba5fd8a5c9e4dc",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/allgarages99/v1.0.4/AllGarages99-v1.0.4.zip",
+      "version": "v1.0.4"
     },
     {
-      "id": "extendedshops",
-      "name": "ExtendedShops (商店扩充)",
-      "version": "1.3.4",
-      "repo": "iMex6K/ExtendedShops",
-      "asset_regex": "^ExtendedShops-[0-9.]+\\.zip$",
-      "type": "zip",
-      "subpath": "bin",
-      "preserve": [
-        "plugins/ExtendedShops/ExtendedShops.ini"
-      ],
       "default_checked": false,
       "detect": [
         "plugins/ExtendedShops.asi"
       ],
+      "id": "extendedshops",
       "local_rules": [
         {
           "kind": "text_re",
           "path": "plugins/ExtendedShops/ExtendedShops.log",
           "pattern": "([0-9]+\\.[0-9]+\\.[0-9]+) loaded"
         }
-      ]
+      ],
+      "name": "ExtendedShops (商店扩充)",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/ExtendedShops/ExtendedShops.ini"
+      ],
+      "sha256": "4b41f1b96f8d7eb04132e4158f0318c85a897e5f5390ca669e3ea8de1ddcf240",
+      "subpath": "bin",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/extendedshops/v1.3.4/ExtendedShops-1.3.4.zip",
+      "version": "v1.3.4"
     },
     {
-      "id": "viceliving",
-      "name": "ViceLiving + Link",
-      "version": "1.23",
-      "repo": "pictoe/vice-living",
-      "asset": "ViceLiving.zip",
-      "type": "zip",
-      "subpath": "ViceLiving",
+      "default_checked": false,
+      "detect": [
+        "plugins/ViceLiving.asi"
+      ],
       "exclude": [
         "*.bak",
         "Install.cmd",
         "Uninstall.cmd"
+      ],
+      "id": "viceliving",
+      "local_rules": [
+        {
+          "kind": "text_re",
+          "path": "plugins/ViceLiving/install-report.txt",
+          "pattern": "Vice Living: (v[0-9.]+)"
+        },
+        {
+          "kind": "text_re",
+          "path": "mods/ViceLiving/install-report.txt",
+          "pattern": "Vice Living: (v[0-9.]+)"
+        }
       ],
       "moves": [
         {
@@ -206,74 +240,60 @@
           "when_missing": "mods/ViceHook.dll"
         }
       ],
-      "default_checked": false,
-      "detect": [
-        "plugins/ViceLiving.asi"
-      ],
-      "local_rules": [
-        {
-          "kind": "text_re",
-          "path": "plugins/ViceLiving/install-report.txt",
-          "pattern": "Vice Living: (v[0-9.]+)"
-        },
-        {
-          "kind": "text_re",
-          "path": "mods/ViceLiving/install-report.txt",
-          "pattern": "Vice Living: (v[0-9.]+)"
-        }
-      ]
+      "name": "ViceLiving + Link",
+      "oss_synced": true,
+      "sha256": "85add1e5e0f4471b11ad9b5dcd3756f73a7263032bb7c8256c64659052f83dc5",
+      "subpath": "ViceLiving",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/viceliving/v1.25/ViceLiving.zip",
+      "version": "v1.25"
     },
     {
-      "id": "homestead",
-      "name": "Homestead (房产/车库)",
-      "version": "0.5.1",
-      "release_api": "https://git.gtahub.st/api/v1/repos/seven/homestead/releases/latest",
-      "asset_regex": "^Homestead-[0-9.]+\\.zip$",
-      "type": "zip",
-      "dest_dir": "mods",
       "default_checked": false,
+      "dest_dir": "mods",
       "detect": [
         "mods/homestead.dll"
       ],
+      "id": "homestead",
       "local_rules": [
         {
           "kind": "text_re",
           "path": "mods/Homestead/MANIFEST.txt",
           "pattern": "Homestead ([0-9.]+)"
         }
-      ]
+      ],
+      "name": "Homestead (房产/车库)",
+      "oss_synced": true,
+      "sha256": "10facecc05df94f16dda8bce310265208e295589c8031746fdf85bb034e54ba4",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.3/Homestead-0.5.3.zip",
+      "version": "v0.5.3"
     },
     {
-      "id": "x3gps",
-      "name": "x3GPS 地图增强",
-      "version": "0.4.0",
-      "repo": "Alexr03/x3GPS",
-      "asset_regex": "^x3GPS-.*\\.zip$",
-      "type": "zip",
-      "only": [
-        "x3GPS.dll"
-      ],
-      "dest_dir": "mods",
       "default_checked": false,
+      "dest_dir": "mods",
       "detect": [
         "mods/x3GPS.dll"
       ],
+      "id": "x3gps",
       "local_rules": [
         {
           "kind": "bin_re",
           "path": "mods/x3GPS.dll",
           "pattern": "x3GPS ([0-9]+\\.[0-9]+\\.[0-9]+)"
         }
-      ]
+      ],
+      "name": "x3GPS 地图增强",
+      "only": [
+        "x3GPS.dll"
+      ],
+      "oss_synced": true,
+      "sha256": "2a2ebcdefdaeb8c54829d0443dd2f50da02dbcfa996c72c4f758b77918eddb18",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.4.0/x3GPS-v0.4.0.zip",
+      "version": "v0.4.0"
     },
     {
-      "id": "phone-kit",
-      "name": "PhoneKit 手机工具",
-      "version": "0.3.0",
-      "repo": "dazacode/phone-kit",
-      "asset_regex": "^dazacode\\.phone-kit-[0-9.]+\\.zip$",
-      "type": "zip",
-      "strip_root": "dazacode.phone-kit",
       "default_checked": false,
       "detect": [
         "plugins/phone-kit.asi"
@@ -283,33 +303,23 @@
         "LICENSE*",
         "mod.json"
       ],
+      "id": "phone-kit",
       "local_rules": [
         {
           "kind": "bin_re",
           "path": "plugins/phone-kit.asi",
           "pattern": "phone-kit[\u0000]+([0-9]+\\.[0-9]+\\.[0-9]+)"
         }
-      ]
+      ],
+      "name": "PhoneKit 手机工具",
+      "oss_synced": true,
+      "sha256": "85332443295f42342b239212cfea98dff1822609f5476ad7ac627c6690140539",
+      "strip_root": "dazacode.phone-kit",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
+      "version": "v0.3.0"
     }
   ],
-  "app_update": {
-    "version": "0.3.7",
-    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.7/BigHeadMods-v0.3.7.exe",
-    "sha256": "c6580eaae0cc9c845041f2b18b17c524fc64e0d44374c75c8edec554dfc1b2b0",
-    "notes": "代理栏可只填端口（如 3067/7890）自动补全；预编译核心包升级为版本化发布 f10-zh-v1.0.1（1.1.3 含摄影滚轮变焦）。"
-  },
-  "f10_zh_cores": {
-    "b2676aa62d76-20261227191950": {
-      "version": "1.1.3",
-      "pack_version": "1.0.1",
-      "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/f10-zh-v1.0.1/vodka-continued-zh-1.1.3-v1.0.1.exe",
-      "sha256": "76030b14e9255480a28f84742e6efc43a4687c0656ea93e90b7e6c9158aa829b"
-    },
-    "63dccf172eea-20261226050609": {
-      "version": "1.1.2-beta.2",
-      "pack_version": "1.0.1",
-      "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/f10-zh-v1.0.1/vodka-continued-zh-1.1.2-beta.2-v1.0.1.exe",
-      "sha256": "85a6c5c614701504cc7999cff79483f1c4ee071b5f51c2e0eb5e9e4845b302bc"
-    }
-  }
+  "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
+  "schema": "bighead-mods.manifest.v1"
 }
