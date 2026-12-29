@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "国内阿里云 OSS 直连更新下载（免 VPN）；当前工具最新版 0.3.7。",
-    "sha256": "c6580eaae0cc9c845041f2b18b17c524fc64e0d44374c75c8edec554dfc1b2b0",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/v0.3.7/BigHeadMods-v0.3.7.exe",
-    "version": "0.3.7"
+    "version": "0.3.8",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.8/BigHeadMods-v0.3.8.exe",
+    "sha256": "05b80da45b617df553060d2e2efa4dffa9f53cbcb02061d4c0ceb9696540f658",
+    "notes": "新增「介绍」列；清单/下载默认走国内阿里云 OSS 直连，jsDelivr 故障自动回退且 OSS 绕过失效代理。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
@@ -42,7 +42,8 @@
       "sha256": "b874dc72a866b4664751e998f58dc87a9cf3fdd95afe233f6984e1f7f20348aa",
       "type": "installer",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.1/VISE-Runner-Bundle-1.2.1-windows-x64.zip",
-      "version": "v1.2.1"
+      "version": "v1.2.1",
+      "desc": "脚本插件脚手架（基础运行环境，多数 Mod 的前置依赖）"
     },
     {
       "default_checked": false,
@@ -70,7 +71,8 @@
       "strip_root": "payload/editor",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee/v0.43.8/ModmeeCharacterEditor-0.43.8-Universal.zip",
-      "version": "v0.43.8"
+      "version": "v0.43.8",
+      "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）"
     },
     {
       "default_checked": false,
@@ -98,7 +100,8 @@
       "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee-zh-cn/2641/modmee-zh-cn.zip",
-      "version": "2641"
+      "version": "2641",
+      "desc": "把 Modmee 编辑器菜单界面翻译成简体中文"
     },
     {
       "default_checked": false,
@@ -146,7 +149,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/visf-port/v1.2.7/VISF-VISE-Port-1.2.7.zip",
-      "version": "v1.2.7"
+      "version": "v1.2.7",
+      "desc": "亲密互动框架（18+，含动画包，可与 VISE 共存）"
     },
     {
       "default_checked": false,
@@ -179,7 +183,8 @@
       "sha256": "60374562ace0f19d87acd84b54d0ef34ca9cc3ff900a333e1bba5fd8a5c9e4dc",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/allgarages99/v1.0.4/AllGarages99-v1.0.4.zip",
-      "version": "v1.0.4"
+      "version": "v1.0.4",
+      "desc": "扩充车库容量与车辆存放/取出管理"
     },
     {
       "default_checked": false,
@@ -203,7 +208,8 @@
       "subpath": "bin",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/extendedshops/v1.3.4/ExtendedShops-1.3.4.zip",
-      "version": "v1.3.4"
+      "version": "v1.3.4",
+      "desc": "扩充游戏内商店商品与购买功能"
     },
     {
       "default_checked": false,
@@ -246,7 +252,8 @@
       "subpath": "ViceLiving",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/viceliving/v1.25/ViceLiving.zip",
-      "version": "v1.25"
+      "version": "v1.25",
+      "desc": "NPC 生活生态、街头互动与手机联动扩展"
     },
     {
       "default_checked": false,
@@ -267,7 +274,8 @@
       "sha256": "10facecc05df94f16dda8bce310265208e295589c8031746fdf85bb034e54ba4",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.3/Homestead-0.5.3.zip",
-      "version": "v0.5.3"
+      "version": "v0.5.3",
+      "desc": "房产购买、住宅与私人车库管理"
     },
     {
       "default_checked": false,
@@ -291,7 +299,8 @@
       "sha256": "2a2ebcdefdaeb8c54829d0443dd2f50da02dbcfa996c72c4f758b77918eddb18",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.4.0/x3GPS-v0.4.0.zip",
-      "version": "v0.4.0"
+      "version": "v0.4.0",
+      "desc": "地图与 GPS 导航路线增强"
     },
     {
       "default_checked": false,
@@ -317,7 +326,8 @@
       "strip_root": "dazacode.phone-kit",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
-      "version": "v0.3.0"
+      "version": "v0.3.0",
+      "desc": "游戏手机界面与实用工具扩展"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
