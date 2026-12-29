@@ -293,16 +293,16 @@
     }
   ],
   "app_update": {
-    "version": "0.3.5",
-    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.5/BigHeadMods.exe",
-    "sha256": "fbb2929a2fcb32080cce773dd2b8d241110be1bb1a6f3c3acda130ab0ee67852",
-    "notes": "修复 VISE 1.2.1 安装被 PowerShell 执行策略拦截（Execution_Policies）的问题，直接带 Bypass 调用官方 .ps1；修复安装日志乱码。"
+    "version": "0.3.6",
+    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.6/BigHeadMods.exe",
+    "sha256": "98c8bd13def9208447955a1a529f0c116fe2ec3e7e97bb677bc4e18d07e91c0f",
+    "notes": "1.1.3 预编译中文核心新增摄影模式滚轮变焦（按 P 开关，返回自动恢复）；支持预编译核心哈希更新；含 VISE 1.2.1 执行策略修复。"
   },
   "f10_zh_cores": {
     "b2676aa62d76-20261227191950": {
       "version": "1.1.3",
       "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/f10-zh-core/vodka-continued-zh-1.1.3.exe",
-      "sha256": "c761f2b38b821d76bc70bc1872199356d1eecb6fa0f8982fe1050b9adf8be8bd"
+      "sha256": "76030b14e9255480a28f84742e6efc43a4687c0656ea93e90b7e6c9158aa829b"
     },
     "63dccf172eea-20261226050609": {
       "version": "1.1.2-beta.2",
