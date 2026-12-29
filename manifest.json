@@ -1,8 +1,8 @@
 {
   "app_update": {
-    "notes": "代理栏可只填端口（如 3067/7890）自动补全；预编译核心包升级为版本化发布 f10-zh-v1.0.1（1.1.3 含摄影滚轮变焦）。",
+    "notes": "国内阿里云 OSS 直连更新下载（免 VPN）；当前工具最新版 0.3.7。",
     "sha256": "c6580eaae0cc9c845041f2b18b17c524fc64e0d44374c75c8edec554dfc1b2b0",
-    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.7/BigHeadMods-v0.3.7.exe",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/v0.3.7/BigHeadMods-v0.3.7.exe",
     "version": "0.3.7"
   },
   "f10_zh_cores": {
