@@ -293,10 +293,10 @@
     }
   ],
   "app_update": {
-    "version": "0.3.4",
-    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.4/BigHeadMods.exe",
-    "sha256": "19be05dc46a654e041c2636b8f175bf8f70c944bbeaeed74d15b3b773b6294c6",
-    "notes": "F10 中文核心优先在线下载匹配构建号的预编译成品（客户机免装编译环境），已支持 1.1.3 与 1.1.2-beta.2；中文核心放原版同目录。"
+    "version": "0.3.5",
+    "url": "https://github.com/BaiQiangLei/BigHeadMods/releases/download/v0.3.5/BigHeadMods.exe",
+    "sha256": "fbb2929a2fcb32080cce773dd2b8d241110be1bb1a6f3c3acda130ab0ee67852",
+    "notes": "修复 VISE 1.2.1 安装被 PowerShell 执行策略拦截（Execution_Policies）的问题，直接带 Bypass 调用官方 .ps1；修复安装日志乱码。"
   },
   "f10_zh_cores": {
     "b2676aa62d76-20261227191950": {
