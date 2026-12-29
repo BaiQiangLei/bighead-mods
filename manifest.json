@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.12",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.12/BigHeadMods-v0.3.12.exe",
-    "sha256": "a86f35a5b1205917590f46342d6bf964666fa4f006da3b86f5068bb9da939cf2",
-    "notes": "安装目录支持自动扫描下拉选择（仿 VISE 安装器扫描运行器目录，标注已装 VISE），每次启动自动扫描，也可点「扫描」重扫。"
+    "version": "0.3.13",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.13/BigHeadMods-v0.3.13.exe",
+    "sha256": "2da78b7a415f49baf60ef562c1c58bbe3cb5c1f8fd7c7a23b041dfbd79e60340",
+    "notes": "修复安装目录下拉列表被表头遮挡问题；新增 6 个 Mod（SuperGTA、ViceGarage、VI-Emotes、Real Car Logos、Iron Man、TrueKeys），包已镜像国内 OSS。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
@@ -293,6 +293,176 @@
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
       "version": "v0.3.0"
+    },
+    {
+      "id": "supergta",
+      "name": "SuperGTA (超级英雄)",
+      "desc": "飞行/热视线/超力量等超能力（游戏内 M 键菜单，需先装 VISE）",
+      "version": "1.2.13",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/supergta/v1.2.13/SuperGTA-v1.2.13-by-DannyMZ-without-VISE.zip",
+      "sha256": "a1f3694a8ddcd9c99aa58c5228c594d3c5dd7f97e7a3b052cb1cf473d38d7092",
+      "strip_root": "",
+      "exclude": [
+        "INSTALL.cmd",
+        "REMOVE.cmd",
+        "README.txt",
+        "setup/*"
+      ],
+      "requires": [
+        "vise"
+      ],
+      "detect": [
+        "packages/superman/vise.mod.json"
+      ],
+      "local_rules": [
+        {
+          "kind": "json",
+          "path": "packages/superman/vise.mod.json",
+          "key": "version"
+        }
+      ],
+      "default_checked": false,
+      "project_url": "https://github.com/iDannyMZ/SuperGTA"
+    },
+    {
+      "id": "vicegarage",
+      "name": "ViceGarage 车库停车场",
+      "desc": "4 个可购买停车场共 172 车位（手机房产购买/送车/收藏，需 VISE）",
+      "version": "0.6.0",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicegarage/0.6.0/ViceGarage-0.6.0.zip",
+      "sha256": "18860218f40198df9fe3805330b3bc9e5c74d9353c5268d46b6731244e24d617",
+      "strip_root": "",
+      "only": [
+        "ViceGarage.asi"
+      ],
+      "dest_dir": "plugins",
+      "requires": [
+        "vise"
+      ],
+      "detect": [
+        "plugins/ViceGarage.asi"
+      ],
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "path": "plugins/ViceGarage.asi",
+          "map": {
+            "24b4795ae2c2ebdccb08927bcfcfed4cc4f06d298ddc8cc1adb76fb8eb4eb183": "0.6.0"
+          }
+        }
+      ],
+      "default_checked": false,
+      "project_url": "https://libertycity.net/files/gta-6/250284-vicegarage-4-parking-lots-to-buy-172.html"
+    },
+    {
+      "id": "vi-emotes",
+      "name": "VI-Emotes 舞蹈表情轮盘",
+      "desc": "堡垒之夜舞蹈与姿势轮盘（157 动作；含动作包约 567MB 较大，需 VISE）",
+      "version": "2.0.1",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vi-emotes/2.0.1/VI-Emotes-v2.0.1.zip",
+      "sha256": "7812e1754d6a95b3b2e4d2173a0cd0e122dea43dd109e8db102c2d680005c652",
+      "strip_root": "",
+      "preserve": [
+        "plugins/vi-emotes-pose.ini"
+      ],
+      "requires": [
+        "vise"
+      ],
+      "detect": [
+        "plugins/vi-emotes-pose.asi"
+      ],
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "path": "plugins/vi-emotes-pose.asi",
+          "map": {
+            "738b192578ced8efc0f9926ad44b9c9a414e305b11a39f5825b60dfd535de34e": "2.0.1"
+          }
+        }
+      ],
+      "default_checked": false,
+      "project_url": "https://libertycity.net/files/250278-vi-emotes-use-fortnite-dances-in-the.html"
+    },
+    {
+      "id": "real-car-logos",
+      "name": "Real Car Logos 真人车标",
+      "desc": "真实品牌车标与车型名（416MB 大包；装时按本机游戏生成补丁需几分钟）",
+      "version": "2.3",
+      "type": "installer",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/real-car-logos/2.3/Vrais-Logos-Voitures-2.3.zip",
+      "sha256": "075ddf55d0df4d7387c17ec5e9e3be09823c0c87971c4318196399a5483ec451",
+      "installer": "logos-installer.exe",
+      "installer_args": [
+        "--game",
+        "{game_dir}",
+        "--mods",
+        "{target}/mods",
+        "--yes"
+      ],
+      "installer_note": "正在运行官方 logos-installer.exe 生成车标补丁（安装前请先退出游戏与启动器；构建需几分钟且约需 3GB 临时空间，期间请勿关闭工具）",
+      "uninstall_args": [
+        "--undo",
+        "--game",
+        "{game_dir}",
+        "--mods",
+        "{target}/mods",
+        "--yes"
+      ],
+      "uninstall_note": "正在运行官方 logos-installer.exe --undo 移除车标补丁并还原 mods 目录（请先退出游戏）",
+      "default_checked": false,
+      "project_url": "https://libertycity.net/files/gta-6/250658-real-car-logos-real-brand-badges-and.html"
+    },
+    {
+      "id": "ironman",
+      "name": "Iron Man 钢铁侠战衣",
+      "desc": "钢铁侠战衣与飞行/掌心炮/胸炮/导弹（Home 键穿脱战甲，需 VISE）",
+      "version": "1.0",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/ironman/1.0/ironman.zip",
+      "sha256": "e62ddbc589dc0e0f111a8800f75a40bde405aea2a5f691eac223108418cba254",
+      "strip_root": "",
+      "requires": [
+        "vise"
+      ],
+      "detect": [
+        "scripts/ironman.luau"
+      ],
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "path": "scripts/ironman.luau",
+          "map": {
+            "9d9039d35ba42203fad70246664f8d8c3fe28ea3a508ccfebc7c09d477090f93": "1.0"
+          }
+        }
+      ],
+      "default_checked": false,
+      "project_url": "https://libertycity.net/files/gta-6/251567-iron-man-and-his-abilities-for-gta-6.html"
+    },
+    {
+      "id": "truekeys",
+      "name": "TrueKeys 原生键鼠操控",
+      "desc": "按状态切换原生键鼠映射（装到游戏本体目录；自带中文界面，官方卸载可恢复）",
+      "version": "0.6.3",
+      "type": "installer",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/truekeys/0.6.3/truekeys-0.6.3-windows.zip",
+      "sha256": "7d193a4c5c50d28e95fd7021c3f2a6748bc53d5e75e3dbec93273deaa73d46a3",
+      "installer": "truekeys.exe",
+      "installer_args": [
+        "--install",
+        "{game_dir}"
+      ],
+      "uninstall_args": [
+        "--uninstall",
+        "{game_dir}"
+      ],
+      "installer_note": "正在运行 TrueKeys 官方安装器写入游戏本体目录（请先退出游戏与启动器）",
+      "uninstall_note": "正在运行 TrueKeys 官方卸载器还原游戏本体目录文件（请先退出游戏与启动器）",
+      "default_checked": false,
+      "project_url": "https://libertycity.net/files/gta-6/249915-truekeys-native-keyboard-and-mouse.html"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
