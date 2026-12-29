@@ -105,55 +105,6 @@
     },
     {
       "default_checked": false,
-      "detect": [
-        "mods/visf.dll"
-      ],
-      "id": "visf-port",
-      "ini_defaults": {
-        "mods.ini": {
-          "intimacy.clothes_guard": "1",
-          "intimacy.contact_texts": "1",
-          "intimacy.enabled": "1",
-          "intimacy.flirt_hold": "1",
-          "intimacy.focus_direct": "1",
-          "intimacy.focus_prompts": "1",
-          "intimacy.mission_dismiss": "1",
-          "intimacy.modal_names": "1",
-          "intimacy.pause_menu": "1",
-          "intimacy.pester_men_photos": "1",
-          "intimacy.pester_photos": "1",
-          "intimacy.phone_notices": "1",
-          "intimacy.scene_panel": "1",
-          "intimacy.scene_prompts": "1",
-          "intimacy.scene_refill": "1",
-          "intimacy.strangers": "1",
-          "intimacy.street_follow": "1"
-        }
-      },
-      "local_rules": [
-        {
-          "kind": "text_re",
-          "path": "VISF-README.txt",
-          "pattern": "VISF-VISE-Port ([0-9.]+)"
-        }
-      ],
-      "name": "VISF-VISE-Port 亲密框架(含 intimacy 动画包)",
-      "oss_synced": true,
-      "preserve": [
-        "mods.ini"
-      ],
-      "requires": [
-        "vise"
-      ],
-      "sha256": "5c2e95422fa38033cada36e7993cb41995a27b623282c038a0ae73a095f4255d",
-      "strip_root": "",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/visf-port/v1.2.7/VISF-VISE-Port-1.2.7.zip",
-      "version": "v1.2.7",
-      "desc": "亲密互动框架（18+，含动画包，可与 VISE 共存）"
-    },
-    {
-      "default_checked": false,
       "dest_dir": "plugins",
       "detect": [
         "plugins/AllGarages99.asi"
@@ -210,72 +161,6 @@
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/extendedshops/v1.3.4/ExtendedShops-1.3.4.zip",
       "version": "v1.3.4",
       "desc": "扩充游戏内商店商品与购买功能"
-    },
-    {
-      "default_checked": false,
-      "detect": [
-        "plugins/ViceLiving.asi"
-      ],
-      "exclude": [
-        "*.bak",
-        "Install.cmd",
-        "Uninstall.cmd"
-      ],
-      "id": "viceliving",
-      "local_rules": [
-        {
-          "kind": "text_re",
-          "path": "plugins/ViceLiving/install-report.txt",
-          "pattern": "Vice Living: (v[0-9.]+)"
-        },
-        {
-          "kind": "text_re",
-          "path": "mods/ViceLiving/install-report.txt",
-          "pattern": "Vice Living: (v[0-9.]+)"
-        }
-      ],
-      "moves": [
-        {
-          "from": "mods/ViceLiving.asi",
-          "to": "plugins/ViceLiving.asi",
-          "when_missing": "mods/ViceHook.dll"
-        },
-        {
-          "from": "mods/ViceLiving",
-          "to": "plugins/ViceLiving",
-          "when_missing": "mods/ViceHook.dll"
-        }
-      ],
-      "name": "ViceLiving + Link",
-      "oss_synced": true,
-      "sha256": "85add1e5e0f4471b11ad9b5dcd3756f73a7263032bb7c8256c64659052f83dc5",
-      "subpath": "ViceLiving",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/viceliving/v1.25/ViceLiving.zip",
-      "version": "v1.25",
-      "desc": "NPC 生活生态、街头互动与手机联动扩展"
-    },
-    {
-      "default_checked": false,
-      "dest_dir": "mods",
-      "detect": [
-        "mods/homestead.dll"
-      ],
-      "id": "homestead",
-      "local_rules": [
-        {
-          "kind": "text_re",
-          "path": "mods/Homestead/MANIFEST.txt",
-          "pattern": "Homestead ([0-9.]+)"
-        }
-      ],
-      "name": "Homestead (房产/车库)",
-      "oss_synced": true,
-      "sha256": "10facecc05df94f16dda8bce310265208e295589c8031746fdf85bb034e54ba4",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.3/Homestead-0.5.3.zip",
-      "version": "v0.5.3",
-      "desc": "房产购买、住宅与私人车库管理"
     },
     {
       "default_checked": false,
