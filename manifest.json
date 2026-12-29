@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.8",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.8/BigHeadMods-v0.3.8.exe",
-    "sha256": "05b80da45b617df553060d2e2efa4dffa9f53cbcb02061d4c0ceb9696540f658",
-    "notes": "新增「介绍」列；清单/下载默认走国内阿里云 OSS 直连，jsDelivr 故障自动回退且 OSS 绕过失效代理。"
+    "version": "0.3.9",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.9/BigHeadMods-v0.3.9.exe",
+    "sha256": "47635b4938d0f8f446269bd010789db5f877570952dc695c42440ff2b8f6ae3c",
+    "notes": "新增底部「查看项目」按钮一键打开项目仓库；默认国内 OSS 清单直连免 VPN。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
