@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "实用功能新增 Tequila 专区：一键安装 Tequila F10 中文汉化核心（国内 OSS 预编译，支持一键切回原版与 f10_zh.tsv 热补词）和 Tequila 运行环境一键补齐/修复（国内 OSS 下载并按官方 SHA-256 校验）。",
-    "sha256": "ed6c0ae05e2f91cf491f0e5d33f01266e6f501d0b2c8f234ce5128ad9d9a3508",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.15/BigHeadMods-v0.3.15.exe",
-    "version": "0.3.15"
+    "version": "0.3.16",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.16/BigHeadMods-v0.3.16.exe",
+    "sha256": "b05f2fa60b7c45b8501be990ecb4c9a3e46a3fc86b89d2aa4e8b9aa6b20b3bf3",
+    "notes": "实用功能顶部新增独立的「运行环境一键安装」卡片：Vodka / Vodka Continued / Tequila 通用，自动识别目录类型套用对应官方 SHA-256 标准（兼容 MFG-Unlocker 1.8.2/1.8.1 与 SDL 许可文件名差异），国内 OSS 直连下载，支持一键装到当前目录或全部已检测启动器；已内置 Vodka 1.1.4 F10 中文核心预编译包与 Mod 按键说明。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
