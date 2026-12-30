@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.13",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.13/BigHeadMods-v0.3.13.exe",
-    "sha256": "2da78b7a415f49baf60ef562c1c58bbe3cb5c1f8fd7c7a23b041dfbd79e60340",
-    "notes": "修复安装目录下拉列表被表头遮挡问题；新增 6 个 Mod（SuperGTA、ViceGarage、VI-Emotes、Real Car Logos、Iron Man、TrueKeys），包已镜像国内 OSS。"
+    "version": "0.3.14",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.14/BigHeadMods-v0.3.14.exe",
+    "sha256": "dc2ad703a8bcb84a71dd863fc842ce612b3ad73e2d0aadbdf6cf6a8c5eb4212b",
+    "notes": "安装目录下拉标注「启动器默认启动路径（推荐）」，并在当前目录与启动器默认启动目录不一致时给出醒目提醒，避免装到桌面/D盘另一份目录。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
