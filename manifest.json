@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.8",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.8/BigHeadMods-v0.4.8.exe",
+    "notes": "工具栏位置对调：「所有分类」「默认顺序」上移到第一行右侧；「管理来源」「刷新清单」放到第二行右侧；视图切换文字按钮改为方块/横线图标切换按钮。",
     "sha256": "2db94679381b0843370274ac431186d7e3f40514ee3cada1cc5c5cefc4a69e86",
-    "notes": "工具栏位置对调：「所有分类」「默认顺序」上移到第一行右侧；「管理来源」「刷新清单」放到第二行右侧；视图切换文字按钮改为方块/横线图标切换按钮。"
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.8/BigHeadMods-v0.4.8.exe",
+    "version": "0.4.8"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -27,6 +27,7 @@
   },
   "mods": [
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vise.jpg",
       "default_checked": false,
       "desc": "脚本运行脚手架（多数 Mod 的前置依赖；游戏内按 Insert 打开菜单）",
       "detect": [
@@ -50,10 +51,10 @@
       "sha256": "06f92c6684e45f3eb51930889db33a2e8033fbecb0dd18bd5c2ab4086c249cdd",
       "type": "installer",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.2/VISE-Runner-Bundle-1.2.2-windows-x64.zip",
-      "version": "v1.2.2",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vise.jpg"
+      "version": "v1.2.2"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg",
       "default_checked": false,
       "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）",
       "detect": [
@@ -81,10 +82,10 @@
       "strip_root": "payload/editor",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee/v0.43.8/ModmeeCharacterEditor-0.43.8-Universal.zip",
-      "version": "v0.43.8",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg"
+      "version": "v0.43.8"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee-zh-cn.jpg",
       "default_checked": false,
       "desc": "把 Modmee 编辑器菜单界面翻译成简体中文",
       "detect": [
@@ -112,10 +113,10 @@
       "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee-zh-cn/2641/modmee-zh-cn.zip",
-      "version": "2641",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee-zh-cn.jpg"
+      "version": "2641"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/visf-port.jpg",
       "default_checked": false,
       "desc": "亲密互动框架（18+，含动画包，可与 VISE 共存）",
       "detect": [
@@ -163,10 +164,10 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/visf-port/v1.2.8/VISF-VISE-Port-1.2.8.zip",
-      "version": "v1.2.8",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/visf-port.jpg"
+      "version": "v1.2.8"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/allgarages99.jpg",
       "default_checked": false,
       "desc": "扩充车库容量与车辆存放/取出管理",
       "dest_dir": "plugins",
@@ -199,10 +200,10 @@
       "sha256": "60374562ace0f19d87acd84b54d0ef34ca9cc3ff900a333e1bba5fd8a5c9e4dc",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/allgarages99/v1.0.4/AllGarages99-v1.0.4.zip",
-      "version": "v1.0.4",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/allgarages99.jpg"
+      "version": "v1.0.4"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/extendedshops.jpg",
       "default_checked": false,
       "desc": "扩充游戏内商店商品与购买功能",
       "detect": [
@@ -226,10 +227,10 @@
       "subpath": "bin",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/extendedshops/v1.3.4/ExtendedShops-1.3.4.zip",
-      "version": "v1.3.4",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/extendedshops.jpg"
+      "version": "v1.3.4"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/homestead.jpg",
       "default_checked": false,
       "desc": "房产购买、住宅与私人车库管理",
       "dest_dir": "mods",
@@ -250,10 +251,10 @@
       "sha256": "5e09446d0459b5ab9b2d74b5db704959250ffe80b8517e4f05ad554d87a801c4",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.8/Homestead-0.5.8.zip",
-      "version": "v0.5.8",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/homestead.jpg"
+      "version": "v0.5.8"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/x3gps.jpg",
       "default_checked": false,
       "desc": "地图与 GPS 导航路线增强",
       "dest_dir": "mods",
@@ -274,13 +275,13 @@
       ],
       "oss_synced": true,
       "project_url": "https://github.com/Alexr03/x3GPS",
-      "sha256": "2a2ebcdefdaeb8c54829d0443dd2f50da02dbcfa996c72c4f758b77918eddb18",
+      "sha256": "5fd49c39c867cfe17874facb2547da0e5f1024e039d9ca0e8893714b6c27b835",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.4.0/x3GPS-v0.4.0.zip",
-      "version": "v0.4.0",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/x3gps.jpg"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.5.0/x3GPS-v0.5.0.zip",
+      "version": "v0.5.0"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/phone-kit.jpg",
       "default_checked": false,
       "desc": "游戏手机界面与实用工具扩展",
       "detect": [
@@ -306,10 +307,10 @@
       "strip_root": "dazacode.phone-kit",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
-      "version": "v0.3.0",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/phone-kit.jpg"
+      "version": "v0.3.0"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/supergta.jpg",
       "default_checked": false,
       "desc": "超级英雄能力包（M 开菜单，P 开关超能力，需先装 VISE）",
       "detect": [
@@ -338,10 +339,10 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/supergta/v1.2.13/SuperGTA-v1.2.13-by-DannyMZ-without-VISE.zip",
-      "version": "1.2.13",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/supergta.jpg"
+      "version": "1.2.13"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vicegarage.jpg",
       "default_checked": false,
       "desc": "4 个可购买停车场共 172 车位（手机房产购买/送车/收藏，需 VISE）",
       "dest_dir": "plugins",
@@ -370,10 +371,10 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicegarage/0.6.0/ViceGarage-0.6.0.zip",
-      "version": "0.6.0",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vicegarage.jpg"
+      "version": "0.6.0"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vi-emotes.jpg",
       "default_checked": false,
       "desc": "舞蹈轮盘（按住B开轮盘，C康加舞，Y派对；手柄方向键左+R3；Insert改键，需VISE）",
       "detect": [
@@ -401,10 +402,10 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vi-emotes/2.0.1/VI-Emotes-v2.0.1.zip",
-      "version": "2.0.1",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vi-emotes.jpg"
+      "version": "2.0.1"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/real-car-logos.jpg",
       "default_checked": false,
       "desc": "真实品牌车标与车型名（416MB 大包；装时按本机游戏生成补丁需几分钟）",
       "id": "real-car-logos",
@@ -431,10 +432,10 @@
       ],
       "uninstall_note": "正在运行官方 logos-installer.exe --undo 移除车标补丁并还原 mods 目录（请先退出游戏）",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/real-car-logos/2.3/Vrais-Logos-Voitures-2.3.zip",
-      "version": "2.3",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/real-car-logos.jpg"
+      "version": "2.3"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/ironman.jpg",
       "default_checked": false,
       "desc": "钢铁侠战衣（Home 或手柄 L3+R3 穿脱，Shift 加速，G 胸炮；需 VISE）",
       "detect": [
@@ -459,10 +460,10 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/ironman/1.0/ironman.zip",
-      "version": "1.0",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/ironman.jpg"
+      "version": "1.0"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/truekeys.jpg",
       "default_checked": false,
       "desc": "按状态切换原生键鼠映射（装到游戏本体目录；自带中文界面，官方卸载可恢复）",
       "id": "truekeys",
@@ -482,10 +483,10 @@
       ],
       "uninstall_note": "正在运行 TrueKeys 官方卸载器还原游戏本体目录文件（请先退出游戏与启动器）",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/truekeys/0.6.3/truekeys-0.6.3-windows.zip",
-      "version": "0.6.3",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/truekeys.jpg"
+      "version": "0.6.3"
     },
     {
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/gore-unified-vi.jpg",
       "default_checked": false,
       "desc": "断肢血腥效果（F8 开关菜单，上下选、左右调数值；装 plugins 需 VISE）",
       "dest_dir": "plugins",
@@ -517,8 +518,7 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
-      "version": "1.0.2",
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/gore-unified-vi.jpg"
+      "version": "1.0.2"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
