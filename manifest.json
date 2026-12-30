@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "简化模组卡片操作：去掉批量操作栏与卡片勾选框；卡片按状态显示「安装」「卸载」及有更新时的「更新」；右下角按钮改为「一键更新」（只更新有新版本的已安装项，最新自动跳过）；分类与排序下拉改为深色霓虹主题自定义下拉框。",
-    "sha256": "bc56d5a3045a045ef728c41520c5390fa4fecebff6db6d58d89b0f4ca9d306db",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.1/BigHeadMods-v0.4.1.exe",
-    "version": "0.4.1"
+    "version": "0.4.2",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.2/BigHeadMods-v0.4.2.exe",
+    "sha256": "047df2be2505a3a24c42e5b32d9b84bc57a82f209bc417e9064bc2ae9d92a2eb",
+    "notes": "模组卡片升级：为全部 16 个模组配好实拍预览封面图（国内 OSS 托管秒开）；卡片改为毛玻璃模糊半透明效果；卡片与详情侧边栏按钮统一改为黑底白字；新增「大小（小/中/大）」卡片尺寸切换并自动记忆。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
