@@ -41,10 +41,10 @@
       "name": "VISE",
       "oss_synced": true,
       "project_url": "https://github.com/letilav0/VISE",
-      "sha256": "b874dc72a866b4664751e998f58dc87a9cf3fdd95afe233f6984e1f7f20348aa",
+      "sha256": "06f92c6684e45f3eb51930889db33a2e8033fbecb0dd18bd5c2ab4086c249cdd",
       "type": "installer",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.1/VISE-Runner-Bundle-1.2.1-windows-x64.zip",
-      "version": "v1.2.1"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.2/VISE-Runner-Bundle-1.2.2-windows-x64.zip",
+      "version": "v1.2.2"
     },
     {
       "default_checked": false,
@@ -467,7 +467,7 @@
     {
       "id": "gore-unified-vi",
       "name": "Gore Unified VI (血腥断肢)",
-      "desc": "断肢/伤口/血泊效果与 F8 调节菜单（放 mods/ 目录，需有 ViceHook.dll）",
+      "desc": "断肢/伤口/血泊效果与 F8 菜单（装进 plugins 由 VISE 桥加载，需 VISE）",
       "version": "1.0.2",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
@@ -476,24 +476,27 @@
       "only": [
         "GoreUnifiedVI.asi"
       ],
-      "dest_dir": "mods",
+      "dest_dir": "plugins",
       "preserve": [
-        "mods/GoreUnifiedVI.ini"
+        "plugins/GoreUnifiedVI.ini"
       ],
       "detect": [
-        "mods/GoreUnifiedVI.asi"
+        "plugins/GoreUnifiedVI.asi"
       ],
       "local_rules": [
         {
           "kind": "sha_map",
-          "path": "mods/GoreUnifiedVI.asi",
+          "path": "plugins/GoreUnifiedVI.asi",
           "map": {
             "bf8c4f4a171deb201c0abe131fe61928a6d3e1ecfefaabd42e8e33b95e4bd393": "1.0.2"
           }
         }
       ],
       "default_checked": false,
-      "project_url": "https://gta6-mods.io/mods/gore-unified-vi"
+      "project_url": "https://gta6-mods.io/mods/gore-unified-vi",
+      "requires": [
+        "vise"
+      ]
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
