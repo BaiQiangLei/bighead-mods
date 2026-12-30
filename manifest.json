@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.18",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.18/BigHeadMods-v0.3.18.exe",
-    "sha256": "0486c678d7c916bc37e1414a12b2e4641ecfc3074ba78be7cf97cccd9a3fb4f8",
-    "notes": "实用功能统一使用「模组管理」的安装目录（去掉各处重复的目录输入框）；「运行库一键安装」更名，组件明细默认收起、点击展开；新增缓存位置说明与「打开缓存目录」按钮。"
+    "version": "0.3.19",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.19/BigHeadMods-v0.3.19.exe",
+    "sha256": "72bb1477143dad9f257c0629186eee6015be43f3be021f5f8c1ec9184285f75a",
+    "notes": "新增顶部「运行日志」独立菜单页（支持复制全部/复制选中、关键词筛选、自动滚动开关、导出 txt、清空），移除模组管理页底部日志框；底部状态栏日志文字点击可直接跳转到运行日志页。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
