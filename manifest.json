@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.3",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.3/BigHeadMods-v0.4.3.exe",
-    "sha256": "96975d31d57b9ef67e972795c1c1df49c69a7e01834d209b7858a66c9dfebddf",
-    "notes": "修复卡片封面图裂图问题：封面改为由工具后台通过国内 OSS 直连下载到本地缓存（不受 CSP 外链图片限制和系统代理影响），再转成内嵌图片显示，离线也能秒开。"
+    "version": "0.4.4",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.4/BigHeadMods-v0.4.4.exe",
+    "sha256": "1f65ac7d8d02153645b2be54b98ced7f40bdd1271eb0da86b8c6a7927de974c7",
+    "notes": "按钮细节调整：去掉卡片与详情按钮的白色边框，「卸载」按钮改为柔和的暗紫色底（不再过黑），安装/更新为柔和深底色白字。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
