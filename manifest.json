@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.19",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.19/BigHeadMods-v0.3.19.exe",
-    "sha256": "72bb1477143dad9f257c0629186eee6015be43f3be021f5f8c1ec9184285f75a",
-    "notes": "新增顶部「运行日志」独立菜单页（支持复制全部/复制选中、关键词筛选、自动滚动开关、导出 txt、清空），移除模组管理页底部日志框；底部状态栏日志文字点击可直接跳转到运行日志页。"
+    "version": "0.4.0",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.0/BigHeadMods-v0.4.0.exe",
+    "sha256": "95dd0ae1ca38b5e1c761e5bf4df11b5204df22b54e79bcb5d78484861b1c8572",
+    "notes": "「模组管理」改版为模组市场风格小卡片网格（支持一键切回表格视图）：新增搜索框、浏览/已安装/版本更新切换、来源胶囊与分类/排序筛选；点击卡片滑出右侧详情侧边栏（完整介绍按键、单个安装/本地包/卸载/打开页面）；「管理来源」右侧抽屉支持添加多个 JSON 清单源合并展示、URL 测试、开关、重新读取与移除。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
