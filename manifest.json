@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.5",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.5/BigHeadMods-v0.4.5.exe",
-    "sha256": "8cbad9e236a7bc476de7c982639f2febbdd8dd83ad39435b1094240b25a67829",
-    "notes": "重写「使用说明」页为当前卡片版操作指南；安装目录旁「扫描」按钮改为醒目的粉色高亮样式；列表视图末尾新增「操作」列，按状态显示安装、卸载及有更新时的更新按钮。"
+    "version": "0.4.6",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.6/BigHeadMods-v0.4.6.exe",
+    "sha256": "6f4e056fa96be0a210ed936fe96ec42951caa43904738dcbf7805d601036648e",
+    "notes": "市场工具栏布局调整：第一行右侧放视图与筛选控件（列表视图切换按钮移到「大小」前面，依次为 列表视图、大小、所有分类、默认顺序）；第二行右侧放「管理来源」与「刷新清单」。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
