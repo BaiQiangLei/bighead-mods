@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.6",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.6/BigHeadMods-v0.4.6.exe",
-    "sha256": "6f4e056fa96be0a210ed936fe96ec42951caa43904738dcbf7805d601036648e",
-    "notes": "市场工具栏布局调整：第一行右侧放视图与筛选控件（列表视图切换按钮移到「大小」前面，依次为 列表视图、大小、所有分类、默认顺序）；第二行右侧放「管理来源」与「刷新清单」。"
+    "version": "0.4.7",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.7/BigHeadMods-v0.4.7.exe",
+    "sha256": "c9256caecd352709a5248f5a0693ce1a2cfd319146c0253cabf70faabcefb2db",
+    "notes": "修正市场工具栏分组位置：第一行右侧放「管理来源」「刷新清单」；第二行右侧放视图与筛选控件（列表视图、大小、所有分类、默认顺序）。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
