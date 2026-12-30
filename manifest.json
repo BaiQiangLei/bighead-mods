@@ -22,7 +22,7 @@
   "mods": [
     {
       "default_checked": false,
-      "desc": "脚本插件脚手架（基础运行环境，多数 Mod 的前置依赖）",
+      "desc": "脚本运行脚手架（多数 Mod 的前置依赖；游戏内按 Insert 打开菜单）",
       "detect": [
         "vise_core.dll"
       ],
@@ -296,7 +296,7 @@
     },
     {
       "default_checked": false,
-      "desc": "飞行/热视线/超力量等超能力（游戏内 M 键菜单，需先装 VISE）",
+      "desc": "超级英雄能力包（M 开菜单，P 开关超能力，需先装 VISE）",
       "detect": [
         "packages/superman/vise.mod.json"
       ],
@@ -358,7 +358,7 @@
     },
     {
       "default_checked": false,
-      "desc": "堡垒之夜舞蹈与姿势轮盘（157 动作；含动作包约 567MB 较大，需 VISE）",
+      "desc": "舞蹈轮盘（按住B开轮盘，C康加舞，Y派对；手柄方向键左+R3；Insert改键，需VISE）",
       "detect": [
         "plugins/vi-emotes-pose.asi"
       ],
@@ -417,7 +417,7 @@
     },
     {
       "default_checked": false,
-      "desc": "钢铁侠战衣与飞行/掌心炮/胸炮/导弹（Home 键穿脱战甲，需 VISE）",
+      "desc": "钢铁侠战衣（Home 或手柄 L3+R3 穿脱，Shift 加速，G 胸炮；需 VISE）",
       "detect": [
         "scripts/ironman.luau"
       ],
@@ -466,7 +466,7 @@
     },
     {
       "default_checked": false,
-      "desc": "断肢/伤口/血泊效果与 F8 菜单（装进 plugins 由 VISE 桥加载，需 VISE）",
+      "desc": "断肢血腥效果（F8 开关菜单，上下选、左右调数值；装 plugins 需 VISE）",
       "dest_dir": "plugins",
       "detect": [
         "plugins/GoreUnifiedVI.asi"
