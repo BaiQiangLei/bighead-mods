@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "安装目录下拉标注「启动器默认启动路径（推荐）」，并在当前目录与启动器默认启动目录不一致时给出醒目提醒，避免装到桌面/D盘另一份目录。",
-    "sha256": "dc2ad703a8bcb84a71dd863fc842ce612b3ad73e2d0aadbdf6cf6a8c5eb4212b",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.14/BigHeadMods-v0.3.14.exe",
-    "version": "0.3.14"
+    "version": "0.3.15",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.15/BigHeadMods-v0.3.15.exe",
+    "sha256": "ed6c0ae05e2f91cf491f0e5d33f01266e6f501d0b2c8f234ce5128ad9d9a3508",
+    "notes": "实用功能新增 Tequila 专区：一键安装 Tequila F10 中文汉化核心（国内 OSS 预编译，支持一键切回原版与 f10_zh.tsv 热补词）和 Tequila 运行环境一键补齐/修复（国内 OSS 下载并按官方 SHA-256 校验）。"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
