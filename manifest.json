@@ -463,6 +463,37 @@
       "uninstall_note": "正在运行 TrueKeys 官方卸载器还原游戏本体目录文件（请先退出游戏与启动器）",
       "default_checked": false,
       "project_url": "https://libertycity.net/files/gta-6/249915-truekeys-native-keyboard-and-mouse.html"
+    },
+    {
+      "id": "gore-unified-vi",
+      "name": "Gore Unified VI (血腥断肢)",
+      "desc": "断肢/伤口/血泊效果与 F8 调节菜单（放 mods/ 目录，需有 ViceHook.dll）",
+      "version": "1.0.2",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
+      "sha256": "67f1f842a598796a9c33bde01a6709b35a9db00ad9ff00068b6945fea14f5122",
+      "strip_root": "",
+      "only": [
+        "GoreUnifiedVI.asi"
+      ],
+      "dest_dir": "mods",
+      "preserve": [
+        "mods/GoreUnifiedVI.ini"
+      ],
+      "detect": [
+        "mods/GoreUnifiedVI.asi"
+      ],
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "path": "mods/GoreUnifiedVI.asi",
+          "map": {
+            "bf8c4f4a171deb201c0abe131fe61928a6d3e1ecfefaabd42e8e33b95e4bd393": "1.0.2"
+          }
+        }
+      ],
+      "default_checked": false,
+      "project_url": "https://gta6-mods.io/mods/gore-unified-vi"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
