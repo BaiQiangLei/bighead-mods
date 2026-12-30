@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.14",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.14/BigHeadMods-v0.3.14.exe",
+    "notes": "安装目录下拉标注「启动器默认启动路径（推荐）」，并在当前目录与启动器默认启动目录不一致时给出醒目提醒，避免装到桌面/D盘另一份目录。",
     "sha256": "dc2ad703a8bcb84a71dd863fc842ce612b3ad73e2d0aadbdf6cf6a8c5eb4212b",
-    "notes": "安装目录下拉标注「启动器默认启动路径（推荐）」，并在当前目录与启动器默认启动目录不一致时给出醒目提醒，避免装到桌面/D盘另一份目录。"
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.14/BigHeadMods-v0.3.14.exe",
+    "version": "0.3.14"
   },
   "f10_zh_cores": {
     "63dccf172eea-20261226050609": {
@@ -235,10 +235,10 @@
       "name": "Homestead (房产/车库)",
       "oss_synced": true,
       "project_url": "https://git.gtahub.st/seven/homestead",
-      "sha256": "56b6859989e24407ea3f03213a29275c180c31a3c4d8cf35a8c646f839529fe2",
+      "sha256": "2da87da1b7f20150d673a13b9770dfcf81ae02aabcaacf4aac47561731fff56a",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.4/Homestead-0.5.4.zip",
-      "version": "v0.5.4"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.7/Homestead-0.5.7.zip",
+      "version": "v0.5.7"
     },
     {
       "default_checked": false,
@@ -295,105 +295,101 @@
       "version": "v0.3.0"
     },
     {
-      "id": "supergta",
-      "name": "SuperGTA (超级英雄)",
+      "default_checked": false,
       "desc": "飞行/热视线/超力量等超能力（游戏内 M 键菜单，需先装 VISE）",
-      "version": "1.2.13",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/supergta/v1.2.13/SuperGTA-v1.2.13-by-DannyMZ-without-VISE.zip",
-      "sha256": "a1f3694a8ddcd9c99aa58c5228c594d3c5dd7f97e7a3b052cb1cf473d38d7092",
-      "strip_root": "",
+      "detect": [
+        "packages/superman/vise.mod.json"
+      ],
       "exclude": [
         "INSTALL.cmd",
         "REMOVE.cmd",
         "README.txt",
         "setup/*"
       ],
-      "requires": [
-        "vise"
-      ],
-      "detect": [
-        "packages/superman/vise.mod.json"
-      ],
+      "id": "supergta",
       "local_rules": [
         {
+          "key": "version",
           "kind": "json",
-          "path": "packages/superman/vise.mod.json",
-          "key": "version"
+          "path": "packages/superman/vise.mod.json"
         }
       ],
-      "default_checked": false,
-      "project_url": "https://github.com/iDannyMZ/SuperGTA"
-    },
-    {
-      "id": "vicegarage",
-      "name": "ViceGarage 车库停车场",
-      "desc": "4 个可购买停车场共 172 车位（手机房产购买/送车/收藏，需 VISE）",
-      "version": "0.6.0",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicegarage/0.6.0/ViceGarage-0.6.0.zip",
-      "sha256": "18860218f40198df9fe3805330b3bc9e5c74d9353c5268d46b6731244e24d617",
-      "strip_root": "",
-      "only": [
-        "ViceGarage.asi"
-      ],
-      "dest_dir": "plugins",
+      "name": "SuperGTA (超级英雄)",
+      "project_url": "https://github.com/iDannyMZ/SuperGTA",
       "requires": [
         "vise"
       ],
+      "sha256": "a1f3694a8ddcd9c99aa58c5228c594d3c5dd7f97e7a3b052cb1cf473d38d7092",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/supergta/v1.2.13/SuperGTA-v1.2.13-by-DannyMZ-without-VISE.zip",
+      "version": "1.2.13"
+    },
+    {
+      "default_checked": false,
+      "desc": "4 个可购买停车场共 172 车位（手机房产购买/送车/收藏，需 VISE）",
+      "dest_dir": "plugins",
       "detect": [
         "plugins/ViceGarage.asi"
       ],
+      "id": "vicegarage",
       "local_rules": [
         {
           "kind": "sha_map",
-          "path": "plugins/ViceGarage.asi",
           "map": {
             "24b4795ae2c2ebdccb08927bcfcfed4cc4f06d298ddc8cc1adb76fb8eb4eb183": "0.6.0"
-          }
+          },
+          "path": "plugins/ViceGarage.asi"
         }
       ],
-      "default_checked": false,
-      "project_url": "https://libertycity.net/files/gta-6/250284-vicegarage-4-parking-lots-to-buy-172.html"
-    },
-    {
-      "id": "vi-emotes",
-      "name": "VI-Emotes 舞蹈表情轮盘",
-      "desc": "堡垒之夜舞蹈与姿势轮盘（157 动作；含动作包约 567MB 较大，需 VISE）",
-      "version": "2.0.1",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vi-emotes/2.0.1/VI-Emotes-v2.0.1.zip",
-      "sha256": "7812e1754d6a95b3b2e4d2173a0cd0e122dea43dd109e8db102c2d680005c652",
-      "strip_root": "",
-      "preserve": [
-        "plugins/vi-emotes-pose.ini"
+      "name": "ViceGarage 车库停车场",
+      "only": [
+        "ViceGarage.asi"
       ],
+      "project_url": "https://libertycity.net/files/gta-6/250284-vicegarage-4-parking-lots-to-buy-172.html",
       "requires": [
         "vise"
       ],
+      "sha256": "18860218f40198df9fe3805330b3bc9e5c74d9353c5268d46b6731244e24d617",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicegarage/0.6.0/ViceGarage-0.6.0.zip",
+      "version": "0.6.0"
+    },
+    {
+      "default_checked": false,
+      "desc": "堡垒之夜舞蹈与姿势轮盘（157 动作；含动作包约 567MB 较大，需 VISE）",
       "detect": [
         "plugins/vi-emotes-pose.asi"
       ],
+      "id": "vi-emotes",
       "local_rules": [
         {
           "kind": "sha_map",
-          "path": "plugins/vi-emotes-pose.asi",
           "map": {
             "738b192578ced8efc0f9926ad44b9c9a414e305b11a39f5825b60dfd535de34e": "2.0.1"
-          }
+          },
+          "path": "plugins/vi-emotes-pose.asi"
         }
       ],
-      "default_checked": false,
-      "project_url": "https://libertycity.net/files/250278-vi-emotes-use-fortnite-dances-in-the.html"
+      "name": "VI-Emotes 舞蹈表情轮盘",
+      "preserve": [
+        "plugins/vi-emotes-pose.ini"
+      ],
+      "project_url": "https://libertycity.net/files/250278-vi-emotes-use-fortnite-dances-in-the.html",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "7812e1754d6a95b3b2e4d2173a0cd0e122dea43dd109e8db102c2d680005c652",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vi-emotes/2.0.1/VI-Emotes-v2.0.1.zip",
+      "version": "2.0.1"
     },
     {
-      "id": "real-car-logos",
-      "name": "Real Car Logos 真人车标",
+      "default_checked": false,
       "desc": "真实品牌车标与车型名（416MB 大包；装时按本机游戏生成补丁需几分钟）",
-      "version": "2.3",
-      "type": "installer",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/real-car-logos/2.3/Vrais-Logos-Voitures-2.3.zip",
-      "sha256": "075ddf55d0df4d7387c17ec5e9e3be09823c0c87971c4318196399a5483ec451",
+      "id": "real-car-logos",
       "installer": "logos-installer.exe",
       "installer_args": [
         "--game",
@@ -403,6 +399,10 @@
         "--yes"
       ],
       "installer_note": "正在运行官方 logos-installer.exe 生成车标补丁（安装前请先退出游戏与启动器；构建需几分钟且约需 3GB 临时空间，期间请勿关闭工具）",
+      "name": "Real Car Logos 真人车标",
+      "project_url": "https://libertycity.net/files/gta-6/250658-real-car-logos-real-brand-badges-and.html",
+      "sha256": "075ddf55d0df4d7387c17ec5e9e3be09823c0c87971c4318196399a5483ec451",
+      "type": "installer",
       "uninstall_args": [
         "--undo",
         "--game",
@@ -412,91 +412,91 @@
         "--yes"
       ],
       "uninstall_note": "正在运行官方 logos-installer.exe --undo 移除车标补丁并还原 mods 目录（请先退出游戏）",
-      "default_checked": false,
-      "project_url": "https://libertycity.net/files/gta-6/250658-real-car-logos-real-brand-badges-and.html"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/real-car-logos/2.3/Vrais-Logos-Voitures-2.3.zip",
+      "version": "2.3"
     },
     {
-      "id": "ironman",
-      "name": "Iron Man 钢铁侠战衣",
+      "default_checked": false,
       "desc": "钢铁侠战衣与飞行/掌心炮/胸炮/导弹（Home 键穿脱战甲，需 VISE）",
-      "version": "1.0",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/ironman/1.0/ironman.zip",
-      "sha256": "e62ddbc589dc0e0f111a8800f75a40bde405aea2a5f691eac223108418cba254",
-      "strip_root": "",
-      "requires": [
-        "vise"
-      ],
       "detect": [
         "scripts/ironman.luau"
       ],
+      "id": "ironman",
       "local_rules": [
         {
           "kind": "sha_map",
-          "path": "scripts/ironman.luau",
           "map": {
             "9d9039d35ba42203fad70246664f8d8c3fe28ea3a508ccfebc7c09d477090f93": "1.0"
-          }
+          },
+          "path": "scripts/ironman.luau"
         }
       ],
-      "default_checked": false,
-      "project_url": "https://libertycity.net/files/gta-6/251567-iron-man-and-his-abilities-for-gta-6.html"
+      "name": "Iron Man 钢铁侠战衣",
+      "project_url": "https://libertycity.net/files/gta-6/251567-iron-man-and-his-abilities-for-gta-6.html",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "e62ddbc589dc0e0f111a8800f75a40bde405aea2a5f691eac223108418cba254",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/ironman/1.0/ironman.zip",
+      "version": "1.0"
     },
     {
-      "id": "truekeys",
-      "name": "TrueKeys 原生键鼠操控",
+      "default_checked": false,
       "desc": "按状态切换原生键鼠映射（装到游戏本体目录；自带中文界面，官方卸载可恢复）",
-      "version": "0.6.3",
-      "type": "installer",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/truekeys/0.6.3/truekeys-0.6.3-windows.zip",
-      "sha256": "7d193a4c5c50d28e95fd7021c3f2a6748bc53d5e75e3dbec93273deaa73d46a3",
+      "id": "truekeys",
       "installer": "truekeys.exe",
       "installer_args": [
         "--install",
         "{game_dir}"
       ],
+      "installer_note": "正在运行 TrueKeys 官方安装器写入游戏本体目录（请先退出游戏与启动器）",
+      "name": "TrueKeys 原生键鼠操控",
+      "project_url": "https://libertycity.net/files/gta-6/249915-truekeys-native-keyboard-and-mouse.html",
+      "sha256": "7d193a4c5c50d28e95fd7021c3f2a6748bc53d5e75e3dbec93273deaa73d46a3",
+      "type": "installer",
       "uninstall_args": [
         "--uninstall",
         "{game_dir}"
       ],
-      "installer_note": "正在运行 TrueKeys 官方安装器写入游戏本体目录（请先退出游戏与启动器）",
       "uninstall_note": "正在运行 TrueKeys 官方卸载器还原游戏本体目录文件（请先退出游戏与启动器）",
-      "default_checked": false,
-      "project_url": "https://libertycity.net/files/gta-6/249915-truekeys-native-keyboard-and-mouse.html"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/truekeys/0.6.3/truekeys-0.6.3-windows.zip",
+      "version": "0.6.3"
     },
     {
-      "id": "gore-unified-vi",
-      "name": "Gore Unified VI (血腥断肢)",
+      "default_checked": false,
       "desc": "断肢/伤口/血泊效果与 F8 菜单（装进 plugins 由 VISE 桥加载，需 VISE）",
-      "version": "1.0.2",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
-      "sha256": "67f1f842a598796a9c33bde01a6709b35a9db00ad9ff00068b6945fea14f5122",
-      "strip_root": "",
-      "only": [
-        "GoreUnifiedVI.asi"
-      ],
       "dest_dir": "plugins",
-      "preserve": [
-        "plugins/GoreUnifiedVI.ini"
-      ],
       "detect": [
         "plugins/GoreUnifiedVI.asi"
       ],
+      "id": "gore-unified-vi",
       "local_rules": [
         {
           "kind": "sha_map",
-          "path": "plugins/GoreUnifiedVI.asi",
           "map": {
             "bf8c4f4a171deb201c0abe131fe61928a6d3e1ecfefaabd42e8e33b95e4bd393": "1.0.2"
-          }
+          },
+          "path": "plugins/GoreUnifiedVI.asi"
         }
       ],
-      "default_checked": false,
+      "name": "Gore Unified VI (血腥断肢)",
+      "only": [
+        "GoreUnifiedVI.asi"
+      ],
+      "preserve": [
+        "plugins/GoreUnifiedVI.ini"
+      ],
       "project_url": "https://gta6-mods.io/mods/gore-unified-vi",
       "requires": [
         "vise"
-      ]
+      ],
+      "sha256": "67f1f842a598796a9c33bde01a6709b35a9db00ad9ff00068b6945fea14f5122",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
+      "version": "1.0.2"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
