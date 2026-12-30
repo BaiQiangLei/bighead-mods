@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.4",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.4/BigHeadMods-v0.4.4.exe",
-    "sha256": "1f65ac7d8d02153645b2be54b98ced7f40bdd1271eb0da86b8c6a7927de974c7",
-    "notes": "按钮细节调整：去掉卡片与详情按钮的白色边框，「卸载」按钮改为柔和的暗紫色底（不再过黑），安装/更新为柔和深底色白字。"
+    "version": "0.4.5",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.5/BigHeadMods-v0.4.5.exe",
+    "sha256": "8cbad9e236a7bc476de7c982639f2febbdd8dd83ad39435b1094240b25a67829",
+    "notes": "重写「使用说明」页为当前卡片版操作指南；安装目录旁「扫描」按钮改为醒目的粉色高亮样式；列表视图末尾新增「操作」列，按状态显示安装、卸载及有更新时的更新按钮。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
