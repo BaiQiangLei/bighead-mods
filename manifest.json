@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.1",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.1/BigHeadMods-v0.4.1.exe",
+    "notes": "简化模组卡片操作：去掉批量操作栏与卡片勾选框；卡片按状态显示「安装」「卸载」及有更新时的「更新」；右下角按钮改为「一键更新」（只更新有新版本的已安装项，最新自动跳过）；分类与排序下拉改为深色霓虹主题自定义下拉框。",
     "sha256": "bc56d5a3045a045ef728c41520c5390fa4fecebff6db6d58d89b0f4ca9d306db",
-    "notes": "简化模组卡片操作：去掉批量操作栏与卡片勾选框；卡片按状态显示「安装」「卸载」及有更新时的「更新」；右下角按钮改为「一键更新」（只更新有新版本的已安装项，最新自动跳过）；分类与排序下拉改为深色霓虹主题自定义下拉框。"
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.1/BigHeadMods-v0.4.1.exe",
+    "version": "0.4.1"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -241,10 +241,10 @@
       "name": "Homestead (房产/车库)",
       "oss_synced": true,
       "project_url": "https://git.gtahub.st/seven/homestead",
-      "sha256": "2da87da1b7f20150d673a13b9770dfcf81ae02aabcaacf4aac47561731fff56a",
+      "sha256": "5e09446d0459b5ab9b2d74b5db704959250ffe80b8517e4f05ad554d87a801c4",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.7/Homestead-0.5.7.zip",
-      "version": "v0.5.7"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.8/Homestead-0.5.8.zip",
+      "version": "v0.5.8"
     },
     {
       "default_checked": false,
