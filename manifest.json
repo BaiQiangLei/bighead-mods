@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.3.17",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.17/BigHeadMods-v0.3.17.exe",
-    "sha256": "73eece004a2bdd8b78e63c8b7c047ec3e067284b524ff1dac734084fee05a714",
-    "notes": "优化「实用功能」F10 汉化卡片排版：Vodka 与 Tequila 两张卡片改为并列等宽、命名对称、按钮底部对齐，精简说明文字并修复路径换行折断问题；Tequila 中文核心状态识别兼容 tequila-zh-v2.exe。"
+    "version": "0.3.18",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.3.18/BigHeadMods-v0.3.18.exe",
+    "sha256": "0486c678d7c916bc37e1414a12b2e4641ecfc3074ba78be7cf97cccd9a3fb4f8",
+    "notes": "实用功能统一使用「模组管理」的安装目录（去掉各处重复的目录输入框）；「运行库一键安装」更名，组件明细默认收起、点击展开；新增缓存位置说明与「打开缓存目录」按钮。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
