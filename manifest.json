@@ -50,7 +50,8 @@
       "sha256": "06f92c6684e45f3eb51930889db33a2e8033fbecb0dd18bd5c2ab4086c249cdd",
       "type": "installer",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.2/VISE-Runner-Bundle-1.2.2-windows-x64.zip",
-      "version": "v1.2.2"
+      "version": "v1.2.2",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vise.jpg"
     },
     {
       "default_checked": false,
@@ -80,7 +81,8 @@
       "strip_root": "payload/editor",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee/v0.43.8/ModmeeCharacterEditor-0.43.8-Universal.zip",
-      "version": "v0.43.8"
+      "version": "v0.43.8",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg"
     },
     {
       "default_checked": false,
@@ -110,7 +112,8 @@
       "sha256": "7636f2618fc69733c9c0284fa52b032a407ce545e02ad24f210949f59f0ec60b",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/modmee-zh-cn/2641/modmee-zh-cn.zip",
-      "version": "2641"
+      "version": "2641",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee-zh-cn.jpg"
     },
     {
       "default_checked": false,
@@ -160,7 +163,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/visf-port/v1.2.8/VISF-VISE-Port-1.2.8.zip",
-      "version": "v1.2.8"
+      "version": "v1.2.8",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/visf-port.jpg"
     },
     {
       "default_checked": false,
@@ -195,7 +199,8 @@
       "sha256": "60374562ace0f19d87acd84b54d0ef34ca9cc3ff900a333e1bba5fd8a5c9e4dc",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/allgarages99/v1.0.4/AllGarages99-v1.0.4.zip",
-      "version": "v1.0.4"
+      "version": "v1.0.4",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/allgarages99.jpg"
     },
     {
       "default_checked": false,
@@ -221,7 +226,8 @@
       "subpath": "bin",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/extendedshops/v1.3.4/ExtendedShops-1.3.4.zip",
-      "version": "v1.3.4"
+      "version": "v1.3.4",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/extendedshops.jpg"
     },
     {
       "default_checked": false,
@@ -244,7 +250,8 @@
       "sha256": "5e09446d0459b5ab9b2d74b5db704959250ffe80b8517e4f05ad554d87a801c4",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/homestead/v0.5.8/Homestead-0.5.8.zip",
-      "version": "v0.5.8"
+      "version": "v0.5.8",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/homestead.jpg"
     },
     {
       "default_checked": false,
@@ -270,7 +277,8 @@
       "sha256": "2a2ebcdefdaeb8c54829d0443dd2f50da02dbcfa996c72c4f758b77918eddb18",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.4.0/x3GPS-v0.4.0.zip",
-      "version": "v0.4.0"
+      "version": "v0.4.0",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/x3gps.jpg"
     },
     {
       "default_checked": false,
@@ -298,7 +306,8 @@
       "strip_root": "dazacode.phone-kit",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
-      "version": "v0.3.0"
+      "version": "v0.3.0",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/phone-kit.jpg"
     },
     {
       "default_checked": false,
@@ -329,7 +338,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/supergta/v1.2.13/SuperGTA-v1.2.13-by-DannyMZ-without-VISE.zip",
-      "version": "1.2.13"
+      "version": "1.2.13",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/supergta.jpg"
     },
     {
       "default_checked": false,
@@ -360,7 +370,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicegarage/0.6.0/ViceGarage-0.6.0.zip",
-      "version": "0.6.0"
+      "version": "0.6.0",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vicegarage.jpg"
     },
     {
       "default_checked": false,
@@ -390,7 +401,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vi-emotes/2.0.1/VI-Emotes-v2.0.1.zip",
-      "version": "2.0.1"
+      "version": "2.0.1",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vi-emotes.jpg"
     },
     {
       "default_checked": false,
@@ -419,7 +431,8 @@
       ],
       "uninstall_note": "正在运行官方 logos-installer.exe --undo 移除车标补丁并还原 mods 目录（请先退出游戏）",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/real-car-logos/2.3/Vrais-Logos-Voitures-2.3.zip",
-      "version": "2.3"
+      "version": "2.3",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/real-car-logos.jpg"
     },
     {
       "default_checked": false,
@@ -446,7 +459,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/ironman/1.0/ironman.zip",
-      "version": "1.0"
+      "version": "1.0",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/ironman.jpg"
     },
     {
       "default_checked": false,
@@ -468,7 +482,8 @@
       ],
       "uninstall_note": "正在运行 TrueKeys 官方卸载器还原游戏本体目录文件（请先退出游戏与启动器）",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/truekeys/0.6.3/truekeys-0.6.3-windows.zip",
-      "version": "0.6.3"
+      "version": "0.6.3",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/truekeys.jpg"
     },
     {
       "default_checked": false,
@@ -502,7 +517,8 @@
       "strip_root": "",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
-      "version": "1.0.2"
+      "version": "1.0.2",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/gore-unified-vi.jpg"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
