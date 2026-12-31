@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "运行日志放开鼠标框选复制（拖选后 Ctrl+C、日志区右键复制或点「复制选中」均可，长日志自动换行不超出右边界）；修复指定本地文件夹时安装器模组误报「拒绝访问 os error 5」的问题，误选游戏本体目录会给出中文提示并引导清除覆盖。",
-    "sha256": "fbb3a27f7a8fce4bcc3778a666dd00758481bb24e477350dcf30eee3a8fa01d7",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.14/BigHeadMods-v0.4.14.exe",
-    "version": "0.4.14"
+    "notes": "顶栏新增「请我喝杯奶茶」按钮（带奶茶杯图标），点击弹出收款码弹窗，默认内置微信收款码离线可看，同时支持清单远程配置与玩家本机选择自己的收款码图片。",
+    "sha256": "4410d68469c6e46a688ca011498d596bdd354d9926d4a16851164fd995d16e10",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.15/BigHeadMods-v0.4.15.exe",
+    "version": "0.4.15"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -30,6 +30,10 @@
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/f10-zh/vodka-continued-zh-1.1.5-v1.0.1.exe",
       "version": "1.1.5"
     }
+  },
+  "milk_tea": {
+    "qr_url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/support/wechat-pay.jpg",
+    "text": "微信扫一扫，请我喝杯奶茶～感谢老板支持！"
   },
   "mods": [
     {
