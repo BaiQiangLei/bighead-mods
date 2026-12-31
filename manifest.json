@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "顶栏新增「请我喝杯奶茶」按钮（带奶茶杯图标），点击弹出收款码弹窗，默认内置微信收款码离线可看，同时支持清单远程配置与玩家本机选择自己的收款码图片。",
-    "sha256": "4410d68469c6e46a688ca011498d596bdd354d9926d4a16851164fd995d16e10",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.15/BigHeadMods-v0.4.15.exe",
-    "version": "0.4.15"
+    "notes": "请我喝杯奶茶弹窗去掉底部「选择收款码图片/关闭」按钮区（右上角 ✕、点击空白或 Esc 关闭更干净），保留微信扫一扫提示与二维码；顶栏奶茶按钮配色调柔和为低饱和暗奶咖色。",
+    "sha256": "0ce085e63b7d1c253ffedc01f73411629263810e09eb8c989ef59e9ae60fa1f1",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.16/BigHeadMods-v0.4.16.exe",
+    "version": "0.4.16"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
