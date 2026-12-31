@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "工具栏位置对调：「所有分类」「默认顺序」上移到第一行右侧；「管理来源」「刷新清单」放到第二行右侧；视图切换文字按钮改为方块/横线图标切换按钮。",
-    "sha256": "2db94679381b0843370274ac431186d7e3f40514ee3cada1cc5c5cefc4a69e86",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.8/BigHeadMods-v0.4.8.exe",
-    "version": "0.4.8"
+    "version": "0.4.9",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.9/BigHeadMods-v0.4.9.exe",
+    "sha256": "d1d6c2df6496ddd6d7648721579321b1aff6329dea75bfac6e36a42c6368dd2a",
+    "notes": "模组安装/卸载交互优化：正在处理的卡片按钮显示旋转加载圈与「安装中/更新中/卸载中」文字并禁用，同时锁定其它所有卡片的操作按钮、右下角一键更新及详情页按钮，防止并发重复点击，任务结束自动恢复。"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
