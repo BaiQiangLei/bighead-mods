@@ -103,10 +103,10 @@
       "category": "菜单与修改器",
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/kerosene.jpg",
       "default_checked": false,
-      "desc": "全能修改器菜单（F4 打开，手柄 RB+方向左；默认简体中文，借 VISE 桥加载，与 VISE 菜单 Insert 共存）",
-      "dest_dir": "plugins",
+      "desc": "全能修改器菜单（F4 打开，手柄 RB+方向左；默认简体中文；ViceHook 原生加载装到 mods/，需开启 Native mods，不借 VISE 桥）",
+      "dest_dir": "mods",
       "detect": [
-        "plugins/Kerosene.asi"
+        "mods/Kerosene.asi"
       ],
       "exclude": [
         "ViceHook.dll",
@@ -115,15 +115,9 @@
         "install.bat",
         "install.sh"
       ],
-      "framework": "vicehook",
       "id": "kerosene",
-      "ini": {
-        "vise.ini": {
-          "enable_overlay": "true"
-        }
-      },
       "ini_defaults": {
-        "plugins/Kerosene/settings.ini": {
+        "mods/Kerosene/settings.ini": {
           "auto_drive_key": "none",
           "clean_key": "none",
           "first_person_key": "none",
@@ -139,70 +133,22 @@
           "waypoint_key": "none"
         }
       },
+      "installer_note": "装到 mods/ 由 ViceHook 原生加载（不从 VISE 加载）。安装后需在启动器 Mods 页开启 Native mods（ViceHook.dll 由工具自动补齐）",
       "local_rules": [
         {
           "kind": "bin_re",
-          "path": "plugins/Kerosene.asi",
+          "path": "mods/Kerosene.asi",
           "pattern": "KEROSENE-VERSION:([^:]+):"
         }
       ],
-      "mode_install": {
-        "vicehook": {
-          "desc": "全能修改器菜单（F4 打开，手柄 RB+方向左；默认简体中文；装到 mods/ 由 ViceHook 原生加载，需开启 Native mods）",
-          "dest_dir": "mods",
-          "detect": [
-            "mods/Kerosene.asi"
-          ],
-          "exclude": [
-            "ViceHook.dll",
-            "update.bat",
-            "update.sh",
-            "install.bat",
-            "install.sh"
-          ],
-          "ini": {},
-          "ini_defaults": {
-            "mods/Kerosene/settings.ini": {
-              "auto_drive_key": "none",
-              "clean_key": "none",
-              "first_person_key": "none",
-              "ghost_key": "none",
-              "language": "zh-CN",
-              "menu_key": "F4",
-              "noclip_key": "none",
-              "restore_character_key": "none",
-              "spooner_key": "none",
-              "undo_teleport_key": "none",
-              "update_check": "0",
-              "vehicle_jump_key": "none",
-              "waypoint_key": "none"
-            }
-          },
-          "local_rules": [
-            {
-              "kind": "bin_re",
-              "path": "mods/Kerosene.asi",
-              "pattern": "KEROSENE-VERSION:([^:]+):"
-            }
-          ],
-          "preserve": [
-            "mods/Kerosene/settings.ini"
-          ],
-          "requires": [
-            "vicehook"
-          ],
-          "strip_root": "",
-          "subpath": "mods"
-        }
-      },
       "name": "Kerosene 修改器菜单",
       "oss_synced": true,
       "preserve": [
-        "plugins/Kerosene/settings.ini"
+        "mods/Kerosene/settings.ini"
       ],
       "project_url": "https://github.com/ACDevkit/Kerosene",
       "requires": [
-        "vise"
+        "vicehook"
       ],
       "sha256": "d5939128c350caaef0a663e2f0640976e5e2b472497ea755ed08a469c24d61b0",
       "strip_root": "",
