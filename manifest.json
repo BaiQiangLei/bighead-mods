@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "接入匿名使用统计与安装结果上报（仅统计设备匿名ID、工具版本和各模组安装/卸载成败与报错摘要，不含个人文件与账号信息，用于改进适配与稳定性）。",
-    "sha256": "13fa39c7b64bd7b2d974c8dd1d8a23c4c74fbf990b4c2d4c6eb7bf7d6e756f51",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.11/BigHeadMods-v0.4.11.exe",
-    "version": "0.4.11"
+    "notes": "新增「前置」筛选器：可按全部前置 / VISE 前置 / ViceHook 前置 / 不需要前置快速过滤模组，卡片与列表均显示彩色前置标签，搜索框也支持输入前置关键词。",
+    "sha256": "28b60118898c1b6ab70494d598f94ff8b76f5eae6f6c3c16dca6d4fb7f33301c",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.12/BigHeadMods-v0.4.12.exe",
+    "version": "0.4.12"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -75,6 +75,7 @@
         "install.bat",
         "install.sh"
       ],
+      "framework": "vicehook",
       "id": "kerosene",
       "ini": {
         "vise.ini": {
