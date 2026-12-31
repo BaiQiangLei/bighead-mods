@@ -208,6 +208,68 @@
       "version": "v0.15.6-alpha"
     },
     {
+      "category": "载具与操控",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/realistic-trunks.jpg",
+      "default_checked": false,
+      "desc": "按真实货厢容积分级扩充 178 辆车的后备箱储物袋容量（老爷车 2→6 袋、SUV 6→11 袋、面包车最高 10→25 袋；低于原版自动保持原值，偷来的车也生效，无需按键开后备箱直接用）",
+      "dest_dir": "plugins",
+      "detect": [
+        "plugins/RealisticTrunks.asi"
+      ],
+      "exclude": [
+        "ViceHook.dll"
+      ],
+      "id": "realistic-trunks",
+      "installer_note": "重要：扩容出的储物格只在模组运行时存在！卸载或关闭模组前，请先把超出原版上限的储物袋从车里取出并存档，避免丢失。自定义各车容量：运行一次游戏生成 RealisticTrunks.ini 后编辑并重启游戏。",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "869309d59813cdd8d2af596a96cbb6f75aae35e00345e0e6580b1b8cef4c5689": "1.0.2"
+          },
+          "path": "plugins/RealisticTrunks.asi"
+        }
+      ],
+      "mode_install": {
+        "vicehook": {
+          "dest_dir": "mods",
+          "detect": [
+            "mods/RealisticTrunks.asi"
+          ],
+          "local_rules": [
+            {
+              "kind": "sha_map",
+              "map": {
+                "869309d59813cdd8d2af596a96cbb6f75aae35e00345e0e6580b1b8cef4c5689": "1.0.2"
+              },
+              "path": "mods/RealisticTrunks.asi"
+            }
+          ],
+          "preserve": [
+            "mods/RealisticTrunks.ini"
+          ],
+          "requires": [
+            "vicehook"
+          ]
+        }
+      },
+      "name": "Realistic Trunks 真实后备箱扩容",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/RealisticTrunks.ini"
+      ],
+      "project_url": "https://github.com/Tokochev23/realistic-trunks",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "9701628e111b9f348683ef90aecf233b2e5d19f0ade2c27736776e2b78e69df2",
+      "strip_root": "",
+      "subpath": "asi",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/realistic-trunks/v1.0.2/RealisticTrunks-1.0.2-vicehook.zip",
+      "version": "v1.0.2"
+    },
+    {
       "category": "地图与手机",
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/leonida-map-tracker.jpg",
       "default_checked": false,
