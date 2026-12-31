@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "version": "0.4.9",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.9/BigHeadMods-v0.4.9.exe",
+    "notes": "模组安装/卸载交互优化：正在处理的卡片按钮显示旋转加载圈与「安装中/更新中/卸载中」文字并禁用，同时锁定其它所有卡片的操作按钮、右下角一键更新及详情页按钮，防止并发重复点击，任务结束自动恢复。",
     "sha256": "d1d6c2df6496ddd6d7648721579321b1aff6329dea75bfac6e36a42c6368dd2a",
-    "notes": "模组安装/卸载交互优化：正在处理的卡片按钮显示旋转加载圈与「安装中/更新中/卸载中」文字并禁用，同时锁定其它所有卡片的操作按钮、右下角一键更新及详情页按钮，防止并发重复点击，任务结束自动恢复。"
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.9/BigHeadMods-v0.4.9.exe",
+    "version": "0.4.9"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -54,10 +54,10 @@
       "name": "VISE",
       "oss_synced": true,
       "project_url": "https://github.com/letilav0/VISE",
-      "sha256": "06f92c6684e45f3eb51930889db33a2e8033fbecb0dd18bd5c2ab4086c249cdd",
+      "sha256": "060867d6dd20eacb64e6b5ac77b8efaa1f78482935c7a5521ff3dd65cc79ad53",
       "type": "installer",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.2/VISE-Runner-Bundle-1.2.2-windows-x64.zip",
-      "version": "v1.2.2"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vise/v1.2.5/VISE-Runner-Bundle-1.2.5-windows-x64.zip",
+      "version": "v1.2.5"
     },
     {
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg",
