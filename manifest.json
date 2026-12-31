@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "前置框架模式改造：改为第二行 VISE / ViceHook / 独立模组 三个快捷按钮（VISE 与 ViceHook 强制二选一、独立模组一键只看）；ViceHook 与 ViceHook 模式下的 Kerosene 直接安装到 mods/ 并自动补装 ViceHook 前置；Modmee 等 VISE 系插件归入 VISE 前置并自动补齐 VISE。",
-    "sha256": "bac4f25d6e101f518917f08391808837418c59ffa43793bbf84d03ce4258b9d8",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.13/BigHeadMods-v0.4.13.exe",
-    "version": "0.4.13"
+    "notes": "运行日志放开鼠标框选复制（拖选后 Ctrl+C、日志区右键复制或点「复制选中」均可，长日志自动换行不超出右边界）；修复指定本地文件夹时安装器模组误报「拒绝访问 os error 5」的问题，误选游戏本体目录会给出中文提示并引导清除覆盖。",
+    "sha256": "fbb3a27f7a8fce4bcc3778a666dd00758481bb24e477350dcf30eee3a8fa01d7",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.14/BigHeadMods-v0.4.14.exe",
+    "version": "0.4.14"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
