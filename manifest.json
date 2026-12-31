@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "模组安装/卸载交互优化：正在处理的卡片按钮显示旋转加载圈与「安装中/更新中/卸载中」文字并禁用，同时锁定其它所有卡片的操作按钮、右下角一键更新及详情页按钮，防止并发重复点击，任务结束自动恢复。",
-    "sha256": "d1d6c2df6496ddd6d7648721579321b1aff6329dea75bfac6e36a42c6368dd2a",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.9/BigHeadMods-v0.4.9.exe",
-    "version": "0.4.9"
+    "notes": "新增 Kerosene 修改器菜单支持（配合 VISE 桥加载，默认简体中文，F4 打开菜单）；修复点单卡安装时未自动补装前置依赖（requires）的问题，缺 VISE 等前置会自动一并安装。",
+    "sha256": "cf18eba43f5525b82d85ee5128ec4a858512b6387d8f73617d0767d657375375",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.10/BigHeadMods-v0.4.10.exe",
+    "version": "0.4.10"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -525,6 +525,68 @@
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
       "version": "1.0.2"
+    },
+    {
+      "category": "菜单与修改器",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/kerosene.jpg",
+      "default_checked": false,
+      "desc": "全能修改器菜单（F4 打开，手柄 RB+方向左；默认简体中文，借 VISE 桥加载，与 VISE 菜单 Insert 共存）",
+      "dest_dir": "plugins",
+      "detect": [
+        "plugins/Kerosene.asi"
+      ],
+      "exclude": [
+        "ViceHook.dll",
+        "update.bat",
+        "update.sh",
+        "install.bat",
+        "install.sh"
+      ],
+      "id": "kerosene",
+      "ini": {
+        "vise.ini": {
+          "enable_overlay": "true"
+        }
+      },
+      "ini_defaults": {
+        "plugins/Kerosene/settings.ini": {
+          "auto_drive_key": "none",
+          "clean_key": "none",
+          "first_person_key": "none",
+          "ghost_key": "none",
+          "language": "zh-CN",
+          "menu_key": "F4",
+          "noclip_key": "none",
+          "restore_character_key": "none",
+          "spooner_key": "none",
+          "undo_teleport_key": "none",
+          "update_check": "0",
+          "vehicle_jump_key": "none",
+          "waypoint_key": "none"
+        }
+      },
+      "local_rules": [
+        {
+          "kind": "bin_re",
+          "path": "plugins/Kerosene.asi",
+          "pattern": "KEROSENE-VERSION:([^:]+):"
+        }
+      ],
+      "name": "Kerosene 修改器菜单",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/Kerosene/settings.ini"
+      ],
+      "project_url": "https://github.com/ACDevkit/Kerosene",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "d5939128c350caaef0a663e2f0640976e5e2b472497ea755ed08a469c24d61b0",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/kerosene/v0.15.6-alpha/Kerosene-0.15.6-alpha-larp.zip",
+      "version": "v0.15.6-alpha"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
