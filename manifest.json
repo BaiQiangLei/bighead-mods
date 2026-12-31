@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "新增 Kerosene 修改器菜单支持（配合 VISE 桥加载，默认简体中文，F4 打开菜单）；修复点单卡安装时未自动补装前置依赖（requires）的问题，缺 VISE 等前置会自动一并安装。",
-    "sha256": "cf18eba43f5525b82d85ee5128ec4a858512b6387d8f73617d0767d657375375",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.10/BigHeadMods-v0.4.10.exe",
-    "version": "0.4.10"
+    "notes": "接入匿名使用统计与安装结果上报（仅统计设备匿名ID、工具版本和各模组安装/卸载成败与报错摘要，不含个人文件与账号信息，用于改进适配与稳定性）。",
+    "sha256": "13fa39c7b64bd7b2d974c8dd1d8a23c4c74fbf990b4c2d4c6eb7bf7d6e756f51",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.11/BigHeadMods-v0.4.11.exe",
+    "version": "0.4.11"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -590,5 +590,8 @@
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
-  "schema": "bighead-mods.manifest.v1"
+  "schema": "bighead-mods.manifest.v1",
+  "stats": {
+    "heartbeat_url": "http://119.28.32.191/api/heartbeat"
+  }
 }
