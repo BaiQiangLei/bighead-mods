@@ -496,6 +496,80 @@
       "version": "0.6.0-beta"
     },
     {
+      "category": "玩法与任务",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/leonida-undead.jpg",
+      "default_checked": false,
+      "desc": "僵尸波次生存模式（单人或最多 4 人邀请码联机，商店、强化汽水、神秘箱、Pack-a-Punch、每 5 波火焰猎犬；含监狱/废料场/港区/动物园/后室地图）。已内置简中语言包并默认中文，菜单键默认 F6（避开 Kerosene F4 与电台 F5）。当前为 VISE 模式：装 plugins/，使用游戏原版丧尸",
+      "dest_dir": "plugins",
+      "detect": [
+        "plugins/ZombieMode.asi"
+      ],
+      "exclude": [
+        "CustomCharacters.dll",
+        "vicerpf_mods.dll",
+        "*Custom Characters/*",
+        "ViceHook.dll"
+      ],
+      "id": "leonida-undead",
+      "installer_note": "安装/切换前置模式前请先退出游戏与启动器。首次进游戏会自动在后台运行一次官方脚本生成神秘箱 3D 武器模型（下载约 70MB 开源工具 SixNG/Node，数分钟后提示完成；可在 ZombieMode.ini 设 real_models=0 关闭）。VISE 模式按官方说明使用原版游戏丧尸；想要 8 只自定义丧尸模型请切到 ViceHook 前置模式安装",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "7bbd12ec5405f5c120000394cd8961df76a4c964dd98eaf30c1de522831b5faa": "v2.6.0"
+          },
+          "path": "plugins/ZombieMode.asi"
+        }
+      ],
+      "mode_install": {
+        "vicehook": {
+          "desc": "僵尸波次生存模式（单人或最多 4 人邀请码联机，商店、强化汽水、3D 神秘箱、Pack-a-Punch、每 5 波火焰猎犬；含监狱/废料场/港区/动物园/后室地图与 8 只自定义丧尸）。已内置简中语言包默认中文，菜单键默认 F6（可在 ZombieMode.ini 改）；装到 mods/，需开启 Native mods",
+          "dest_dir": "mods",
+          "detect": [
+            "mods/ZombieMode.asi"
+          ],
+          "exclude": [
+            "ViceHook.dll"
+          ],
+          "installer_note": "安装前请退出游戏与启动器，安装后需在启动器 Mods 页开启 Native mods（ViceHook 由工具自动补齐 v0.38.1）。首次进游戏会自动在后台运行一次官方脚本生成神秘箱 3D 武器模型（下载约 70MB 开源工具 SixNG/Node，数分钟后提示完成；可在 ZombieMode.ini 设 real_models=0 关闭）。注意：自定义 8 只丧尸模型依赖 mods/CustomCharacters.dll 与 mods/vicerpf_mods.dll，官方仅在 Tequila 实测过；若装上后卡在启动画面，手动删掉这两个文件即可正常进游戏（其余玩法正常，改用原版丧尸）",
+          "local_rules": [
+            {
+              "kind": "sha_map",
+              "map": {
+                "7bbd12ec5405f5c120000394cd8961df76a4c964dd98eaf30c1de522831b5faa": "v2.6.0"
+              },
+              "path": "mods/ZombieMode.asi"
+            }
+          ],
+          "preserve": [
+            "mods/ZombieMode.ini",
+            "mods/ZombieMode/zones.txt"
+          ],
+          "requires": [
+            "vicehook"
+          ],
+          "strip_root": "",
+          "subpath": "mods"
+        }
+      },
+      "name": "Leonida Undead 僵尸生存模式 (汉化)",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/ZombieMode.ini",
+        "plugins/ZombieMode/zones.txt"
+      ],
+      "project_url": "https://github.com/ssyst3mfr/leonida-undead",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "823b5d40216f8451fca67ad030c6a14596f8117276f3197e59e2107d4ad03a89",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/leonida-undead/v2.6.0/LeonidaUndead-v2.6.0-zhCN.zip",
+      "version": "v2.6.0"
+    },
+    {
       "category": "互动框架",
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/hot-coffee.jpg",
       "default_checked": false,
