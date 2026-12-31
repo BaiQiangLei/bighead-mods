@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "新增「前置」筛选器：可按全部前置 / VISE 前置 / ViceHook 前置 / 不需要前置快速过滤模组，卡片与列表均显示彩色前置标签，搜索框也支持输入前置关键词。",
-    "sha256": "28b60118898c1b6ab70494d598f94ff8b76f5eae6f6c3c16dca6d4fb7f33301c",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.12/BigHeadMods-v0.4.12.exe",
-    "version": "0.4.12"
+    "notes": "前置框架模式改造：改为第二行 VISE / ViceHook / 独立模组 三个快捷按钮（VISE 与 ViceHook 强制二选一、独立模组一键只看）；ViceHook 与 ViceHook 模式下的 Kerosene 直接安装到 mods/ 并自动补装 ViceHook 前置；Modmee 等 VISE 系插件归入 VISE 前置并自动补齐 VISE。",
+    "sha256": "bac4f25d6e101f518917f08391808837418c59ffa43793bbf84d03ce4258b9d8",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.13/BigHeadMods-v0.4.13.exe",
+    "version": "0.4.13"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
@@ -60,6 +60,42 @@
       "version": "v1.2.5"
     },
     {
+      "category": "运行与前置",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vicehook.jpg",
+      "default_checked": false,
+      "desc": "ViceHook 系 .asi/Lua/Luau/JS 加载框架（装到 mods/，不含自带菜单避免抢键；装后需在启动器 Mods 页开启 Native mods 并勾选 ViceHook.dll）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/ViceHook.dll"
+      ],
+      "exclude": [
+        "ViceMenu.asi"
+      ],
+      "framework": "vicehook",
+      "id": "vicehook",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "6a316d709d0207e884f69c271c27beea58dcdbaa067037e064df015cda14ca65": "v0.38.1"
+          },
+          "path": "mods/ViceHook.dll"
+        }
+      ],
+      "name": "ViceHook 前置框架",
+      "oss_synced": true,
+      "preserve": [
+        "mods/ViceHook.ini"
+      ],
+      "project_url": "https://github.com/0x000NULL/vicehook",
+      "sha256": "7c1ad35883c9d06b59e9238a6772ce161a09c485adcce8e7097673f35210977e",
+      "strip_root": "",
+      "subpath": "bin",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicehook/v0.38.1/ViceHook-0.38.1-windows-x64.zip",
+      "version": "v0.38.1"
+    },
+    {
       "category": "菜单与修改器",
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/kerosene.jpg",
       "default_checked": false,
@@ -106,6 +142,55 @@
           "pattern": "KEROSENE-VERSION:([^:]+):"
         }
       ],
+      "mode_install": {
+        "vicehook": {
+          "desc": "全能修改器菜单（F4 打开，手柄 RB+方向左；默认简体中文；装到 mods/ 由 ViceHook 原生加载，需开启 Native mods）",
+          "dest_dir": "mods",
+          "detect": [
+            "mods/Kerosene.asi"
+          ],
+          "exclude": [
+            "ViceHook.dll",
+            "update.bat",
+            "update.sh",
+            "install.bat",
+            "install.sh"
+          ],
+          "ini": {},
+          "ini_defaults": {
+            "mods/Kerosene/settings.ini": {
+              "auto_drive_key": "none",
+              "clean_key": "none",
+              "first_person_key": "none",
+              "ghost_key": "none",
+              "language": "zh-CN",
+              "menu_key": "F4",
+              "noclip_key": "none",
+              "restore_character_key": "none",
+              "spooner_key": "none",
+              "undo_teleport_key": "none",
+              "update_check": "0",
+              "vehicle_jump_key": "none",
+              "waypoint_key": "none"
+            }
+          },
+          "local_rules": [
+            {
+              "kind": "bin_re",
+              "path": "mods/Kerosene.asi",
+              "pattern": "KEROSENE-VERSION:([^:]+):"
+            }
+          ],
+          "preserve": [
+            "mods/Kerosene/settings.ini"
+          ],
+          "requires": [
+            "vicehook"
+          ],
+          "strip_root": "",
+          "subpath": "mods"
+        }
+      },
       "name": "Kerosene 修改器菜单",
       "oss_synced": true,
       "preserve": [
@@ -125,7 +210,7 @@
     {
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg",
       "default_checked": false,
-      "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）",
+      "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）（需 VISE）",
       "detect": [
         "plugins/modmee.asi",
         "plugins/modmee_core/modmee_core.dll"
@@ -147,6 +232,9 @@
         "plugins/modmee.ini"
       ],
       "project_url": "https://github.com/Modmee/modmee-character-editor",
+      "requires": [
+        "vise"
+      ],
       "sha256": "9653fe935576b6983a50a16c2d3bd29a132bf4c6e68c0f8c8b9a781cfc1a391f",
       "strip_root": "payload/editor",
       "type": "zip",
@@ -266,6 +354,9 @@
         "plugins/AllGarages99.ini"
       ],
       "project_url": "https://github.com/psd8p9czyk-lang/AllGarages99",
+      "requires": [
+        "vise"
+      ],
       "sha256": "60374562ace0f19d87acd84b54d0ef34ca9cc3ff900a333e1bba5fd8a5c9e4dc",
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/allgarages99/v1.0.4/AllGarages99-v1.0.4.zip",
@@ -292,6 +383,9 @@
         "plugins/ExtendedShops/ExtendedShops.ini"
       ],
       "project_url": "https://github.com/iMex6K/ExtendedShops",
+      "requires": [
+        "vise"
+      ],
       "sha256": "5b5e74cbf72d95047fd81b1cf68360b0446c38349c5ffec307a2666959a8b57d",
       "subpath": "bin",
       "type": "zip",
@@ -372,6 +466,9 @@
       "name": "PhoneKit 手机工具",
       "oss_synced": true,
       "project_url": "https://github.com/dazacode/phone-kit",
+      "requires": [
+        "vise"
+      ],
       "sha256": "85332443295f42342b239212cfea98dff1822609f5476ad7ac627c6690140539",
       "strip_root": "dazacode.phone-kit",
       "type": "zip",
