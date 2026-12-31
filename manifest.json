@@ -270,6 +270,49 @@
       "version": "v1.0.2"
     },
     {
+      "category": "运行与前置",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/native-quit.jpg",
+      "default_checked": false,
+      "desc": "在 ESC 暂停菜单加入原生风格的「退出游戏」选项与确认弹窗（可选保存并退出，自带简体中文，language=auto 默认跟随游戏语言；需 VISE v1.2.0+ / ABI 1.10+）",
+      "dest_dir": "plugins",
+      "detect": [
+        "plugins/NativeQuit.asi"
+      ],
+      "exclude": [
+        "LICENSE*"
+      ],
+      "id": "native-quit",
+      "ini_defaults": {
+        "plugins/NativeQuit.ini": {
+          "check_updates": "false",
+          "language": "auto"
+        }
+      },
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "b660d2a3682f50af8b003b4da820ecfea5ba820fd230afb58495f64d448abfcb": "v0.7.0"
+          },
+          "path": "plugins/NativeQuit.asi"
+        }
+      ],
+      "name": "Native Quit 原生退出菜单",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/NativeQuit.ini"
+      ],
+      "project_url": "https://github.com/0xAuro/NativeQuit",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "b36c47085d60e687001362642f338a1cd1c7237c2a3bfa79ad33816b13cc69b4",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/native-quit/v0.7.0/NativeQuit-v0.7.0.zip",
+      "version": "v0.7.0"
+    },
+    {
       "category": "地图与手机",
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/leonida-map-tracker.jpg",
       "default_checked": false,
@@ -749,38 +792,6 @@
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/x3gps/v0.5.0/x3GPS-v0.5.0.zip",
       "version": "v0.5.0"
-    },
-    {
-      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/phone-kit.jpg",
-      "default_checked": false,
-      "desc": "游戏手机界面与实用工具扩展",
-      "detect": [
-        "plugins/phone-kit.asi"
-      ],
-      "exclude": [
-        "*.md",
-        "LICENSE*",
-        "mod.json"
-      ],
-      "id": "phone-kit",
-      "local_rules": [
-        {
-          "kind": "bin_re",
-          "path": "plugins/phone-kit.asi",
-          "pattern": "phone-kit[\u0000]+([0-9]+\\.[0-9]+\\.[0-9]+)"
-        }
-      ],
-      "name": "PhoneKit 手机工具",
-      "oss_synced": true,
-      "project_url": "https://github.com/dazacode/phone-kit",
-      "requires": [
-        "vise"
-      ],
-      "sha256": "85332443295f42342b239212cfea98dff1822609f5476ad7ac627c6690140539",
-      "strip_root": "dazacode.phone-kit",
-      "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/phone-kit/v0.3.0/dazacode.phone-kit-0.3.0.zip",
-      "version": "v0.3.0"
     },
     {
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/supergta.jpg",
