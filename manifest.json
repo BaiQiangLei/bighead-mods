@@ -340,12 +340,12 @@
       "requires": [
         "vicehook"
       ],
-      "sha256": "0b095edbe3981110cfce8e1dfed824a98461395f8c15633669d9552d157d2e6c",
+      "sha256": "fce80efdcac960022d56f1352ca62efac3b14ba06b689eae04c00e74e2b611f6",
       "strip_root": "",
       "subpath": "mods",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/leonida-map-tracker/v1.51/Leonida-Map-Tracker-1.51.zip",
-      "version": "v1.51"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/leonida-map-tracker/v1.52/Leonida-Map-Tracker-1.52.zip",
+      "version": "v1.52"
     },
     {
       "category": "玩法与任务",
