@@ -391,6 +391,68 @@
       "version": "0.6.0-beta"
     },
     {
+      "category": "互动框架",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/hot-coffee.jpg",
+      "default_checked": false,
+      "desc": "18+ 热咖啡汉化版 v0.1.31（含196组动画与手机应用；原生独立模组装 mods/ 不碰根加载器，需开启 Native mods；进游戏 ESC 设置最下方 Mod 设置开启亲密框架，F8 快速开始、O 键设置路人、Backspace 停止）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/bbc_mods.dll"
+      ],
+      "exclude": [
+        "*.txt"
+      ],
+      "id": "hot-coffee",
+      "ini_defaults": {
+        "mods.ini": {
+          "intimacy.enabled": "1"
+        }
+      },
+      "installer_note": "仅限 18+ 剧情模式使用。安装文件全部在 mods/ 内，不会覆盖根目录 VISE/ViceHook 加载器；请在启动器 Mods 页开启 Native mods 并勾选 bbc_mods.dll 与 xinput1_4.dll（若列表可见）。",
+      "local_rules": [
+        {
+          "kind": "bin_re",
+          "path": "mods/bbc_mods.dll",
+          "pattern": "VISF-([0-9.]+)-wip"
+        }
+      ],
+      "name": "热咖啡 亲密互动框架 (汉化版)",
+      "oss_synced": true,
+      "preserve": [
+        "mods.ini"
+      ],
+      "project_url": "https://www.glossmod.com/mods/308",
+      "requires": [],
+      "sha256": "edb39fb5561c017584ceb894f78e4cf7e5ebd184d8293eb8a1103ebda62caba0",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/hot-coffee/0.1.31-zh/GTA6HotCoffee-0.1.31-zh.zip",
+      "version": "0.1.31"
+    },
+    {
+      "category": "角色外观",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/protagonist-swap.jpg",
+      "default_checked": false,
+      "desc": "把露西亚/杰森替换成 312 个剧情角色之一（曼迪/Vicki/Roxy 等，按 PageUp 开菜单，含角色专属衣柜；仅支持原版 vodka.exe / LARP / Darner 宿主，不支持 Vodka Continued 与 Tequila；内置语音包 684MB 大包）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/protagonist-swap.dll"
+      ],
+      "id": "protagonist-swap",
+      "installer_note": "注意：压缩包约 684MB（内置 AI 配音），下载解压需较长时间并预留约 2GB 磁盘空间。仅支持原版 vodka.exe / larp / darner / hustler 宿主，Vodka Continued（vodka-continued.exe）与 Tequila 无法启动此模组。安装前请备份存档。",
+      "name": "主角替换 Protagonist Swap",
+      "preserve": [
+        "mods/protagonist-swap.ini"
+      ],
+      "project_url": "https://github.com/Sweet-Victory/protagonist-swap-mod",
+      "requires": [],
+      "sha256": "0a4ada09828564f939a3da8a00a3619a7cb94a365214aec58f632011967c3078",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/protagonist-swap/v3.1.1/protagonist-swap-v3.1.1.zip",
+      "version": "3.1.1"
+    },
+    {
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg",
       "default_checked": false,
       "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）（需 VISE）",
