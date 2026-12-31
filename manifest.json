@@ -208,6 +208,189 @@
       "version": "v0.15.6-alpha"
     },
     {
+      "category": "地图与手机",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/leonida-map-tracker.jpg",
+      "default_checked": false,
+      "desc": "在游戏原生地图和小地图上自动勾选收集品与进度（高人气 76★，按 N 开菜单，自带官方简体中文语言包，需开 Native mods）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/LeonidaNativeMap.asi"
+      ],
+      "exclude": [
+        "ViceHook.dll"
+      ],
+      "id": "leonida-map-tracker",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "d9a39e930886527e7f68213a8d8143fcc631b5725ef5b620aa5c5f76488d331a": "1.51"
+          },
+          "path": "mods/LeonidaNativeMap.asi"
+        }
+      ],
+      "name": "Leonida Map Tracker 地图收集追踪",
+      "oss_synced": true,
+      "project_url": "https://github.com/dimouch-design/Leonida-Map-Tracker",
+      "requires": [
+        "vicehook"
+      ],
+      "sha256": "0b095edbe3981110cfce8e1dfed824a98461395f8c15633669d9552d157d2e6c",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/leonida-map-tracker/v1.51/Leonida-Map-Tracker-1.51.zip",
+      "version": "v1.51"
+    },
+    {
+      "category": "玩法与任务",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/vcpdfr.jpg",
+      "default_checked": false,
+      "desc": "扮演警察出警巡逻、交通拦截、追捕与警察生涯（类似 LSPDFR，游戏内按 M 打开，官方明确支持 Vodka Continued + ViceHook）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/VCPDFR.asi"
+      ],
+      "exclude": [
+        "ViceHook.dll"
+      ],
+      "id": "vcpdfr",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "8d96a80e1bd0b72066e939b7cfec6cca5ee736267e6b2c4c1a5026f036b94f95": "0.1.0"
+          },
+          "path": "mods/VCPDFR.asi"
+        }
+      ],
+      "name": "VCPDFR 警察生涯模拟",
+      "oss_synced": true,
+      "project_url": "https://github.com/Im2Slothy/VCPDFR",
+      "requires": [
+        "vicehook"
+      ],
+      "sha256": "bf025fe85b560a6a4b0bddc5dbf3d6cdede77f5ae797100adaa9618c5acde538",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vcpdfr/v0.1.0/VCPDFR-0.1.0.zip",
+      "version": "v0.1.0"
+    },
+    {
+      "category": "音乐与电台",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/radio-wheel.jpg",
+      "default_checked": false,
+      "desc": "GTA5 风格圆形电台轮盘（车内按住 Z 呼出，指向选台，含歌曲进度与收藏台，原生 ViceHook 插件）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/RadioWheel.asi"
+      ],
+      "exclude": [
+        "ViceHook.dll"
+      ],
+      "id": "radio-wheel",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "302ec41cfe1eb18401c2433451c8742acbfe63caaf15649641fea24c54068e7e": "0.13.0"
+          },
+          "path": "mods/RadioWheel.asi"
+        }
+      ],
+      "name": "Radio Wheel 经典电台轮盘",
+      "oss_synced": true,
+      "preserve": [
+        "mods/RadioWheel.ini"
+      ],
+      "project_url": "https://github.com/qub3d2/gta6-radio-wheel",
+      "requires": [
+        "vicehook"
+      ],
+      "sha256": "5d3ca14268d046e44a647d1e0aaa05df437f7613fe6a43f5332e8a8c6eec16f3",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/radio-wheel/v0.13.0/RadioWheel-v0.13.0.zip",
+      "version": "v0.13.0"
+    },
+    {
+      "category": "音乐与电台",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/netease-radio.jpg",
+      "default_checked": false,
+      "desc": "网易云扫码登录车载电台（F5 或手柄 RB+方向左开中文菜单，支持日推/私人FM/歌单/排行榜；原电台切关闭即自动播放）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/NetEaseRadio.asi"
+      ],
+      "exclude": [
+        "ViceHook.dll"
+      ],
+      "id": "netease-radio",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "49089cd5183fc8e4e9a63899683c3c0666646977ed27a7970e332712bb85e6b3": "0.1.0"
+          },
+          "path": "mods/NetEaseRadio.asi"
+        }
+      ],
+      "name": "网易云音乐车载电台（独立版）",
+      "oss_synced": true,
+      "preserve": [
+        "mods/NetEaseRadio/cookie.txt"
+      ],
+      "project_url": "https://github.com/VideoStarVox/gtavi-netease-radio",
+      "requires": [
+        "vicehook"
+      ],
+      "sha256": "6bcc60929f5af338a585fba3a3819d9dbcd7c74513fc2f2f2bd4bf3d6377ad65",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/netease-radio/v0.1.0/NetEaseRadio-v0.1.0-Windows-x64.zip",
+      "version": "v0.1.0"
+    },
+    {
+      "category": "玩法与任务",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/fight-club-vi.jpg",
+      "default_checked": false,
+      "desc": "地下拳击俱乐部（57★，3 处场馆晚间 22 点后开打、观众与金腰带赛季；在地图拳套标记处找 Abel 进场，需 ViceHook）",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/fight_club.dll"
+      ],
+      "exclude": [
+        "VeilStudios_by_eyedeuh.txt"
+      ],
+      "id": "fight-club-vi",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "d71069510b204684b8bc7f18f24d12511c314712abcad8aa9fad5ac2680ceff0": "0.6.0-beta"
+          },
+          "path": "mods/fight_club.dll"
+        }
+      ],
+      "name": "Fight Club VI 地下拳击俱乐部",
+      "oss_synced": true,
+      "preserve": [
+        "mods/FightClub/settings.ini"
+      ],
+      "project_url": "https://github.com/eyedeuh/Fight-Club-VI",
+      "requires": [
+        "vicehook"
+      ],
+      "sha256": "2134d8812cbd0a055b620693a68634c5c695cb05c028a8d1c9a1c552568f1b0e",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/fight-club-vi/0.6.0-beta/FightClubVI-0.6.0-beta-VODKA.zip",
+      "version": "0.6.0-beta"
+    },
+    {
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/modmee.jpg",
       "default_checked": false,
       "desc": "角色外观编辑器（游戏内按 F5 打开捏脸/身材调整）（需 VISE）",
