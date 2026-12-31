@@ -23,6 +23,12 @@
       "sha256": "76030b14e9255480a28f84742e6efc43a4687c0656ea93e90b7e6c9158aa829b",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/f10-zh/vodka-continued-zh-1.1.3-v1.0.1.exe",
       "version": "1.1.3"
+    },
+    "c978c8851fe6-20261230161736": {
+      "pack_version": "1.0.1",
+      "sha256": "98e3beb56ecc1ec0b7bfa67f99d9f973cb2dfd954dd2b040065c6675e7e75351",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/f10-zh/vodka-continued-zh-1.1.5-v1.0.1.exe",
+      "version": "1.1.5"
     }
   },
   "mods": [
