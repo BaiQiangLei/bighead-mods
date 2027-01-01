@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "请我喝杯奶茶弹窗去掉底部「选择收款码图片/关闭」按钮区（右上角 ✕、点击空白或 Esc 关闭更干净），保留微信扫一扫提示与二维码；顶栏奶茶按钮配色调柔和为低饱和暗奶咖色。",
-    "sha256": "0ce085e63b7d1c253ffedc01f73411629263810e09eb8c989ef59e9ae60fa1f1",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.16/BigHeadMods-v0.4.16.exe",
-    "version": "0.4.16"
+    "notes": "新增实用功能「一键清除所有 Mod」（含手动安装的模组；先预览清单再删；保留启动器、F10汉化、前置运行库和下载缓存；明确提示 Modmee 等模组存档路径并默认先自动备份配置/存档到 .bhm-cleanup-backup）；新增每次启动弹出当前版本更新说明（可切换为只在升级时弹出，点左下角版本号可随时查看）。",
+    "sha256": "00c92d06cbc192de86ea9852fbd2bc0c678c4a6915d6f42e48b6b8b09e40cb53",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.17/BigHeadMods-v0.4.17.exe",
+    "version": "0.4.17"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
