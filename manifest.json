@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "修复手动复制安装或安装记录丢失的模组点「卸载」提示「没有记录」直接跳过的问题：现在自动按当前前置模式解析安装包内容/检测规则匹配属于它的文件，保护其它模组共用文件与保留配置；全被占用时明确提示先退出游戏；已无残留文件时清理记录并视为卸载成功。",
-    "sha256": "06ef9641256a813512c21a3a612ff9c7cbb6efc492b8d8e7e0d859aa4ae7beda",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.19/BigHeadMods-v0.4.19.exe",
-    "version": "0.4.19"
+    "notes": "已安装/未安装卡片视觉区分（封面原样不动，已安装下半部主题玫瑰粉透明毛玻璃+粉边，详情当前状态彩色徽标）；一键清除默认连同前置框架一起清并新增「备份与恢复」按文件勾选还原；修复无记录模组卸载跳过与残留日志误显示已安装。清单新增 18+ OStimGTA（预置基础动画库直装双模式）。",
+    "sha256": "b561956078c5cd2f24c09bbe61031775efbc209002d5eca23d7331d37557e7e9",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.20/BigHeadMods-v0.4.20.exe",
+    "version": "0.4.20"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
