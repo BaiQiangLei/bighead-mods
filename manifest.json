@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "修复「一键清除所有 Mod」红色按钮缺少内边距与字号导致挤扁变形的问题（含弹窗确认按钮）。一键清除所有 Mod（含手动安装、默认自动备份 Modmee 等存档并给路径提示）与启动弹版本更新说明功能已内置。",
-    "sha256": "02d9b4f745a41fbb0c68748ed81c41e2820e61e740aa83bdac652d9eb9a9c841",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.18/BigHeadMods-v0.4.18.exe",
-    "version": "0.4.18"
+    "notes": "修复手动复制安装或安装记录丢失的模组点「卸载」提示「没有记录」直接跳过的问题：现在自动按当前前置模式解析安装包内容/检测规则匹配属于它的文件，保护其它模组共用文件与保留配置；全被占用时明确提示先退出游戏；已无残留文件时清理记录并视为卸载成功。",
+    "sha256": "06ef9641256a813512c21a3a612ff9c7cbb6efc492b8d8e7e0d859aa4ae7beda",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.19/BigHeadMods-v0.4.19.exe",
+    "version": "0.4.19"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
