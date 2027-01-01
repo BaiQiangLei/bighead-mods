@@ -1097,6 +1097,48 @@
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/gore-unified-vi/1.0.2/GoreUnifiedVI.zip",
       "version": "1.0.2"
+    },
+    {
+      "category": "载具与操控",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/jf-pc-native-controls.jpg",
+      "default_checked": false,
+      "desc": "原生键鼠与手机鼠标触控（非模拟手柄、提示显示真实键位，F2 改键菜单，已预写简中）。装 mods/，勿与 TrueKeys 同开",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/native_input.dll"
+      ],
+      "id": "jf-pc-native-controls",
+      "ini": {
+        "mods/native-input/native-input.ini": {
+          "Language": "zh-Hans"
+        }
+      },
+      "installer_note": "Vodka / Vodka Continued 装入 mods/ 后直接生效（菜单键 F2，不与 F4 Kerosene、F5 Modmee、F8 WorldSmith 冲突）；已预写语言 Language=zh-Hans（若个别文本仍英文，进游戏 F2 → Settings 把 Language 选为 zh-Hans）。注意：不要与 TrueKeys 同时启用（TrueKeys 装在游戏本体目录，需先用其卸载功能移除或关闭）。Tequila 用户还需把启动器自带键鼠关掉（对应 bindings.ini 设 Enabled=0、Prompts=xbox）。",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "b2eb00b82340f14805b8be136c0765d9190021c80a7e3ab8e4ca355e078ee604": "v1.6.0"
+          },
+          "path": "mods/native_input.dll"
+        }
+      ],
+      "name": "JF 原生键鼠与手机触控",
+      "only": [
+        "native_input.dll"
+      ],
+      "oss_synced": true,
+      "preserve": [
+        "mods/native-input/native-input.ini",
+        "mods/native-input/native-bindings.ini",
+        "mods/native-input/bindings.ini"
+      ],
+      "project_url": "https://git.gtahub.st/jfmmm/jf-pc-native-controls",
+      "sha256": "9219bad757bcb6f2fb29625ca367f2f85b71b9d794011d114069ca166c8ca249",
+      "strip_root": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/jf-pc-native-controls/v1.6.0/jf-pc-native-controls-1.6.0.zip",
+      "version": "v1.6.0"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
