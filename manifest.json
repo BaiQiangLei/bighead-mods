@@ -1,9 +1,9 @@
 {
   "app_update": {
-    "notes": "新增实用功能「一键清除所有 Mod」（含手动安装的模组；先预览清单再删；保留启动器、F10汉化、前置运行库和下载缓存；明确提示 Modmee 等模组存档路径并默认先自动备份配置/存档到 .bhm-cleanup-backup）；新增每次启动弹出当前版本更新说明（可切换为只在升级时弹出，点左下角版本号可随时查看）。",
-    "sha256": "00c92d06cbc192de86ea9852fbd2bc0c678c4a6915d6f42e48b6b8b09e40cb53",
-    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.17/BigHeadMods-v0.4.17.exe",
-    "version": "0.4.17"
+    "notes": "修复「一键清除所有 Mod」红色按钮缺少内边距与字号导致挤扁变形的问题（含弹窗确认按钮）。一键清除所有 Mod（含手动安装、默认自动备份 Modmee 等存档并给路径提示）与启动弹版本更新说明功能已内置。",
+    "sha256": "02d9b4f745a41fbb0c68748ed81c41e2820e61e740aa83bdac652d9eb9a9c841",
+    "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/app/0.4.18/BigHeadMods-v0.4.18.exe",
+    "version": "0.4.18"
   },
   "f10_zh_cores": {
     "0209b943fd2b-20261229171539": {
