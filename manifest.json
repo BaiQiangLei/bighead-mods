@@ -559,6 +559,76 @@
       "version": "0.1.31"
     },
     {
+      "category": "互动框架",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/ostimgta.jpg",
+      "default_checked": false,
+      "desc": "18+ 多角色同步骨骼动画与场景框架（含 OStimNG 基础库：981 剪辑 / 278 场景，支持额外导入动画包；内置简体中文等 13 语言自动跟随游戏，菜单键 ; 分号、场景搜索 K）。当前为 VISE 模式：装 plugins/ 并自动开启 vise.ini 覆盖层",
+      "dest_dir": "plugins",
+      "detect": [
+        "plugins/OStimGTA.asi"
+      ],
+      "id": "ostimgta",
+      "ini": {
+        "vise.ini": {
+          "enable_overlay": "true"
+        }
+      },
+      "installer_note": "18+ 成人内容，仅限离线剧情模式（模组会自动排除未成年人、动物与死亡 NPC）。已用官方安装器预生成 OStimNG 基础动画库（981 段动画剪辑、278 个可玩场景）与全部图标/音效/翻译资产，安装后直接可玩，无需再跑官方 GUI 安装器。菜单键 ;（分号：短按开主菜单，长按 1 秒快速开始单人场景；手柄 LB+RB），场景内 ; 切换场景菜单、K 搜索场景、End 结束场景、H 隐藏全部界面，键位均可在游戏内 Settings 修改。想导入更多第三方动画包时，可下载官方 zip 里的 OStimGTA_Installer.exe 在窗口里选对应目录导入。",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "cd87daa8f1adbbfdb4ff8cab3059ebdd0522666cdc929b502a8fad1ac8d5025c": "v6.0.1.2"
+          },
+          "path": "plugins/OStimGTA.asi"
+        }
+      ],
+      "mode_install": {
+        "vicehook": {
+          "desc": "18+ 多角色同步骨骼动画与场景框架（含 OStimNG 基础库：981 剪辑 / 278 场景；内置简体中文等 13 语言自动跟随游戏，菜单键 ; 分号、场景搜索 K；兼容 Kerosene）。当前为 ViceHook 模式：装 mods/，需开启 Native mods",
+          "dest_dir": "mods",
+          "detect": [
+            "mods/OStimGTA.asi"
+          ],
+          "ini": {},
+          "local_rules": [
+            {
+              "kind": "sha_map",
+              "map": {
+                "cd87daa8f1adbbfdb4ff8cab3059ebdd0522666cdc929b502a8fad1ac8d5025c": "v6.0.1.2"
+              },
+              "path": "mods/OStimGTA.asi"
+            }
+          ],
+          "preserve": [
+            "mods/OStimGTA.ini",
+            "mods/OStimGTA/OStimGTA.ini"
+          ],
+          "requires": [
+            "vicehook"
+          ],
+          "strip_root": "",
+          "subpath": "mods"
+        }
+      },
+      "name": "OStimGTA 骨骼动画场景框架 (18+)",
+      "oss_synced": true,
+      "preserve": [
+        "plugins/OStimGTA.ini",
+        "plugins/OStimGTA/OStimGTA.ini"
+      ],
+      "project_url": "https://github.com/charleskleinman/OStimGTA",
+      "requires": [
+        "vise"
+      ],
+      "sha256": "ebf8f3e68aabb704d999234a373f4c400975555c84cff6adc9d9e9029c1a781f",
+      "strip_root": "",
+      "subpath": "mods",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/ostimgta/v6.0.1.2/OStimGTA-v6.0.1.2-full.zip",
+      "version": "v6.0.1.2"
+    },
+    {
       "category": "角色外观",
       "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/protagonist-swap.jpg",
       "default_checked": false,
