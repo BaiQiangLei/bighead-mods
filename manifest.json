@@ -1139,6 +1139,41 @@
       "type": "zip",
       "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/jf-pc-native-controls/v1.6.0/jf-pc-native-controls-1.6.0.zip",
       "version": "v1.6.0"
+    },
+    {
+      "category": "房产与车库",
+      "cover": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/covers/car-slots.jpg",
+      "default_checked": false,
+      "desc": "100 个额外车位车库：手机 App 存取车、后备箱战利品袋保存，内置简体中文（跟随游戏语言）。需 ViceHook，装 mods/",
+      "dest_dir": "mods",
+      "detect": [
+        "mods/GarageLibre.asi"
+      ],
+      "id": "car-slots",
+      "installer_note": "需 ViceHook 并开启启动器 Native mods（装到 mods/，ViceHook.dll 由工具自动补齐），无需 VISE 或 Kerosene。打开方式：游戏内手机选红色汽车图标（Enter / 手柄 A），或直接按 End 打开/关闭车库。列表内按 O 进设置（手柄 X），↑↓ 选择、←→ 翻页或切换、Enter 确认、Backspace 返回；设置里 Language 可手动切简体中文。注意：同一游戏目录下所有剧情存档共享车位与后备箱数据，不会随旧存档读档回滚，请提前备份存档和 mods/GarageLibre/。卸载只删主程序 GarageLibre.asi，会保留 mods/GarageLibre/ 里的车位数据。",
+      "local_rules": [
+        {
+          "kind": "sha_map",
+          "map": {
+            "ab250394e36a39b88b6142cbf3a3a4984f85a20cb6039055f59ba51a926ec1af": "v1.0.5"
+          },
+          "path": "mods/GarageLibre.asi"
+        }
+      ],
+      "name": "Car Slots 车位扩充 (100车位)",
+      "only": [
+        "GarageLibre.asi"
+      ],
+      "oss_synced": true,
+      "project_url": "https://github.com/Megavigore33/CarSlots",
+      "requires": [
+        "vicehook"
+      ],
+      "sha256": "b38366687df63e332eaaa629dec1e481898b84448721e9789394143d8d5bc4b4",
+      "strip_root": "",
+      "type": "zip",
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/car-slots/v1.0.5/Car-Slots-1.0.5.zip",
+      "version": "v1.0.5"
     }
   ],
   "notes": "带 repo 或 release_api 的条目自动查询最新版 tag/资产/SHA-256；其余用固定 url 或本地 packages 包。",
