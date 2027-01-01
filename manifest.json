@@ -92,12 +92,12 @@
         "mods/ViceHook.ini"
       ],
       "project_url": "https://github.com/0x000NULL/vicehook",
-      "sha256": "7c1ad35883c9d06b59e9238a6772ce161a09c485adcce8e7097673f35210977e",
+      "sha256": "1c322784289e9fc24600fcab7280ac341d2c7e4a4065412f10748af4b399379f",
       "strip_root": "",
       "subpath": "bin",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicehook/v0.38.1/ViceHook-0.38.1-windows-x64.zip",
-      "version": "v0.38.1"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vicehook/v0.39.0/ViceHook-0.39.0-windows-x64.zip",
+      "version": "v0.39.0"
     },
     {
       "category": "菜单与修改器",
@@ -325,12 +325,12 @@
       "requires": [
         "vicehook"
       ],
-      "sha256": "bf025fe85b560a6a4b0bddc5dbf3d6cdede77f5ae797100adaa9618c5acde538",
+      "sha256": "f0ef03659007b3db21ca817cf3ed7a5b94a623b96f27f7199bbcd808bd4674ff",
       "strip_root": "",
       "subpath": "mods",
       "type": "zip",
-      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vcpdfr/v0.1.0/VCPDFR-0.1.0.zip",
-      "version": "v0.1.0"
+      "url": "https://bighead-mods-1332.oss-cn-beijing.aliyuncs.com/bighead-mods/vcpdfr/v0.2.0/VCPDFR-0.2.0.zip",
+      "version": "v0.2.0"
     },
     {
       "category": "音乐与电台",
